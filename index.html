@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0c0b" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="Eduardo Arriola: mercados eléctricos, datos y tecnología. Herramientas de análisis con datos públicos del mercado eléctrico mexicano en el Electricity Markets Monitor."
@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://edarji.net/assets/electric-jazz-og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mural Electric Jazz: saxofón alto, Big Band, central eléctrica y torres de transmisión" />
+    <meta property="og:image:alt" content="Mural Electric Jazz: central eléctrica sobre ladrillo y yeso, una Big Band tras el cristal y un saxofón alto de latón" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Eduardo Arriola | Mercados eléctricos, datos y tecnología</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -29,7 +29,7 @@
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" href="assets/electric-jazz-mural.svg" as="image" type="image/svg+xml" fetchpriority="high" />
+    <link rel="preload" href="assets/mural-electrico.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
@@ -56,31 +56,15 @@
 
     <main id="contenido">
       <section id="inicio" class="hero-mural" aria-labelledby="hero-title">
-        <div class="mural" data-mural>
-          <div class="mural-stage">
-            <img
-              src="assets/electric-jazz-mural.svg"
-              alt="Mural Electric Jazz: un saxofón alto de latón envejecido en primer plano; detrás, una Big Band tras paneles de cristal, una central nuclear con vapor y torres de transmisión cuyos cables forman un pentagrama recorrido por curvas de precio."
-              width="1920"
-              height="1080"
-              fetchpriority="high"
-              decoding="async"
-            />
-            <svg class="mural-pulsos" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
-              <!-- pulsos:inicio -->
-              <polyline class="pulso pulso-precio" pathLength="100" points="0,346 24,350.8 48,336.2 72,324.1 96,319.5 120,302.9 144,299.9 168,279.7 192,274.9 216,272.8 240,269.5 264,267.9 288,277.2 312,279.5 336,262.3 360,241 384,243 408,295.3 432,329.7 456,336.1 480,336.9 504,342.2 528,330.8 552,325.4 576,304.8 600,291.5 624,288.2 648,271.3 672,267.4 696,255.1 720,251.3 744,251.2 768,259.2 792,267.7 816,256.1 840,226.9 864,231.6 888,270.6 912,309.4 936,318 960,329.5 984,322.9 1008,322.9 1032,318.2 1056,311.9 1080,300.8 1104,285 1128,282.4 1152,271.8 1176,257.8 1200,258.6 1224,262.8 1248,274.8 1272,274.5 1296,265.2 1320,237.5 1344,237 1368,280.4 1392,317.8 1416,328.9 1440,335.2 1464,343.1 1488,331.9 1512,329.4 1536,317.3 1560,309.6 1584,298.4 1608,286.3 1632,284.1 1656,274.7 1680,284.2 1704,280.7 1728,280.5 1752,283.4 1776,273.7 1800,244.8 1824,247.6 1848,292.1 1872,333.5 1896,336.5 1920,331.9"/>
-              <path class="pulso pulso-linea" style="--d:0.0s" pathLength="100" d="M-80.4 552.4 Q132.4 598.4 345.2 592.3"/>
-              <path class="pulso pulso-linea" style="--d:1.8s" pathLength="100" d="M-42 456.4 Q164.5 518.1 371 527.8"/>
-              <path class="pulso pulso-linea" style="--d:3.6s" pathLength="100" d="M9.2 373.2 Q207.3 448.5 405.4 471.9"/>
-              <path class="pulso pulso-linea" style="--d:1.7s" pathLength="100" d="M345.2 592.3 Q487.9 633.6 630.6 634.9"/>
-              <path class="pulso pulso-linea" style="--d:3.5s" pathLength="100" d="M371 527.8 Q509.5 579.6 648 591.4"/>
-              <path class="pulso pulso-linea" style="--d:5.3s" pathLength="100" d="M405.4 471.9 Q538.3 532.8 671.2 553.7"/>
-              <path class="pulso pulso-linea" style="--d:3.4s" pathLength="100" d="M630.6 634.9 Q721.1 668.4 811.6 673.9"/>
-              <path class="pulso pulso-linea" style="--d:5.2s" pathLength="100" d="M648 591.4 Q735.5 632.4 823 645.4"/>
-              <path class="pulso pulso-linea" style="--d:7.0s" pathLength="100" d="M671.2 553.7 Q754.7 601.2 838.2 620.7"/>
-              <!-- pulsos:fin -->
-            </svg>
-          </div>
+        <div class="mural">
+          <img
+            src="assets/mural-electrico.webp"
+            alt="Mural Electric Jazz: sobre un muro de ladrillo y yeso desgastado aparecen una torre de transmisión y una central nuclear con dos torres de enfriamiento; debajo, una Big Band toca tras una franja de vidrio y, a la derecha, un saxofón alto de latón en primer plano."
+            width="1774"
+            height="887"
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
 
         <div class="hero-plaque">
@@ -96,17 +80,13 @@
             <a class="text-link" href="#sobre-mi">Sobre mí <span aria-hidden="true">→</span></a>
           </div>
         </div>
-
-        <button class="motion-toggle" type="button" aria-pressed="false" hidden>
-          <span class="motion-icon" aria-hidden="true"></span><span class="motion-text">Pausar animación</span>
-        </button>
       </section>
 
       <div class="gallery-rail section-shell">
         <p class="mural-label">
           <strong>Electric Jazz</strong>
-          <span>Composición digital original para edarji.net · SVG · 2026</span>
-          <span>Latón, cobre, óxido, concreto y cristal sobre placas de acero.</span>
+          <span>Composición generada para edarji.net · 2026</span>
+          <span>Central eléctrica, Big Band y latón sobre ladrillo y yeso.</span>
         </p>
         <nav class="hero-topics" aria-label="Explora el sitio">
           <a href="mercados/"><small>Mercados · Datos públicos</small><strong>Electricity Markets Monitor</strong><b aria-hidden="true">↗</b></a>
@@ -126,7 +106,7 @@
               herramientas de análisis. Empieza en México; Guatemala está en preparación y
               Centroamérica es una etapa futura.
             </p>
-            <a class="button button-dark" href="mercados/">Conocer el proyecto <span>↗</span></a>
+            <a class="button button-primary" href="mercados/">Conocer el proyecto <span>↗</span></a>
           </div>
           <div class="featured-tool">
             <p class="card-kicker">México · Primera herramienta</p>

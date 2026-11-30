@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0c0b" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="Electricity Markets Monitor: herramientas de Eduardo Arriola para analizar el mercado eléctrico mexicano con datos públicos de CENACE. PML Explorer disponible en beta."
@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://edarji.net/assets/electric-jazz-og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mural Electric Jazz: saxofón alto, Big Band, central eléctrica y torres de transmisión" />
+    <meta property="og:image:alt" content="Mural Electric Jazz: central eléctrica sobre ladrillo y yeso, una Big Band tras el cristal y un saxofón alto de latón" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Electricity Markets Monitor | Eduardo Arriola</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
@@ -56,7 +56,7 @@
     <main id="contenido" class="markets">
       <section class="markets-intro" aria-labelledby="markets-title">
         <div class="markets-strip" aria-hidden="true">
-          <img src="../assets/electric-jazz-mural.svg" alt="" width="1920" height="1080" decoding="async" />
+          <img src="../assets/mural-electrico.webp" alt="" width="1774" height="887" decoding="async" />
         </div>
         <div class="section-shell markets-intro-copy">
           <p class="kicker">Mercados eléctricos · Datos públicos</p>
@@ -83,8 +83,8 @@
               la fecha y hora de cada una.
             </p>
             <ul class="tool-features">
-              <li><strong>PML por NodoP</strong> (MDA, SIN): histórico, spread entre dos nodos y componentes de energía, pérdidas y congestión.</li>
-              <li><strong>PND por zona de carga</strong>: histórico y ticker con el cambio contra el día anterior.</li>
+              <li class="serie-pml"><strong>PML por NodoP</strong> (MDA, SIN): histórico, spread entre dos nodos y componentes de energía, pérdidas y congestión.</li>
+              <li class="serie-pnd"><strong>PND por zona de carga</strong>: histórico y ticker con el cambio contra el día anterior.</li>
               <li><strong>Ensemble y Solo</strong>: el mercado del día ordenado por nodo y por zona, con el detalle del elegido.</li>
               <li><strong>Comparar YoY</strong> contra el mismo periodo del año anterior y vista estacional <strong>Chaly’s Bebop</strong>.</li>
               <li><strong>Demanda del día</strong> por región y del SEN, real y pronóstico, como referencia indicativa de la operación.</li>
@@ -94,7 +94,7 @@
           <aside class="tool-plate-side">
             <span class="status-badge status-live">Disponible · beta</span>
             <p class="version-note">La versión vigente y la fecha de los datos aparecen dentro de la aplicación.</p>
-            <a class="button button-dark" href="https://pml-explorer.streamlit.app/" aria-describedby="pml-activacion">Abrir PML Explorer <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://pml-explorer.streamlit.app/" aria-describedby="pml-activacion">Abrir PML Explorer <span aria-hidden="true">↗</span></a>
             <p class="activation-note" id="pml-activacion">Se abre en Streamlit Community Cloud. Si nadie la ha consultado recientemente, el servicio puede mostrar primero una pantalla en inglés para activarla («Yes, get this app back up!») y tardar en cargar. Confirma la activación y espera; para volver, usa «← Mercados · edarji.net».</p>
           </aside>
         </article>

@@ -8,10 +8,12 @@ Sitio profesional estático de Eduardo Arriola, preparado para GitHub Pages. Ide
 - `index.html`: textos, secciones y enlaces. Busca los comentarios `EDITAR`.
 - `styles.css`: colores, tipografía y diseño responsive.
 - `script.js`: menú móvil, navegación activa y animaciones.
-- `assets/electric-jazz-mural.svg`: mural original de la portada (también aparece, atenuado, en `/mercados/`).
-  Se genera con `python3 herramientas/mural_electric_jazz.py`, que además actualiza las chispas animadas
-  de `index.html` (entre `<!-- pulsos:inicio -->` y `<!-- pulsos:fin -->`). `herramientas/` no se publica.
-- `assets/electric-jazz-og.jpg`: vista previa para redes (1200×630), recorte del mural.
+- `assets/mural-electrico.webp`: mural fotográfico de la portada (1774×887; composición generada para
+  edarji.net, Issue #14). También aparece, atenuado, en `/mercados/`. Portada y mercados usan la paleta
+  grafito del monitor (bloque «Grafito» en `styles.css`, acotado a `.landing-page` y `.markets-page`).
+- `assets/electric-jazz-mural.svg` y `herramientas/mural_electric_jazz.py`: mural vectorial anterior (#11).
+  Ya no se usa en ninguna página; se conserva como referencia. `herramientas/` no se publica.
+- `assets/electric-jazz-og.jpg`: vista previa para redes (1200×630), recorte del mural fotográfico.
 - `assets/eduardo-saxofon.jpeg` y `eduardo-saxofon-800.webp`: fotografía auténtica de «Sobre mí»
   (la WebP es la misma imagen reducida, sin cambios de identidad).
 

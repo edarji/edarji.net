@@ -2,25 +2,25 @@
   "schema_version": 2,
   "mode": "official",
   "timezone": "America/Mexico_City",
-  "generated_at": "2026-11-24T23:04:02.306555+00:00",
+  "generated_at": "2026-11-30T22:32:18.585622+00:00",
   "demand": {
     "system": "SIN",
     "unit": "MW",
     "series": [
       {
-        "timestamp": "2026-11-24T17:03:06-06:00",
-        "value": 39743.0
+        "timestamp": "2026-11-30T16:27:16-06:00",
+        "value": 38068.0
       }
     ],
-    "period": "2026-11-24",
+    "period": "2026-11-30",
     "source": {
       "name": "CENACE · Demanda neta indicativa",
       "url": "https://www.cenace.gob.mx/graficademanda.aspx"
     },
     "stale_after_hours": 2,
     "status": "official",
-    "fetched_at": "2026-11-24T23:04:02.306555+00:00",
-    "last_attempt_at": "2026-11-24T23:04:02.306555+00:00",
+    "fetched_at": "2026-11-30T22:32:18.585622+00:00",
+    "last_attempt_at": "2026-11-30T22:32:18.585622+00:00",
     "error": null
   },
   "pml": {
@@ -28,7 +28,7 @@
     "unit": "MXN/MWh",
     "market": "MDA",
     "nodes": [],
-    "period": "2026-11-24",
+    "period": "2026-11-30",
     "source": {
       "name": "CENACE · SW-PML",
       "url": "https://www.cenace.gob.mx/DocsMEM/2020-01-14%20Manual%20T%C3%A9cnico%20SW-PML.pdf"
@@ -36,7 +36,7 @@
     "stale_after_hours": 30,
     "status": "unavailable",
     "fetched_at": null,
-    "last_attempt_at": "2026-11-24T23:04:02.306555+00:00",
+    "last_attempt_at": "2026-11-30T22:32:18.585622+00:00",
     "error": "Fuente no disponible o formato no reconocido."
   },
   "generation": {
@@ -98,8 +98,8 @@
     "liquidation": "Original (L0)",
     "published_label": "14/nov/2026 05:00:01 hrs.",
     "status": "official",
-    "fetched_at": "2026-11-24T23:04:02.306555+00:00",
-    "last_attempt_at": "2026-11-24T23:04:02.306555+00:00",
+    "fetched_at": "2026-11-30T22:32:18.585622+00:00",
+    "last_attempt_at": "2026-11-30T22:32:18.585622+00:00",
     "error": null
   }
 }

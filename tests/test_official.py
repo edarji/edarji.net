@@ -51,11 +51,28 @@ class OfficialDataTests(unittest.TestCase):
         with self.assertRaises(ValueError): parse_generation(raw.replace('"SEN"','"SIN"'))
         with self.assertRaises(ValueError): parse_generation(raw[:raw.rfind('\n',0,len(raw)-1)])
 
+    def official_snapshot(self):
+        """Snapshot válido construido con la evidencia de pipeline/raw, no con monitor.json publicado.
+
+        monitor.json cambia cada día y puede traer un módulo «unavailable» (así ocurrió desde el 24-nov-2026
+        con PML): entonces no hay dato válido que conservar y la prueba fallaba por los datos, no por el código.
+        """
+        data=json.loads((RAW/'pml.json').read_text())
+        operation=date.fromisoformat(data['Resultados'][0]['Valores'][0]['fecha'])
+        nodes=[r['clv_nodo'] for r in data['Resultados']]
+        stamp='2026-01-01T00:00:00+00:00'
+        generation=parse_generation((RAW/'generation.csv').read_text())
+        snapshot={'schema_version':2,'mode':'official',
+            'demand':{'status':'official','series':[parse_demand((RAW/'demand.html').read_text())],'fetched_at':stamp},
+            'pml':{'status':'official','period':operation.isoformat(),'nodes':parse_pml(data,operation,nodes),'fetched_at':stamp},
+            'generation':{'status':'official','items':generation['items'],'fetched_at':stamp}}
+        return snapshot,operation,nodes
+
     def test_failed_refresh_preserves_valid_data(self):
-        snapshot=json.loads((ROOT/'mem-monitor/data/monitor.json').read_text())
+        snapshot,operation,nodes=self.official_snapshot()
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);target=root/'monitor.json';target.write_text(json.dumps(snapshot))
-            argv=['fetch_official.py','--output',str(target),'--date',snapshot['pml']['period']]
+            argv=['fetch_official.py','--output',str(target),'--date',operation.isoformat(),'--nodes',','.join(nodes)]
             with patch.object(fetch_official,'ROOT',root), patch.object(sys,'argv',argv), patch.object(fetch_official,'fetch',side_effect=subprocess.CalledProcessError(22,'curl')):
                 self.assertEqual(fetch_official.main(),1)
             result=json.loads(target.read_text())

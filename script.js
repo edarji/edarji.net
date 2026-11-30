@@ -59,3 +59,22 @@ const sectionObserver = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => sectionObserver.observe(section));
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
+
+// Electric Jazz: las chispas del mural se pueden pausar (WCAG 2.2.2). Con prefers-reduced-motion no se
+// animan y el botón no aparece (styles.css). La elección se recuerda en esta pestaña.
+const motionToggle = document.querySelector(".motion-toggle");
+if (motionToggle) {
+  const hero = motionToggle.closest(".hero-mural");
+  const motionText = motionToggle.querySelector(".motion-text");
+  const setPaused = (paused) => {
+    hero.classList.toggle("is-paused", paused);
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    motionText.textContent = paused ? "Reanudar animación" : "Pausar animación";
+    try { sessionStorage.setItem("ej-pausa", paused ? "1" : "0"); } catch (e) { /* sin almacenamiento */ }
+  };
+  let saved = null;
+  try { saved = sessionStorage.getItem("ej-pausa"); } catch (e) { /* sin almacenamiento */ }
+  setPaused(saved === "1");
+  motionToggle.hidden = false;
+  motionToggle.addEventListener("click", () => setPaused(motionToggle.getAttribute("aria-pressed") !== "true"));
+}

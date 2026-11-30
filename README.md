@@ -1,13 +1,19 @@
 # edarji.net
 
-Sitio personal estático de Eduardo ArJi, preparado para GitHub Pages.
+Sitio profesional estático de Eduardo Arriola, preparado para GitHub Pages. Identidad visual
+**Electric Jazz · Arte, energía y mercados** (Issue #11).
 
 ## Editar el contenido
 
 - `index.html`: textos, secciones y enlaces. Busca los comentarios `EDITAR`.
 - `styles.css`: colores, tipografía y diseño responsive.
 - `script.js`: menú móvil, navegación activa y animaciones.
-- `assets/eduardo-saxofon.jpeg`: imagen principal.
+- `assets/electric-jazz-mural.svg`: mural original de la portada (también aparece, atenuado, en `/mercados/`).
+  Se genera con `python3 herramientas/mural_electric_jazz.py`, que además actualiza las chispas animadas
+  de `index.html` (entre `<!-- pulsos:inicio -->` y `<!-- pulsos:fin -->`). `herramientas/` no se publica.
+- `assets/electric-jazz-og.jpg`: vista previa para redes (1200×630), recorte del mural.
+- `assets/eduardo-saxofon.jpeg` y `eduardo-saxofon-800.webp`: fotografía auténtica de «Sobre mí»
+  (la WebP es la misma imagen reducida, sin cambios de identidad).
 
 ## Publicar
 

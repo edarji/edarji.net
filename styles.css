@@ -326,8 +326,14 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 }
 
 @media (max-width: 480px) {
-  .hero-mural { --mh: 300px; }
-  .hero-plaque { margin-inline: 12px; }
+  /* Móvil: el mural sigue arriba, la placa se monta sobre su base y el CTA sube antes del párrafo. */
+  .hero-mural { --mh: 260px; }
+  .hero-plaque { display: flex; flex-direction: column; margin: -64px 12px 0; padding: 22px 18px 24px; background: linear-gradient(180deg, rgba(34,27,22,.7), rgba(14,12,11,.9) 40%); }
+  .hero-plaque .kicker { margin-bottom: 14px; font-size: 11px; }
+  .hero-plaque h1 { font-size: clamp(36px, 10.5vw, 46px); }
+  .hero-sub { margin-top: 12px; font-size: 15px; }
+  .hero-plaque .hero-actions { order: 1; margin-top: 18px; }
+  .hero-plaque .hero-intro { order: 2; margin: 18px 0 0; font-size: 15.5px; }
   .hero-actions, .contact-actions { gap: 16px; }
   .button { min-width: 0; width: 100%; }
   .hero-actions .text-link { margin-inline: auto; }

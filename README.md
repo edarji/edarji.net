@@ -9,8 +9,10 @@ Sitio profesional estático de Eduardo Arriola, preparado para GitHub Pages. Ide
 - `styles.css`: colores, tipografía y diseño responsive.
 - `script.js`: menú móvil, navegación activa y animaciones.
 - `assets/mural-electrico.webp`: mural fotográfico de la portada (1774×887; composición generada para
-  edarji.net, Issue #14). También aparece, atenuado, en `/mercados/`. Portada y mercados usan la paleta
-  grafito del monitor (bloque «Grafito» en `styles.css`, acotado a `.landing-page` y `.markets-page`).
+  edarji.net, Issue #14).
+- `assets/central-orquesta-{800,1600}.webp`: toma «central y orquesta» (arte aprobado por Lalo; original en la rama
+  `diseno/central-y-orquesta`), atenuada en la cabecera de `/mercados/` y en la franja superior de PML Explorer.
+- Portada y mercados usan la paleta grafito del monitor (bloque «Grafito» en `styles.css`, acotado a `.landing-page` y `.markets-page`).
 - `assets/electric-jazz-mural.svg` y `herramientas/mural_electric_jazz.py`: mural vectorial anterior (#11).
   Ya no se usa en ninguna página; se conserva como referencia. `herramientas/` no se publica.
 - `assets/electric-jazz-og.jpg`: vista previa para redes (1200×630), recorte del mural fotográfico.

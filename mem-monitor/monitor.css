@@ -274,3 +274,9 @@ th { color:var(--muted); position:sticky; top:0; background:#1c1b17; }
 .map-page .monitor-tabs { flex-wrap:wrap; row-gap:0; }
 @media(max-width:480px) { .map-page .monitor-tabs { gap:0 18px; font-size:13px; } }
 @media (max-width: 360px) { .ops-kpi-value { font-size:21px; } .ops-kpi-value { white-space:nowrap; } }
+
+/* Cierre «sala de máquinas» (#20): una sola imagen, panorámica 3:1 completa, después de los datos */
+.ops-cierre { margin-top:-40px; padding-bottom:8px; }
+@media(max-width:820px) { .ops-cierre { margin-top:-36px; } }
+.ops-cierre img { display:block; width:100%; height:auto; aspect-ratio:1600/533; background:#0b0f16; border-block:1px solid var(--line); }
+.ops-cierre figcaption { margin-top:10px; color:var(--muted); font:11px ui-monospace,monospace; letter-spacing:.04em; }

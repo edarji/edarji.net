@@ -2,7 +2,7 @@
   "schema_version": 2,
   "mode": "official",
   "timezone": "America/Mexico_City",
-  "generated_at": "2026-12-05T20:16:05.928245+00:00",
+  "generated_at": "2026-12-05T20:59:29.926972+00:00",
   "demand": {
     "system": "SIN",
     "unit": "MW",
@@ -14,6 +14,10 @@
       {
         "timestamp": "2026-12-05T14:12:29-06:00",
         "value": 34978.0
+      },
+      {
+        "timestamp": "2026-12-05T14:58:00-06:00",
+        "value": 35642.0
       }
     ],
     "period": "2026-12-05",
@@ -23,8 +27,8 @@
     },
     "stale_after_hours": 2,
     "status": "official",
-    "fetched_at": "2026-12-05T20:16:05.928245+00:00",
-    "last_attempt_at": "2026-12-05T20:16:05.928245+00:00",
+    "fetched_at": "2026-12-05T20:59:29.926972+00:00",
+    "last_attempt_at": "2026-12-05T20:59:29.926972+00:00",
     "error": null
   },
   "pml": {
@@ -34,7 +38,14 @@
     "nodes": [
       {
         "id": "06ESC-400",
-        "name": "Escobedo · Monterrey",
+        "name": "Escobedo",
+        "municipality": "GENERAL ESCOBEDO",
+        "state": "NUEVO LEON",
+        "voltage": 400.0,
+        "voltage_raw": "400",
+        "voltage_levels": [
+          400.0
+        ],
         "series": [
           {
             "hour": 1,
@@ -136,7 +147,14 @@
       },
       {
         "id": "03SAU-400",
-        "name": "El Sauz · Querétaro",
+        "name": "El Sauz",
+        "municipality": "PEDRO ESCOBEDO",
+        "state": "QUERETARO",
+        "voltage": 400.0,
+        "voltage_raw": "400",
+        "voltage_levels": [
+          400.0
+        ],
         "series": [
           {
             "hour": 1,
@@ -238,7 +256,14 @@
       },
       {
         "id": "08RMV-400",
-        "name": "Riviera Maya-Valladolid · Yucatán",
+        "name": "Riviera Maya-Valladolid",
+        "municipality": "VALLADOLID",
+        "state": "YUCATAN",
+        "voltage": 400.0,
+        "voltage_raw": "400",
+        "voltage_levels": [
+          400.0
+        ],
         "series": [
           {
             "hour": 1,
@@ -341,14 +366,13 @@
     ],
     "period": "2026-12-05",
     "source": {
-      "name": "CENACE · SW-PML",
-      "url": "https://www.cenace.gob.mx/DocsMEM/2020-01-14%20Manual%20T%C3%A9cnico%20SW-PML.pdf"
+      "name": "CENACE · Reporte horario MDA",
+      "url": "https://www.cenace.gob.mx/Paginas/SIM/Reportes/PreEnerServConMDA.aspx"
     },
     "stale_after_hours": 30,
-    "request_url": "https://ws01.cenace.gob.mx:8082/SWPML/SIM/SIN/MDA/06ESC-400,03SAU-400,08RMV-400/2026/12/05/2026/12/05/JSON",
     "status": "official",
-    "fetched_at": "2026-12-05T20:16:05.928245+00:00",
-    "last_attempt_at": "2026-12-05T20:16:05.928245+00:00",
+    "fetched_at": "2026-12-05T20:59:31.471330+00:00",
+    "last_attempt_at": "2026-12-05T20:59:31.471330+00:00",
     "error": null
   },
   "generation": {
@@ -410,8 +434,8 @@
     "liquidation": "Original (L0)",
     "published_label": "14/nov/2026 05:00:01 hrs.",
     "status": "official",
-    "fetched_at": "2026-12-05T20:16:05.928245+00:00",
-    "last_attempt_at": "2026-12-05T20:16:05.928245+00:00",
+    "fetched_at": "2026-12-05T20:59:29.926972+00:00",
+    "last_attempt_at": "2026-12-05T20:59:29.926972+00:00",
     "error": null
   }
 }

@@ -17,6 +17,21 @@ SELECTED=['06ESC-400','03SAU-400','08RMV-400']
 NS={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
 
 
+def voltage_fields(raw):
+    """Preserve the official cell; a compound voltage has no single preferred level."""
+    raw='' if raw is None else str(raw)
+    levels=[]
+    if raw.strip():
+        for part in raw.split('/'):
+            part=part.strip()
+            if not re.fullmatch(r'\d+(?:\.\d+)?(?:[eE][+-]?\d+)?',part):
+                raise ValueError(f'Tensión no reconocida: {raw!r}')
+            level=number(part)
+            if level<=0:raise ValueError(f'Tensión fuera de dominio: {raw!r}')
+            if level not in levels:levels.append(level)
+    return {'voltage_raw':raw,'voltage_levels':levels,'voltage':levels[0] if len(levels)==1 else None}
+
+
 def catalog(raw):
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         strings=[''.join(v.itertext()) for v in ET.fromstring(z.read('xl/sharedStrings.xml'))]
@@ -36,12 +51,21 @@ def catalog(raw):
             if not key or r.get('A') not in ['SIN','BCA','BCS']:continue
             if key in result:raise ValueError('Nodo duplicado')
             state=r.get('O','');municipality=r.get('Q','')
-            result[key]={'id':key,'name':r['E'],'system':r['A'],'voltage':number(r['F']),
+            try:voltage=voltage_fields(r.get('F',''))
+            except ValueError as error:raise ValueError(f'Nodo {key}: {error}') from error
+            result[key]={'id':key,'name':r['E'],'system':r['A'],**voltage,
                 'state_code':f'{int(state):02}' if state.isdigit() and 1<=int(state)<=32 else None,
                 'state':r.get('P',''),'municipality':r.get('R',''),
                 'municipality_code':f'{int(municipality):03}' if municipality.isdigit() else None,'zone':r.get('C','')}
         if len(result)<100:raise ValueError('Catálogo incompleto')
         return result
+
+
+def reference_node(node):
+    if 400 not in node['voltage_levels']:raise ValueError('Nodo seleccionado no incluye 400 kV')
+    return {'id':node['id'],'name':node['name'],'municipality':node['municipality'],'state':node['state'],
+        'voltage':node['voltage'],'voltage_raw':node['voltage_raw'],'voltage_levels':node['voltage_levels'],
+        'series':[{'hour':h,'value':v} for h,v in enumerate(node['pml'],1)]}
 
 
 def prices(raw,system,day):
@@ -106,7 +130,7 @@ def main():
         for key,pml in values.items():
             n=nodes.get(key)
             if n and n['system']!=system:raise ValueError('Sistema de nodo no coincide')
-            records.append({**(n or {'id':key,'name':key,'system':system,'voltage':None,'state_code':None,'state':'','municipality':'','zone':''}), 'pml':pml})
+            records.append({**(n or {'id':key,'name':key,'system':system,**voltage_fields(''),'state_code':None,'state':'','municipality':'','zone':''}), 'pml':pml})
         reports.append({'system':system,'published':published,'latest_available_date':parsed[system].isoformat(),'nodes':len(values)})
         print(system,len(values),day,flush=True)
     geo_path=ROOT/'mem-monitor/data/mexico-states.json'
@@ -130,8 +154,7 @@ def main():
     chosen=[]
     for key in SELECTED:
         n=next(n for n in records if n['id']==key)
-        if n['voltage']!=400:raise ValueError('Nodo seleccionado no es de 400 kV')
-        chosen.append({'id':key,'name':n['name'],'municipality':n['municipality'],'state':n['state'],'voltage':400,'series':[{'hour':h,'value':v} for h,v in enumerate(n['pml'],1)]})
+        chosen.append(reference_node(n))
     overview['pml'].update({'nodes':chosen,'period':day.isoformat(),'status':'official','fetched_at':now,'last_attempt_at':now,'error':None,'source':{'name':'CENACE · Reporte horario MDA','url':REPORT_URL}})
     overview['pml'].pop('request_url',None)
     atomic_json(overview_path,overview)

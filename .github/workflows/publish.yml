@@ -24,8 +24,8 @@ jobs:
           python-version: '3.12'
       - name: Pruebas de importación
         run: python -m unittest discover -s tests -p 'test_*.py' -v
-      - name: Pruebas del lector de demanda (muestra fija)
-        run: node --test tests/demanda.test.cjs
+      - name: Pruebas de los contratos de demanda y tensiones (muestras fijas)
+        run: node --test tests/demanda.test.cjs tests/map-voltage.test.cjs
       - name: Actualizar demanda, PML y generación
         id: official
         continue-on-error: true

@@ -1,39 +1,38 @@
-# Sala de máquinas · propuesta visual para MEM Monitor
+# Sala de máquinas · arte para MEM Monitor
 
-**Fecha:** 5 de diciembre de 2026. **Estado:** interior elegido; veladura ligera aplicada al personaje. Parecido del rostro pendiente de una foto de referencia clara. Aún no integrada ni publicada.
+**Fecha:** 5 de diciembre de 2026. **Estado:** imagen preparada para integración. Rostro ajustado usando la fotografía original IMG_1216.jpeg; smoking, mohawk, pose de trapeado y veladura ligera conservados. Falta la integración HTML/CSS y su revisión en la página.
 
-## Dirección
+## Entrega vigente
 
-La escena complementa el mural industrial existente con un punto de vista interior. Ladrillo envejecido, acero, cristal y maquinaria en perspectiva reciben luz azul. Un contrabajo, un sax, batería, piano y atriles sugieren un ensayo de jazz; pequeños acentos ámbar conectan con la identidad actual. Por petición posterior de Lalo, Edarji aparece de smoking marfil, mohawk y trapeador, pequeño dentro de la sala: un guiño de humor integrado en la escena. La última versión añade una veladura suave en su ropa y bordes, manteniendo legibles el rostro y el smoking.
+Los tres WebP de esta carpeta contienen la versión actual del retrato. Sustituyen las variantes anteriores de la misma rama. La foto original de referencia se utilizó para la edición y no se incorpora al repositorio.
 
-Responde al comentario de Lalo de que la imagen inferior repetía demasiado la otra. La nueva composición evita repetir la fachada frontal y la orquesta completa dentro de las ventanas. El grupo sigue presente en la historia mediante sus instrumentos.
-
-Es una ilustración conceptual generada, no la fotografía documental de una central identificada. No representa datos del mercado ni una instalación específica. La composición se creó sin reproducir una obra, firma o iconografía reconocible de un artista.
-
-## Archivos
-
-| Archivo | Tamaño | Uso propuesto |
+| Archivo | Dimensiones | Uso |
 |---|---:|---|
-| sala-maquinas-jazz-2172.webp | 2172 × 724 | Máster web de la propuesta |
+| sala-maquinas-jazz-2172.webp | 2172 × 724 | Máster web |
 | sala-maquinas-jazz-1600.webp | 1600 × 533 | Escritorio |
 | sala-maquinas-jazz-800.webp | 800 × 267 | Móvil y pantallas pequeñas |
-| prompt.txt | — | Instrucción de generación del interior |
-| prompt-edarji.txt | — | Edición solicitada: Edarji de smoking, mohawk y trapeador |
-| prompt-veladura.txt | — | Edición solicitada: transparencia artística ligera del personaje |
+| prompt-retrato.txt | — | Ajuste final con la fotografía real |
+| prompt.txt, prompt-edarji.txt, prompt-veladura.txt | — | Trazabilidad de las ediciones anteriores |
 
-Las versiones WebP conservan la composición íntegra; solo cambian tamaño y compresión. El original generado se conserva aparte.
+Las versiones WebP conservan la composición íntegra; solo cambian tamaño y compresión. El fondo del archivo es opaco. La transparencia solicitada es una veladura artística ligera sobre el personaje.
 
-## Integración propuesta para Claude
+## Dirección visual
 
-- Usar **una sola instancia** de esta escena. Para resolver el comentario actual, propongo el cierre visual de la página, después de las herramientas de consulta y antes del pie. Si Lalo decide usarla como cabecera, retirarla del cierre.
-- Mantener el monitor negro/grafito y las superficies de datos opacas. La imagen no debe colocarse detrás del mapa, las curvas, las tablas ni las leyendas.
-- Aplicar el tratamiento solo a la página elegida, con una clase específica. La hoja compartida con Operación no debe recibir cambios globales por este arte.
-- En el cierre, conservar la relación 3:1 y la imagen completa. Los instrumentos están a la derecha y Edarji está en el suelo hacia la izquierda del centro; un recorte centrado agresivo puede eliminar alguno de los dos motivos.
-- Usar carga diferida y dimensiones explícitas en una imagen inferior; seleccionar 800/1600 mediante srcset. Sin parallax ni animaciones nuevas.
-- La textura y el cristal ya aportan transparencias visuales. El archivo es opaco; se pueden añadir degradados negros suaves en los bordes mediante CSS si la composición lo requiere.
-- Validar la lectura de los instrumentos en móvil y el peso descargado, antes de integrar. No agrandar el encabezado del mapa: en la revisión publicada ya desplazaba el mapa bajo el primer pliegue.
+Interior de una sala de máquinas azul, con ladrillo envejecido, acero, cristal y generadores en perspectiva. A la derecha hay contrabajo, sax, batería, piano y atriles bajo luz ámbar. Edarji aparece pequeño, a la izquierda del centro, de smoking marfil con mohawk y trapeador.
 
-## Decisión visual
+La escena complementa la fachada y la orquesta del mural existente. Es una composición conceptual generada; no documenta una central identificada ni representa datos del mercado.
 
-Lalo respondió «Eso está muy bien» al interior y pidió añadir a Edarji de smoking con mohawk trapeando. Se entrega como dirección elegida para la imagen secundaria. Conservar el mural de la portada y usar esta escena una sola vez. Lalo pidió afinar el parecido del rostro; se solicitó una foto clara porque la referencia disponible es ilustrada. Cerrar ese ajuste antes de integrar el retrato. La revisión de la integración debe comprobar ubicación, recorte y lectura del monitor.
+Lalo eligió el interior y pidió incorporar el personaje, afinar el parecido y aplicar la transparencia ligera. Esos ajustes están realizados con la referencia fotográfica recuperada. La revisión en página debe comprobar encuadre, tamaño y lectura del conjunto.
 
+## Siguiente paso para Claude
+
+**Puede comenzar la integración con estos archivos. La espera por una nueva fotografía de referencia quedó resuelta.**
+
+1. Copiar las variantes de 800 y 1600 px a una carpeta publicada, por ejemplo `assets/`. La carpeta `diseno/` es de entrega y el workflow actual no la publica.
+2. Referenciar esas variantes desde la página elegida usando `srcset`, dimensiones explícitas y carga diferida si la imagen queda en la parte inferior.
+3. Usar **una sola instancia**, preferentemente como cierre secundario después de las herramientas de consulta y antes del pie. Si se utiliza en cabecera, retirarla del cierre.
+4. Mantener la relación panorámica 3:1. Los instrumentos están a la derecha y Edarji a la izquierda del centro; evitar un recorte que elimine alguno.
+5. Mantener negro/grafito y superficies opacas en mapa, curvas, tablas y leyendas. Aplicar estilos específicos a esta página.
+6. Revisar escritorio y móvil, sin aumentar la altura del encabezado del mapa ni desplazar sus controles hacia abajo.
+
+Fusionar únicamente la entrega de arte no añade una referencia HTML ni hace visible la imagen en el sitio. Entregar la integración con una captura de escritorio y otra de móvil; el brief funcional está en `REVISION-MAPA.md`.

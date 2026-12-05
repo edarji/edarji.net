@@ -1,7 +1,7 @@
 # MEM Monitor · revisión del mapa de precios
 
 **Para Claude · especificación de MVP · 5 de diciembre de 2026**  
-**Estado:** revisión funcional y propuesta visual; la sala de máquinas azul fue elegida por Lalo. El personaje tiene veladura ligera y su parecido sigue pendiente de foto de referencia; falta integrar y revisar en página.
+**Estado:** revisión funcional y arte preparados. La sala de máquinas azul incluye a Edarji con el rostro ajustado usando la foto original IMG_1216.jpeg y veladura ligera. La referencia ya se recuperó; el siguiente paso es integrar y revisar en página.
 
 ## Base y objetivo
 
@@ -38,7 +38,7 @@ Evidencia: [`mapa.js`, selección y filtrado](https://github.com/edarji/edarji.n
 
 ## P2 · Cabecera compacta, mapa visible e imagen secundaria
 
-La petición de arte es **sustituir la imagen secundaria/inferior repetitiva**, conservando la identidad del sitio. La propuesta ya generada muestra una sala de máquinas monumental azul: ladrillo, acero y cristal, generadores en perspectiva, eólicas al fondo por una ventana y, a la derecha, contrabajo, sax, batería, piano y atriles vacíos con luz ámbar. Es un interior realista con huellas de ensayo de jazz. Lalo pidió después incorporar a Edarji de smoking con mohawk trapeando, como un detalle de humor dentro de la sala. Lalo eligió el interior y pidió ajustar el personaje. Los archivos se entregan en una rama; finalizar el parecido del rostro con la foto solicitada antes de su integración.
+La petición de arte es **sustituir la imagen secundaria/inferior repetitiva**, conservando la identidad del sitio. La propuesta ya generada muestra una sala de máquinas monumental azul: ladrillo, acero y cristal, generadores en perspectiva, eólicas al fondo por una ventana y, a la derecha, contrabajo, sax, batería, piano y atriles vacíos con luz ámbar. Es un interior realista con huellas de ensayo de jazz. Lalo pidió después incorporar a Edarji de smoking con mohawk trapeando, como un detalle de humor dentro de la sala. Lalo eligió el interior y pidió ajustar el personaje. El rostro ya se editó usando la fotografía real recuperada, conservando la veladura. Los archivos de la rama están preparados para que Claude integre la imagen una sola vez y revise su encuadre en página.
 
 **Criterios de aceptación**
 

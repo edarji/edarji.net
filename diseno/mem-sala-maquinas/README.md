@@ -1,10 +1,10 @@
 # Sala de máquinas · propuesta visual para MEM Monitor
 
-**Fecha:** 5 de diciembre de 2026. **Estado:** dirección visual elegida por Lalo en el chat; lista para integración por Claude. Aún no integrada ni publicada.
+**Fecha:** 5 de diciembre de 2026. **Estado:** interior elegido; veladura ligera aplicada al personaje. Parecido del rostro pendiente de una foto de referencia clara. Aún no integrada ni publicada.
 
 ## Dirección
 
-La escena complementa el mural industrial existente con un punto de vista interior. Ladrillo envejecido, acero, cristal y maquinaria en perspectiva reciben luz azul. Un contrabajo, un sax, batería, piano y atriles sugieren un ensayo de jazz; pequeños acentos ámbar conectan con la identidad actual. Por petición posterior de Lalo, Edarji aparece de smoking marfil, mohawk y trapeador, pequeño dentro de la sala: un guiño de humor integrado en la escena.
+La escena complementa el mural industrial existente con un punto de vista interior. Ladrillo envejecido, acero, cristal y maquinaria en perspectiva reciben luz azul. Un contrabajo, un sax, batería, piano y atriles sugieren un ensayo de jazz; pequeños acentos ámbar conectan con la identidad actual. Por petición posterior de Lalo, Edarji aparece de smoking marfil, mohawk y trapeador, pequeño dentro de la sala: un guiño de humor integrado en la escena. La última versión añade una veladura suave en su ropa y bordes, manteniendo legibles el rostro y el smoking.
 
 Responde al comentario de Lalo de que la imagen inferior repetía demasiado la otra. La nueva composición evita repetir la fachada frontal y la orquesta completa dentro de las ventanas. El grupo sigue presente en la historia mediante sus instrumentos.
 
@@ -19,6 +19,7 @@ Es una ilustración conceptual generada, no la fotografía documental de una cen
 | sala-maquinas-jazz-800.webp | 800 × 267 | Móvil y pantallas pequeñas |
 | prompt.txt | — | Instrucción de generación del interior |
 | prompt-edarji.txt | — | Edición solicitada: Edarji de smoking, mohawk y trapeador |
+| prompt-veladura.txt | — | Edición solicitada: transparencia artística ligera del personaje |
 
 Las versiones WebP conservan la composición íntegra; solo cambian tamaño y compresión. El original generado se conserva aparte.
 
@@ -34,5 +35,5 @@ Las versiones WebP conservan la composición íntegra; solo cambian tamaño y co
 
 ## Decisión visual
 
-Lalo respondió «Eso está muy bien» al interior y pidió añadir a Edarji de smoking con mohawk trapeando. Se entrega como dirección elegida para la imagen secundaria. Conservar el mural de la portada y usar esta escena una sola vez. La revisión de la integración debe comprobar ubicación, recorte y lectura del monitor.
+Lalo respondió «Eso está muy bien» al interior y pidió añadir a Edarji de smoking con mohawk trapeando. Se entrega como dirección elegida para la imagen secundaria. Conservar el mural de la portada y usar esta escena una sola vez. Lalo pidió afinar el parecido del rostro; se solicitó una foto clara porque la referencia disponible es ilustrada. Cerrar ese ajuste antes de integrar el retrato. La revisión de la integración debe comprobar ubicación, recorte y lectura del monitor.
 

@@ -1,10 +1,70 @@
-# MEM Monitor · Blue Session
+# MEM Monitor · México · Operación y fundamentos
 
-Diseño inspirado en el ambiente de Kind of Blue: azul noche, azul humo, cifras
-monoespaciadas y acento editorial serif. Sin imágenes ni marcas de terceros.
-El cambio visual se limita al monitor y conserva la navegación del sitio.
+`/mem-monitor/` es la vista de **operación y fundamentos** del mercado eléctrico mexicano (edarji.net#18).
+Los precios viven en [PML Explorer](https://pml-explorer.streamlit.app/); el mapa de precios sigue en
+`/mem-monitor/mapa.html`.
 
-## Conexión oficial v2
+Recorrido: **Mercados** (`/mercados/`, tarjetas «México · Precios» y «México · Operación y fundamentos») →
+**Operación** (esta vista) ↔ **Precios** (PML Explorer) ↔ **Mapa de precios** (`mapa.html`). Cada vista enlaza
+de vuelta a Mercados.
+
+## Bloques de la vista
+
+| Bloque | Fuente | Cobertura / unidad | Corte |
+| --- | --- | --- | --- |
+| A · Demanda frente a pronóstico | Feed público «demanda v1» (lectura horaria de la [Gráfica de Demanda](https://www.cenace.gob.mx/graficademanda.aspx)) | SIN, BCA, BCS y 7 regiones del SIN / MW | Día de operación y hora CENACE 1–24 elegidos |
+| B · Comparación a la misma hora | El mismo CSV del día | «Regiones del SIN» (7) o «Sistemas» (SIN, BCA, BCS) | Misma fecha y hora para todas las filas |
+| C · Generación por tecnología | `data/monitor.json` → `generation` ([reporte CENACE](https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx)) | SEN / MWh (total en TWh) | Último mes completo publicado, con su liquidación |
+
+### Feed «demanda v1»
+
+`https://raw.githubusercontent.com/edarji/pml-explorer-web/datos-demanda/demanda/` (rama `datos-demanda`,
+la publica cada hora el Mac mini; contrato en power-market-lab `docs/demanda-contrato.md`). La web lee
+`metadata.json` (valida `contrato === "demanda v1"`, `dias`, `ultima_lectura`) y `AAAA-MM-DD.csv` con columnas
+exactas `fecha,gerencia,hora,demanda_mw,pronostico_mw,generacion_mw,enlace_mw,estado_demanda,consultado_utc`.
+No hay conexión entrante al Mac mini ni un segundo recolector: la página solo lee archivos públicos
+(`raw.githubusercontent.com` envía `Access-Control-Allow-Origin: *` y caché de 5 min; «Actualizar» los vuelve a pedir).
+
+Reglas (las de `demanda.py` del explorador, en `demanda.js`):
+
+- Celda vacía = sin dato (null), nunca 0. `estado_demanda` describe solo `demanda_mw`: `ok`, `pendiente`
+  («Pendiente en la última lectura») o `sin_dato`. Demanda > 0 si y solo si `ok`.
+- Un solo día por archivo e igual al elegido; pares gerencia/hora únicos; horas enteras 1–24; sellos ISO.
+- Hora CENACE **hora final**: H7 = 06:00–07:00, H24 = 23:00–24:00 de Ciudad de México.
+- Desvío MW = demanda − pronóstico; desvío % = 100 × desvío / pronóstico (sin cifra con pronóstico 0 o faltantes).
+- Máximo observado hasta el corte = mayor demanda válida entre H1 y H, con su hora y cobertura `n/H`.
+- Las curvas unen solo horas consecutivas con valor; la observada no se prolonga.
+- Sellos: `ultima_lectura` = consulta global; `consultado_utc` = consulta de cada fila; `generado_utc` = manifiesto.
+  Hoy, más de 90 min = atrasada (global y por fila). Un día anterior es «Consulta histórica», sin alarma.
+- SEN no está en el selector de demanda (es derivado); la generación sí conserva su cobertura SEN.
+
+### Estados y errores
+
+Demanda y generación cargan y fallan por separado. Un CSV inválido muestra el error del módulo con
+«Reintentar»; si falla una actualización tras una lectura válida, se conserva esa lectura con hora y aviso; un día
+que no se pudo leer no hereda cifras de otro día. Por omisión: último día publicado, SIN y su última hora válida;
+si no hay observaciones, H1 de referencia con «Sin observaciones publicadas».
+
+### Pruebas
+
+```sh
+node --test tests/demanda.test.cjs          # reglas del contrato con la muestra fija (CI)
+python3 -m http.server 8000                 # en la raíz, y en otra terminal:
+node tests/monitor.cjs                      # vista completa en Chromium (Playwright), reloj fijo
+node tests/map.cjs                          # regresión del mapa
+```
+
+La muestra fija `tests/fixtures/demanda/` es `datos-demanda@c0878cd` (2026-12-04 y 2026-12-05, lectura global
+07:10:05 CDMX). Resultados esperados: SIN H7 33,057 MW / 33,368 MW / −311 MW / −0.93 %; máximo 36,483 MW en H1
+(7/7); regiones H7 6 de 7; Peninsular H7 pendiente (pronóstico 1,772 MW, consulta 06:10:06), H6 1,878 / 1,831 MW.
+
+## Conector diario (`data/monitor.json`)
+
+`pipeline/fetch_official.py` sigue escribiendo los bloques `demand`, `pml` y `generation` del contrato v2, y
+`pipeline/build_price_map.py` el mapa. La vista de operación usa solo `generation`; los bloques `demand` y `pml` se
+conservan sin cambios en el JSON.
+
+### Conexión oficial v2 (conector)
 
 Los tres paneles consumen publicaciones reales de CENACE, no datos demo:
 
@@ -101,12 +161,14 @@ exista una nueva publicación oficial.
 ## Archivos
 
 - `../index.html`, `../README.md`: integración y descripción actualizadas.
-- `index.html`, `monitor.css`: paneles, fuentes, cobertura y diseño Blue Session.
-- `monitor.js`: contrato v2, fechas, estados, gráficos y tablas.
+- `index.html`, `monitor.css`: vista «Operación y fundamentos» (reglas nuevas acotadas a `.ops`; el mapa comparte la hoja).
+- `demanda.js`: lector y reglas del contrato «demanda v1» y validación independiente de la generación (sin DOM).
+- `monitor.js`: estado de la vista, filtros, curva, comparación, generación, errores por módulo.
+- `../tests/demanda.test.cjs`, `../tests/fixtures/`: muestra fija y pruebas del lector.
 - `data/monitor.json`: último conjunto oficial normalizado.
 - `../pipeline/fetch_official.py`: tres importadores, evidencia y recuperación.
 - `../pipeline/build_data.py`: generador demo aislado.
-- `../tests/test_official.py`, `../tests/monitor.cjs`: pruebas de importación e interfaz.
+- `../tests/test_official.py`, `../tests/monitor.cjs`, `../tests/map.cjs`: pruebas de importación, de la vista y del mapa.
 
 ## Verificación
 

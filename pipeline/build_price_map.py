@@ -68,6 +68,29 @@ def reference_node(node):
         'series':[{'hour':h,'value':v} for h,v in enumerate(node['pml'],1)]}
 
 
+REPORT_FIELDS={'ctl00$ContentPlaceHolder1$ddlReporte':'359,322','ctl00$ContentPlaceHolder1$ddlPeriodicidad':'D'}
+
+
+def download_report(html,system,day_text,get=None):
+    """Select the system with its own postback first, then request the day.
+
+    CENACE resets the period to the selected system's latest date when the system
+    changes in the same request as the download, so BCA/BCS ignored the day asked.
+    """
+    get=get or fetch
+    form=Page();form.feed(html)
+    form.fields.update({**REPORT_FIELDS,'ctl00$ContentPlaceHolder1$ddlSistema':system,
+        '__EVENTTARGET':'ctl00$ContentPlaceHolder1$ddlSistema','__EVENTARGUMENT':''})
+    selected=get(REPORT_URL,form.fields).decode('utf-8-sig')
+    if not re.search(rf'<option selected="selected" value="{system}"',selected):raise ValueError(f'Sistema {system} no seleccionado')
+    form=Page();form.feed(selected)
+    form.fields.pop('__EVENTTARGET',None);form.fields.pop('__EVENTARGUMENT',None)
+    form.fields.update({**REPORT_FIELDS,'ctl00$ContentPlaceHolder1$ddlSistema':system,
+        'ctl00$ContentPlaceHolder1$btnDescargarZIP':'Descargar ZIP','ctl00$ContentPlaceHolder1$txtPeriodo':f'{day_text}-{day_text}',
+        'ctl00$ContentPlaceHolder1$hdfStartDateSelected':day_text,'ctl00$ContentPlaceHolder1$hdfEndDateSelected':day_text})
+    return get(REPORT_URL,form.fields)
+
+
 def prices(raw,system,day):
     output={}
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -121,11 +144,7 @@ def main():
     day=min(datetime.now(ZONE).date(), *parsed.values());day_text=day.strftime('%d/%m/%Y')
     records=[];reports=[]
     for system in ['SIN','BCA','BCS']:
-        form=Page();form.feed(html)
-        form.fields.update({'ctl00$ContentPlaceHolder1$ddlReporte':'359,322','ctl00$ContentPlaceHolder1$ddlPeriodicidad':'D','ctl00$ContentPlaceHolder1$ddlSistema':system,
-            'ctl00$ContentPlaceHolder1$btnDescargarZIP':'Descargar ZIP','ctl00$ContentPlaceHolder1$txtPeriodo':f'{day_text}-{day_text}',
-            'ctl00$ContentPlaceHolder1$hdfStartDateSelected':day_text,'ctl00$ContentPlaceHolder1$hdfEndDateSelected':day_text})
-        raw=fetch(REPORT_URL,form.fields);(cache/f'{system}.zip').write_bytes(raw)
+        raw=download_report(html,system,day_text);(cache/f'{system}.zip').write_bytes(raw)
         values,published=prices(raw,system,day.isoformat())
         for key,pml in values.items():
             n=nodes.get(key)

@@ -1,0 +1,11 @@
+IMAGE EDIT — localized facial likeness correction only.
+
+Input 1 is the exact artwork selected by the user and must be the edit source. Input 2 is an authentic photograph of the user, Edarji, and supplies his facial identity.
+
+Replace only the facial features of the small man mopping in input 1 with a faithful likeness of the man in input 2, naturally rendered in the EXISTING DOWNWARD THREE-QUARTER HEAD ANGLE. Preserve the head's original position, tilt, size and gaze toward the floor/mop. He is occupied with cleaning and is NOT posing. This orientation is a hard constraint: do not lift his chin, turn him toward the camera, create eye contact, or give him a frontal portrait smile. The previous attempt failed because it turned him toward the viewer. Keep the modest downward expression and the same whole-body pose from input 1.
+
+Use the real reference's facial anatomy in that view: broad rounded forehead, strong dark eyebrows, warm dark eyes looking down, natural broader cheek structure, actual nose proportions, rounded chin/jaw and short salt-and-pepper moustache/stubble. Preserve natural skin texture and age. Do not add a long white beard, deep gaunt cheeks, a pointy chin, exaggerated wrinkles, or a glossy pasted-on face. Make the likeness subtle, convincing and consistent with the light, rather than a caricature. Keep the existing narrow grey-white mohawk with shaved sides, ivory tuxedo, black bow tie/lapels, hands, mop and bucket unchanged.
+
+Retain the existing very light translucent glaze on his jacket edges and lower trousers. Keep the face readable without changing his small scale. Preserve image 1 outside the facial area with the greatest possible fidelity: exactly the same wide composition, generator hall, aged brick, windows, blue/amber lights, reflections, all real instruments, and especially the PIANO PAINTED FLAT ON THE WALL at the far right. Do not turn the wall painting into a real piano. Do not add the café, cup, green clothing or background people from input 2.
+
+Final check: same downward head angle and gaze as input 1; facial identity from input 2; all other scene elements preserved. No words, logos or watermark. Full opaque rectangular background; keep the subtle artistic translucency already in the character.

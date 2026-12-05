@@ -38,7 +38,7 @@ Evidencia: [`mapa.js`, selección y filtrado](https://github.com/edarji/edarji.n
 
 ## P2 · Cabecera compacta, mapa visible e imagen secundaria
 
-La petición de arte es **sustituir la imagen secundaria/inferior repetitiva**, conservando la identidad del sitio. La propuesta ya generada muestra una sala de máquinas monumental azul: ladrillo, acero y cristal, generadores en perspectiva, eólicas al fondo por una ventana y, a la derecha, contrabajo, sax, batería, piano y atriles vacíos con luz ámbar. Es un interior realista con huellas de ensayo de jazz. Lalo eligió esta variante en el chat; los archivos se entregan en una rama para integración.
+La petición de arte es **sustituir la imagen secundaria/inferior repetitiva**, conservando la identidad del sitio. La propuesta ya generada muestra una sala de máquinas monumental azul: ladrillo, acero y cristal, generadores en perspectiva, eólicas al fondo por una ventana y, a la derecha, contrabajo, sax, batería, piano y atriles vacíos con luz ámbar. Es un interior realista con huellas de ensayo de jazz. Lalo pidió después incorporar a Edarji de smoking con mohawk trapeando, como un detalle de humor dentro de la sala. Lalo eligió esta variante en el chat; los archivos se entregan en una rama para integración.
 
 **Criterios de aceptación**
 
@@ -72,7 +72,7 @@ Actualmente los extremos se recalculan en cada hora: un mismo color puede repres
 ## P2 · Navegación, URL y accesibilidad
 
 - Conservar los enlaces **Mercados · Precios · Operación · Mapa**. No sustituir el destino de PML Explorer ni inventar parámetros externos sin contrato verificado. [Navegación publicada](https://github.com/edarji/edarji.net/blob/df65e08a475713ac72b6d68d71db45425c7ae908/mem-monitor/mapa.html#L31).
-- Mantener el estado de consulta en parámetros de la ruta actual, por ejemplo `mapa.html?system=SIN&kv=400&hour=12&state=19&node=06ESC-400`. Validar y normalizar parámetros contra el JSON; recargar o compartir recupera filtros compatibles. La URL no promete conservar una versión histórica del dato.
+- Mantener el estado de consulta en parámetros de la ruta actual, por ejemplo `mapa.html?system=SIN&hour=12&state=19`. Validar y normalizar parámetros contra el JSON; recargar o compartir recupera filtros compatibles. La URL no promete conservar una versión histórica del dato.
 - Soportar Atrás/Adelante para selecciones navegables, sin generar una entrada por cada movimiento del deslizador o carácter de búsqueda. Al cambiar ámbito, retirar también un nodo seleccionado que ya no pertenezca al conjunto.
 - Conservar teclado en estados —Tab, Enter y Espacio—, foco visible y nombres accesibles. Abrir/cerrar detalle debe gestionar el foco de forma predecible. Avisar cambios y vacíos con mensajes breves, sin repetir toda la página.
 - Evitar ayudas largas al pasar el cursor. Reservar tooltip para nombre/valor breve; las explicaciones necesarias deben estar visibles o en un desplegable accionable por teclado y tacto.

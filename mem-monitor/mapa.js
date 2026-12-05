@@ -5,17 +5,36 @@
   let data,geo,selected=null,page=0,paths=new Map();
   const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const colors=[[23,59,115],[76,148,181],[191,220,230],[231,177,133],[196,91,85]];
+  function voltageLevels(node) {
+    const valid=value=>typeof value==='number'&&Number.isFinite(value)&&value>0;
+    // Older schema-1 snapshots only have the scalar voltage field.
+    if(node.voltage_levels===undefined&&node.voltage_raw===undefined){
+      if(node.voltage===null||node.voltage===undefined)return [];
+      if(!valid(node.voltage))throw Error('Tensión de nodo inválida');
+      return [node.voltage];
+    }
+    const levels=node.voltage_levels;
+    if(typeof node.voltage_raw!=='string'||!Array.isArray(levels)||levels.some(v=>!valid(v))
+      ||new Set(levels).size!==levels.length||node.voltage!==(levels.length===1?levels[0]:null)
+      ||(!node.voltage_raw.trim()&&levels.length))throw Error('Tensión de nodo inválida');
+    return levels;
+  }
+  function matchesVoltage(node,filter){return filter==='all'||voltageLevels(node).includes(Number(filter));}
+  function voltageLabel(node){
+    const levels=voltageLevels(node);
+    return node.voltage_raw?.trim()?node.voltage_raw:(levels.length?levels.join('/'):'—');
+  }
   function color(value,min,max) {
     if(value===null)return '#26384b';
     const position=max===min?2:Math.max(0,Math.min(4,(value-min)/(max-min)*4));
     const i=Math.min(3,Math.floor(position)),f=position-i;
     return `rgb(${colors[i].map((c,k)=>Math.round(c*(1-f)+colors[i+1][k]*f)).join(',')})`;
   }
-  function filtered(){return data.nodes.filter(n=>($('system-filter').value==='all'||n.system===$('system-filter').value)&&($('voltage-filter').value==='all'||n.voltage===400));}
+  function filtered(){return data.nodes.filter(n=>($('system-filter').value==='all'||n.system===$('system-filter').value)&&matchesVoltage(n,$('voltage-filter').value));}
   function validate(d,g) {
     if(d.schema_version!==1||d.market!=='MDA'||d.unit!=='MXN/MWh'||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||!Number.isFinite(Date.parse(d.fetched_at))||!Array.isArray(d.nodes)||!d.nodes.length||g.features?.length!==32)throw Error('Formato incompatible');
     const ids=new Set();
-    d.nodes.forEach(n=>{if(ids.has(n.id)||typeof n.id!=='string'||!['SIN','BCA','BCS'].includes(n.system)||!Array.isArray(n.pml)||n.pml.length!==24||n.pml.some(v=>typeof v!=='number'||!Number.isFinite(v))||!(n.state_code===null||/^(0[1-9]|[12]\d|3[0-2])$/.test(n.state_code)))throw Error('Nodo inválido');ids.add(n.id);});
+    d.nodes.forEach(n=>{if(ids.has(n.id)||typeof n.id!=='string'||!['SIN','BCA','BCS'].includes(n.system)||!Array.isArray(n.pml)||n.pml.length!==24||n.pml.some(v=>typeof v!=='number'||!Number.isFinite(v))||!(n.state_code===null||/^(0[1-9]|[12]\d|3[0-2])$/.test(n.state_code)))throw Error('Nodo inválido');voltageLevels(n);ids.add(n.id);});
     if(!Array.isArray(d.reports)||d.reports.length!==3)throw Error('Cobertura no reconocida');
     g.features.forEach(f=>{if(f.geometry.type!=='MultiPolygon'||!f.properties.code)throw Error('Geometría inválida');});
   }
@@ -61,7 +80,7 @@
     const pages=Math.max(1,Math.ceil(rows.length/40));page=Math.min(page,pages-1);
     $('node-rows').replaceChildren();
     rows.slice(page*40,(page+1)*40).forEach(n=>{const tr=document.createElement('tr');
-      for(const [main,sub] of [[n.id,n.name],[n.municipality||'Sin municipio',n.state||'Sin entidad'],[n.system,''],[n.voltage??'—',''],[format(n.pml[hour-1]),'']]){const td=document.createElement('td');td.textContent=main;if(sub){const small=document.createElement('small');small.textContent=sub;td.append(small);}tr.append(td);}
+      for(const [main,sub] of [[n.id,n.name],[n.municipality||'Sin municipio',n.state||'Sin entidad'],[n.system,''],[voltageLabel(n),''],[format(n.pml[hour-1]),'']]){const td=document.createElement('td');td.textContent=main;if(sub){const small=document.createElement('small');small.textContent=sub;td.append(small);}tr.append(td);}
       $('node-rows').append(tr);
     });
     $('table-caption').textContent=`${rows.length} resultados · ${data.date} · hora ${hour} · orden por PML descendente`;
@@ -82,6 +101,8 @@
       $('map-content').hidden=false;render();
     }catch(error){$('map-status').textContent='No se pudo cargar o validar el mapa. Reintenta; no se mostrarán precios ficticios.';$('map-retry').hidden=false;console.error('Mapa MEM',error);}
   }
+  // Export the data rules without starting the DOM application in Node.
+  if(typeof module==='object'&&module.exports){module.exports={voltageLevels,matchesVoltage,voltageLabel,validate};return;}
   ['hour-filter','system-filter','voltage-filter','node-search'].forEach(id=>$(id).addEventListener('input',()=>{page=0;if(data)render();}));
   $('clear-state').addEventListener('click',()=>{selected=null;page=0;render();});
   $('previous-page').addEventListener('click',()=>{page--;render();});$('next-page').addEventListener('click',()=>{page++;render();});$('map-retry').addEventListener('click',load);

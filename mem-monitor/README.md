@@ -211,6 +211,28 @@ Se puede elegir cualquiera de las 24 horas, sistema, tensión y estado. La escal
 se recalcula con cada cambio de hora/filtros. El directorio permite buscar municipio,
 nombre o clave y muestra 40 resultados por página, ordenados por precio descendente.
 
+### Tensiones del catálogo
+
+El esquema 1 de `price-map.json` conserva `voltage` y añade dos campos por nodo:
+
+- `voltage_raw`: texto exacto de la celda oficial, incluidas las tensiones compuestas como `400/230`.
+- `voltage_levels`: niveles numéricos positivos, finitos y sin duplicados, en orden de aparición; por ejemplo `[400, 230]`.
+- `voltage`: número cuando hay un solo nivel; `null` para varios niveles o sin dato. No se elige un nivel principal.
+
+Una celda vacía o ausente conserva `voltage_levels: []` y `voltage: null`; el directorio muestra «—».
+Un formato no vacío que no pueda interpretarse como niveles separados por `/` detiene la importación con
+la clave del nodo, antes de sustituir el mapa guardado. El texto no se interpreta como 0 ni se ignora.
+Los nodos sin cruce en el catálogo también conservan tensión desconocida.
+
+El lector sigue aceptando los JSON anteriores con `voltage` numérico o `null`. El filtro **400 kV** incluye
+todo nodo cuyos niveles contengan 400, también `230/400`; el directorio muestra el texto completo original.
+La validación de los nodos de referencia usa la misma pertenencia y copia los tres campos de tensión a
+`monitor.json`, sin cambiar sus series ni los nodos elegidos.
+
+Pruebas sin red ni navegador: `python3 -m unittest discover -s tests -p 'test_price_map_voltage.py' -v`
+y `node --test tests/map-voltage.test.cjs`. La primera está incluida en la detección Python del workflow;
+la segunda se ejecuta junto al lector de demanda.
+
 Descarga inicial: 27-09-2026, 2,610 nodos (SIN 2,458; BCA 121; BCS 31); 9 no tienen
 entidad verificable en el cruce de catálogo y se excluyen del color, pero permanecen
 consultables. La fecha de publicación de cada sistema se muestra en la página.

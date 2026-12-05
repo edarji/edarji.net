@@ -1,57 +1,199 @@
+// MEM Monitor · Operación y fundamentos (#18): prueba en navegador con la muestra fija (datos-demanda@c0878cd)
+// y reloj fijo, para que el resultado no dependa del día de ejecución.
+// Uso: python3 -m http.server 8000  (en la raíz)  y luego  node tests/monitor.cjs
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
+
+const BASE = process.env.MONITOR_URL || 'http://127.0.0.1:8000/mem-monitor/';
+const FIX = path.join(__dirname, 'fixtures', 'demanda');
+const SHOTS = process.env.SHOTS_DIR || '/tmp';
+const AHORA = new Date('2026-12-05T13:20:00Z'); // 07:20 CDMX, 9 min 55 s después de la consulta global (07:10:05)
+const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
+
 (async () => {
-  const browser = await chromium.launch({headless:true, channel:process.env.CHROME_CHANNEL || undefined});
+  const browser = await chromium.launch({ headless: true, channel: process.env.CHROME_CHANNEL || undefined });
+  const errores = [];
+  async function abrir(width, opciones = {}) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errores.push(e.message));
+    await page.clock.setFixedTime(opciones.ahora || AHORA);
+    page.feed = { ...opciones.archivos };
+    await page.route('https://raw.githubusercontent.com/**', (route) => {
+      const nombre = new URL(route.request().url()).pathname.split('/').pop();
+      const propio = page.feed[nombre];
+      if (propio === 500) return route.fulfill({ status: 500, body: 'error' });
+      const cuerpo = propio ?? (fs.existsSync(path.join(FIX, nombre)) ? fs.readFileSync(path.join(FIX, nombre), 'utf8') : null);
+      return cuerpo === null ? route.fulfill({ status: 404, body: 'no' }) : route.fulfill({ body: cuerpo, headers: { 'access-control-allow-origin': '*' } });
+    });
+    if (opciones.generacion) await page.route('**/data/monitor.json', (r) => r.fulfill(opciones.generacion));
+    await page.goto(BASE);
+    return { page, ctx };
+  }
+  const texto = (page, sel) => page.locator(sel).textContent(); // textContent: sin las mayúsculas de CSS
+  const sinDesborde = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
   try {
-    const page = await browser.newPage({viewport:{width:1440,height:1100}, reducedMotion:'reduce'});
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    const base=process.env.MONITOR_URL || 'http://127.0.0.1:8000/mem-monitor/';
-    const data=JSON.parse(fs.readFileSync(new URL('../mem-monitor/data/monitor.json',`file://${__filename}`),'utf8'));
-    await page.goto(base);await page.locator('#dashboard').waitFor();
-    assert.match(await page.locator('#demand-value').innerText(),/MW/);
-    assert.match(await page.locator('#pml-caption').innerText(),/24 horas/);
-    assert.match(await page.locator('#generation-caption').innerText(),/2026-08/);
-    assert.equal(await page.locator('#generation-table tbody tr').count(),11);
-    assert.equal(await page.locator('.source-info a').count(),3);
-    assert(!(await page.locator('main').innerText()).includes('DEMO'));
-    await page.screenshot({path:'/tmp/mem-blue-desktop.png',fullPage:true});
-    for(const width of [390,320]) {
-      await page.setViewportSize({width,height:844});
-      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+    // ---- A2/A3 · muestra fija, SIN H7 por omisión ----
+    let { page, ctx } = await abrir(1440);
+    await page.locator('#d-contenido').waitFor();
+    await page.locator('#g-contenido').waitFor();
+    assert.equal(await page.locator('#f-hora').inputValue(), '7');
+    assert.equal(await texto(page, '#k-demanda'), '33,057 MW');
+    assert.equal(await texto(page, '#k-pronostico'), '33,368 MW');
+    assert.equal(await texto(page, '#k-desvio'), '−311 MW');
+    assert.match(await texto(page, '#k-desvio-nota'), /−0\.93 %/);
+    assert.equal(await texto(page, '#k-maximo'), '36,483 MW');
+    assert.match(await texto(page, '#k-maximo-nota'), /H1 · 7\/7 horas/);
+    assert.match(await texto(page, '#d-estado'), /07:10 CDMX · hace 9 min · Al día/);
+    assert.match(await texto(page, '#r-cobertura'), /H7 · 06:00–07:00 · 6 de 7 regiones con demanda y pronóstico/);
+    assert.equal(await page.locator('#r-barras .ops-bar').count(), 7);
+    assert.match(await texto(page, '#r-barras [data-gerencia="PENINSULAR"]'), /Pendiente en la última lectura · pronóstico 1,772 MW/);
+    const pen = await page.locator('#r-tabla tbody tr', { hasText: 'Peninsular' }).innerText();
+    assert.match(pen, /—\s+1,772\s+—\s+—\s+Pendiente en la última lectura\s+06:10:06/);
+    assert.match(await page.locator('#r-tabla tfoot').innerText(), /SIN · referencia\s+33,057/);
+    assert.match(await texto(page, '#r-referencia'), /no se suma/i);
+    // A5 · la curva observada solo cubre H1–H7 y el pronóstico las 24 horas
+    assert.equal(await page.locator('#c-curva circle.obs-pt').count(), 7);
+    assert.equal(await page.locator('#c-curva circle.pron-pt').count(), 24);
+    assert.equal(await page.locator('#c-curva polyline.pron').getAttribute('class'), 'pron');
+    // A7 · generación: mes, SEN, liquidación
+    assert.match(await texto(page, '#g-mes'), /octubre de 2026 \(2026-10\)/);
+    assert.match(await texto(page, '#g-liquidacion'), /L0/);
+    assert.match(await texto(page, '#g-total'), /TWh/);
+    assert.equal(await page.locator('#g-tabla tbody tr').count(), 11);
+    await page.screenshot({ path: `${SHOTS}/operacion-1440.png`, fullPage: true });
+
+    // ---- Peninsular: H7 pendiente con su propio sello; H6 con dato solo al pedirlo ----
+    await page.locator('#r-barras [data-gerencia="PENINSULAR"]').click();
+    assert.equal(await page.locator('#f-ambito').inputValue(), 'PENINSULAR');
+    assert.equal(await page.locator('#f-hora').inputValue(), '7', 'la hora se conserva al abrir la región');
+    assert.equal(await texto(page, '#k-demanda'), '—');
+    assert.match(await texto(page, '#k-demanda-nota'), /Pendiente en la última lectura · consulta 06:10:06 CDMX/);
+    assert.equal(await texto(page, '#k-pronostico'), '1,772 MW');
+    assert.equal(await texto(page, '#k-desvio'), '—');
+    assert.equal(await page.locator('.ops-levels [aria-pressed="true"]').innerText(), 'Regiones del SIN');
+    await page.locator('#b-ultima').click();
+    assert.equal(await page.locator('#f-hora').inputValue(), '6');
+    assert.equal(await texto(page, '#k-demanda'), '1,878 MW');
+    assert.equal(await texto(page, '#k-pronostico'), '1,831 MW');
+    assert.match(await texto(page, '#r-cobertura'), /H6 · .* 7 de 7 regiones/);
+
+    // ---- Niveles: BCA activa «Sistemas»; volver a regiones devuelve SIN conservando fecha y hora ----
+    await page.selectOption('#f-ambito', 'BCA');
+    assert.equal(await page.locator('.ops-levels [aria-pressed="true"]').innerText(), 'Sistemas');
+    assert.equal(await page.locator('#r-barras .ops-bar').count(), 3);
+    assert.equal(await page.locator('#r-referencia button').count(), 0);
+    await page.locator('#r-barras [data-gerencia="SIN"]').click();
+    assert.equal(await page.locator('.ops-levels [aria-pressed="true"]').innerText(), 'Sistemas', 'pulsar una fila conserva el nivel');
+    await page.selectOption('#f-ambito', 'BCS');
+    await page.locator('.ops-levels [data-nivel="regiones"]').click();
+    assert.equal(await page.locator('#f-ambito').inputValue(), 'SIN');
+    assert.equal(await page.locator('#f-hora').inputValue(), '6');
+
+    // ---- Consulta histórica: otro día conserva la hora y no lleva alarma ----
+    await page.selectOption('#f-dia', '2026-12-04');
+    await page.locator('#d-contexto', { hasText: 'Consulta histórica' }).waitFor();
+    assert.equal(await page.locator('#f-hora').inputValue(), '6');
+    assert.match(await texto(page, '#d-estado'), /Última lectura guardada de ese día/);
+    assert.doesNotMatch(await texto(page, '#d-estado'), /Atrasada/);
+    await page.selectOption('#f-dia', '2026-12-05');
+
+    // ---- A6 · actualización fallida tras una lectura válida: se conserva con aviso ----
+    page.feed['metadata.json'] = 500;
+    await page.locator('#b-actualizar').click();
+    await page.locator('#d-aviso:not([hidden])').waitFor();
+    assert.match(await texto(page, '#d-aviso'), /No se pudo actualizar .* Se conserva la lectura válida/);
+    assert.equal(await texto(page, '#k-demanda'), '32,882 MW', 'SIN H6 de la última lectura válida');
+    // Un día no cargado que falla no hereda cifras de otro día
+    page.feed['2026-12-03.csv'] = 500;
+    await page.selectOption('#f-dia', '2026-12-03');
+    await page.locator('#d-error:not([hidden])').waitFor();
+    assert(await page.locator('#d-contenido').isHidden());
+    assert(await page.locator('#g-contenido').isVisible(), 'la generación sigue visible');
+    await ctx.close();
+
+    // ---- Fuente retrasada: 15:00Z = 09:00 CDMX, 19 min 55 s después de la consulta global (07:10:05) ----
+    ({ page, ctx } = await abrir(1440, { ahora: new Date('2026-12-05T15:00:00Z') }));
+    await page.locator('#d-contenido').waitFor();
+    assert.match(await texto(page, '#d-estado'), /Atrasada/);
+    await ctx.close();
+
+    // ---- Día siguiente sin abrir: «Último día disponible» ----
+    ({ page, ctx } = await abrir(1440, { ahora: new Date('2026-12-06T18:00:00Z') }));
+    await page.locator('#d-contenido').waitFor();
+    assert.match(await texto(page, '#d-contexto'), /Último día disponible/);
+    await ctx.close();
+
+    // ---- Día sin observaciones: H1 de referencia, pronóstico sí, observado y desvío vacíos ----
+    const vacio = csv5.split('\n').map((l, i) => {
+      if (!i || !l) return l;
+      const c = l.split(','); c[3] = ''; c[5] = ''; c[7] = 'pendiente'; return c.join(',');
+    }).join('\n');
+    ({ page, ctx } = await abrir(390, { archivos: { '2026-12-05.csv': vacio } }));
+    await page.locator('#d-contenido').waitFor();
+    assert.equal(await page.locator('#f-hora').inputValue(), '1');
+    assert.match(await texto(page, '#d-nota-hora'), /Sin observaciones publicadas/);
+    assert.equal(await texto(page, '#k-demanda'), '—');
+    assert.equal(await texto(page, '#k-pronostico'), '36,012 MW');
+    assert(await page.locator('#b-ultima').isDisabled());
+    assert.match(await texto(page, '#r-cobertura'), /0 de 7 regiones/);
+    await ctx.close();
+
+    // ---- A6 · CSV inválido: error del módulo, generación visible; reintento recupera ----
+    ({ page, ctx } = await abrir(1440, { archivos: { '2026-12-05.csv': csv5.replace('SIN,7,33057,', 'SIN,7,0,') } }));
+    await page.locator('#d-error:not([hidden])').waitFor();
+    assert.match(await texto(page, '#d-error'), /no cumple el contrato/);
+    await page.locator('#g-contenido').waitFor();
+    page.feed['2026-12-05.csv'] = undefined;
+    await page.locator('#d-reintentar').click();
+    await page.locator('#d-contenido').waitFor();
+    assert.equal(await texto(page, '#k-demanda'), '33,057 MW');
+    await ctx.close();
+
+    // ---- A6 · generación caída: la demanda sigue ----
+    ({ page, ctx } = await abrir(1440, { generacion: { status: 404, body: 'no' } }));
+    await page.locator('#g-error:not([hidden])').waitFor();
+    await page.locator('#d-contenido').waitFor();
+    assert.equal(await texto(page, '#k-demanda'), '33,057 MW');
+    await ctx.close();
+
+    // ---- A9 · 320/390/1440 sin desborde; capturas móviles; teclado ----
+    for (const w of [390, 320]) {
+      ({ page, ctx } = await abrir(w));
+      await page.locator('#d-contenido').waitFor(); await page.locator('#g-contenido').waitFor();
+      assert(await sinDesborde(page), `sin desborde horizontal a ${w}px`);
+      await page.screenshot({ path: `${SHOTS}/operacion-${w}.png`, fullPage: true });
+      await page.locator('#metodologia summary').click();
+      assert(await sinDesborde(page), `metodología abierta sin desborde a ${w}px`);
+      await ctx.close();
     }
-    await page.setViewportSize({width:390,height:844});
-    await page.locator('.menu-toggle').click();assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'true');
-    await page.locator('.menu-toggle').click();
-    await page.screenshot({path:'/tmp/mem-blue-mobile.png',fullPage:true});
-    async function fixture(json) {
-      await page.unroute('**/data/monitor.json');
-      await page.route('**/data/monitor.json',route=>route.fulfill({json}));
-      await page.reload();
-    }
-    const stale=structuredClone(data);stale.demand.status='stale';
-    await fixture(stale);await page.locator('#dashboard').waitFor();
-    assert.match(await page.locator('#demand-badge').innerText(),/SIN ACTUALIZAR/);
-    const empty=structuredClone(data);
-    for(const key of ['demand','pml','generation']) { empty[key].status='unavailable';empty[key].fetched_at=null; }
-    empty.demand.series=[];empty.pml.nodes=[];empty.generation.items=[];
-    await fixture(empty);await page.locator('#dashboard').waitFor();
-    assert(await page.locator('#node-select').isDisabled());
-    assert.match(await page.locator('#demand-value').innerText(),/—/);
-    const invalid=structuredClone(data);invalid.demand.series[0].value=null;
-    await fixture(invalid);await page.locator('#retry').waitFor();assert(await page.locator('#dashboard').isHidden());
-    await page.unroute('**/data/monitor.json');
-    await page.route('**/data/monitor.json',route=>route.fulfill({status:404,body:'Missing'}));
-    await page.reload();await page.locator('#retry').waitFor();
-    await page.unroute('**/data/monitor.json');await page.locator('#retry').click();await page.locator('#dashboard').waitFor();
-    const nodes=structuredClone(data);const second=structuredClone(nodes.pml.nodes[0]);second.id='TEST-ONLY';second.series.forEach(r=>r.value=-20);nodes.pml.nodes.push(second);
-    await fixture(nodes);await page.locator('#dashboard').waitFor();await page.selectOption('#node-select','TEST-ONLY');
-    assert.match(await page.locator('#pml-value').innerText(),/-20/);
-    await page.unroute('**/data/monitor.json');
-    await page.setViewportSize({width:1440,height:1100});
-    await page.goto(new URL('../mercados/',base).href);await page.locator('a[href="../mem-monitor/"]').click();await page.locator('#dashboard').waitFor();
-    assert.deepEqual(errors,[]);
-    console.log('PASS: CENACE modules, source links, monthly units, mobile 320/390, stale, unavailable, invalid, HTTP failure/retry, negative PML, node selector, homepage.');
+    ({ page, ctx } = await abrir(1440));
+    await page.locator('#d-contenido').waitFor();
+    await page.locator('#r-barras [data-gerencia="NORTE"]').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#f-ambito').inputValue(), 'NORTE');
+    assert.equal(await page.locator('button[title]').count(), 0, 'sin ayudas largas en botones');
+
+    // ---- A8 · recorrido Mercados → Operación → Precios / Mapa ----
+    await page.goto(new URL('../mercados/', BASE).href);
+    assert.match(await texto(page, '#mem-title'), /MEM Monitor/);
+    assert.match(await page.locator('article', { has: page.locator('#mem-title') }).textContent(), /Operación y fundamentos/);
+    await page.locator('a[href="../mem-monitor/"]').click();
+    await page.locator('#d-contenido').waitFor();
+    assert.equal(await page.locator('.ops-tabs a[aria-current="page"]').innerText(), 'Operación');
+    assert.equal(await page.locator('.ops-tabs a').nth(1).getAttribute('href'), 'https://pml-explorer.streamlit.app/');
+    await page.locator('.ops-tabs a[href="mapa.html"]').click();
+    await page.locator('#map-content').waitFor();
+    await page.locator('.monitor-tabs a[href="./"]').click();
+    await page.locator('#d-contenido').waitFor();
+    await page.locator('.ops-tabs a[href="../mercados/"]').click();
+    await page.locator('#tools-title').waitFor();
+    await ctx.close();
+
+    assert.deepEqual(errores, []);
+    console.log('PASS: A2/A3 muestra fija (SIN H7, máximo, 6/7, Peninsular H7/H6), niveles, histórico, actualización fallida, día que falla, fuente atrasada, último día, día sin observaciones, CSV inválido, generación caída, 320/390/1440, teclado, recorrido Mercados/Operación/Precios/Mapa.');
   } finally { await browser.close(); }
-})().catch(error=>{console.error(error);process.exit(1);});
+})().catch((error) => { console.error(error); process.exit(1); });

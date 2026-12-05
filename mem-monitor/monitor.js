@@ -1,149 +1,397 @@
+/* MEM Monitor · México · Operación y fundamentos (edarji.net#18).
+   A · Demanda del día frente a pronóstico (feed público «demanda v1»), B · comparación a una misma hora,
+   C · generación mensual por tecnología (bloque generation de data/monitor.json).
+   Demanda y generación cargan y fallan por separado. Las reglas del contrato viven en demanda.js. */
 (() => {
   'use strict';
-  const $ = id => document.getElementById(id);
-  const number = value => new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 }).format(value);
-  let dataset;
-  const time = stamp => new Intl.DateTimeFormat('es-MX', { timeZone: dataset.timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(stamp));
-  const validNumber = value => typeof value === 'number' && Number.isFinite(value);
-  const validStamp = value => typeof value === 'string' && /(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
-  const stampLabel = stamp => new Intl.DateTimeFormat('es-MX', { timeZone: dataset.timezone, dateStyle:'medium', timeStyle:'short' }).format(new Date(stamp));
-  const statusLabels = {official:'CENACE', stale:'SIN ACTUALIZAR', unavailable:'NO DISPONIBLE'};
-  function validate(data) {
-    const fail = () => { throw new Error('Formato de datos no compatible'); };
-    if (data?.schema_version !== 2 || data.mode !== 'official' || !validStamp(data.generated_at)) fail();
-    new Intl.DateTimeFormat('es-MX', {timeZone:data.timezone}).format();
-    ['demand','pml','generation'].forEach(key => {
-      const part = data[key];
-      if (!part || !Object.hasOwn(statusLabels, part.status) || !validStamp(part.last_attempt_at) || !(part.stale_after_hours > 0)) fail();
-      if (part.status !== 'unavailable' && (!validStamp(part.fetched_at) || typeof part.period !== 'string')) fail();
-      const url = new URL(part.source.url);
-      if (url.protocol !== 'https:' || !/(^|\.)cenace\.gob\.mx$/.test(url.hostname) || typeof part.source.name !== 'string') fail();
-    });
-    if (data.demand.unit !== 'MW' || data.demand.system !== 'SIN' || !Array.isArray(data.demand.series)) fail();
-    data.demand.series.forEach((r,i,rows) => {
-      if (!validStamp(r.timestamp) || !validNumber(r.value) || r.value < 0 || r.timestamp.slice(0,10) !== data.demand.period || (i && Date.parse(r.timestamp) <= Date.parse(rows[i-1].timestamp))) fail();
-    });
-    if (data.pml.unit !== 'MXN/MWh' || data.pml.market !== 'MDA' || data.pml.system !== 'SIN' || !Array.isArray(data.pml.nodes)) fail();
-    const ids = new Set();
-    data.pml.nodes.forEach(n => {
-      if (typeof n.id !== 'string' || ids.has(n.id) || !Array.isArray(n.series) || n.series.length !== 24) fail();
-      ids.add(n.id);
-      n.series.forEach((r,i) => { if (r.hour !== i+1 || !validNumber(r.value)) fail(); });
-    });
-    if (data.generation.unit !== 'MWh' || data.generation.system !== 'SEN' || !Array.isArray(data.generation.items)) fail();
-    data.generation.items.forEach(r => { if (typeof r.technology !== 'string' || !validNumber(r.value) || r.value < 0) fail(); });
-    for (const key of ['demand','pml','generation']) {
-      const rows = key === 'demand' ? data[key].series : key === 'pml' ? data[key].nodes : data[key].items;
-      if ((data[key].status === 'unavailable') !== (rows.length === 0)) fail();
+  const D = window.MEMDemanda;
+  const $ = (id) => document.getElementById(id);
+  const ZONA = D.ZONA;
+  const MENOS = '−';
+
+  // ---------- formato ----------
+  const entero = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 0 });
+  const dos = new Intl.NumberFormat('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const mw = (v) => (v === null ? '—' : `${v < 0 ? MENOS : ''}${entero.format(Math.abs(v))}`);
+  const conSigno = (v, f) => (v === null ? '—' : `${v > 0 ? '+' : v < 0 ? MENOS : ''}${f.format(Math.abs(v))}`);
+  const horaCDMX = (sello, segundos = false) => new Intl.DateTimeFormat('es-MX', {
+    timeZone: ZONA, hour: '2-digit', minute: '2-digit', ...(segundos ? { second: '2-digit' } : {}), hourCycle: 'h23',
+  }).format(new Date(sello));
+  const fechaHoraCDMX = (sello) => new Intl.DateTimeFormat('es-MX', { timeZone: ZONA, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(sello));
+  const fechaLarga = (dia) => new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${dia}T12:00:00Z`));
+  const hace = (min) => {
+    if (min < 60) return `hace ${min} min`;
+    const h = Math.floor(min / 60); const r = min % 60;
+    if (h < 48) return r ? `hace ${h} h ${String(r).padStart(2, '0')} min` : `hace ${h} h`;
+    return `hace ${Math.floor(h / 24)} días`;
+  };
+  const nombre = (g) => (g === 'SIN' ? 'SIN' : D.NOMBRES[g]);
+  const el = (tag, attrs = {}, ...hijos) => {
+    const n = document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => { if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v; else n.setAttribute(k, v); });
+    hijos.forEach((h) => n.append(h));
+    return n;
+  };
+  function tabla(destino, encabezados, filas, caption, pie) {
+    const t = el('table');
+    t.createCaption().textContent = caption;
+    const head = t.createTHead().insertRow();
+    encabezados.forEach((txt) => head.append(el('th', { scope: 'col', text: txt })));
+    const body = t.createTBody();
+    filas.forEach((fila) => { const tr = body.insertRow(); fila.forEach((c, i) => { const td = i === 0 ? el('th', { scope: 'row' }) : tr.insertCell(); if (c instanceof Node) td.append(c); else td.textContent = c; if (i === 0) tr.append(td); }); });
+    if (pie) { const tr = t.createTFoot().insertRow(); pie.forEach((c, i) => { const td = i === 0 ? el('th', { scope: 'row' }) : tr.insertCell(); if (c instanceof Node) td.append(c); else td.textContent = c; if (i === 0) tr.append(td); }); }
+    $(destino).replaceChildren(t);
+  }
+  const ahora = () => Date.now();
+  const hoy = () => D.fechaCDMX(ahora());
+
+  async function texto(url, recargar) {
+    const final = recargar ? `${url}?v=${ahora()}` : url;
+    const r = await fetch(final, { cache: recargar ? 'reload' : 'default', signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status} en ${url.split('/').pop()}`);
+    return r.text();
+  }
+
+  // ---------- A · Demanda ----------
+  const estado = {
+    meta: null, dia: null, ambito: 'SIN', hora: 1, nivel: 'regiones',
+    dias: new Map(), // dia -> {filas, leido (ms)}: última lectura válida de cada consulta
+    aviso: null, error: null,
+  };
+
+  function lecturaDelDia(filas) {
+    return filas.reduce((m, f) => (Date.parse(f.consultado) > Date.parse(m) ? f.consultado : m), filas[0].consultado);
+  }
+
+  async function cargarDia(dia, recargar) {
+    const csv = await texto(`${D.URL_BASE}/${dia}.csv`, recargar);
+    const filas = D.leerCSV(csv, dia);
+    estado.dias.set(dia, { filas, leido: ahora() });
+    return filas;
+  }
+
+  function mostrarError(error) {
+    estado.error = error;
+    $('d-contenido').hidden = true;
+    $('d-error').hidden = false;
+    const invalido = error instanceof D.DemandaInvalida;
+    $('d-error').querySelector('p').textContent = invalido
+      ? `La demanda publicada no cumple el contrato «demanda v1» (${error.message}). No se muestra ninguna cifra.`
+      : `No se pudo leer la demanda publicada (${error.message}). La generación mensual sigue disponible más abajo.`;
+    $('d-estado').textContent = 'Demanda no disponible.';
+    ['r-cobertura', 'r-referencia', 'r-barras', 'r-tabla'].forEach((id) => $(id).replaceChildren());
+    $('r-cobertura').textContent = 'Sin datos de demanda para comparar.';
+    console.error('MEM Monitor · demanda:', error);
+  }
+
+  async function iniciarDemanda() {
+    $('d-error').hidden = true;
+    $('d-estado').textContent = 'Cargando la demanda publicada…';
+    try {
+      const meta = D.leerMetadata(await texto(`${D.URL_BASE}/metadata.json`));
+      estado.meta = meta;
+      const dia = estado.dia && meta.dias.includes(estado.dia) ? estado.dia : meta.dias.at(-1);
+      const filas = await cargarDia(dia);
+      estado.dia = dia;
+      if (!estado.iniciado) {
+        estado.hora = D.ultimaHoraValida(filas, 'SIN') ?? 1;
+        estado.iniciado = true;
+      }
+      estado.error = null; estado.aviso = null;
+      llenarDias();
+      renderDemanda();
+    } catch (error) { mostrarError(error); }
+  }
+
+  async function actualizar() {
+    const boton = $('b-actualizar');
+    boton.disabled = true; boton.textContent = 'Actualizando…';
+    const previo = estado.dias.get(estado.dia);
+    const estabaEnUltima = previo && estado.hora === D.ultimaHoraValida(previo.filas, estado.ambito);
+    try {
+      const meta = D.leerMetadata(await texto(`${D.URL_BASE}/metadata.json`, true));
+      const filas = await cargarDia(estado.dia, true);
+      estado.meta = meta; estado.aviso = null;
+      if (estabaEnUltima) estado.hora = D.ultimaHoraValida(filas, estado.ambito) ?? estado.hora;
+      llenarDias();
+    } catch (error) {
+      // Se conserva la última lectura válida de ESTA consulta, con su fecha y un aviso.
+      estado.aviso = { error, cuando: ahora() };
+      console.error('MEM Monitor · actualización:', error);
     }
+    boton.disabled = false; boton.textContent = 'Actualizar';
+    renderDemanda();
   }
-  function sourceInfo(key) {
-    const part = dataset[key];
-    const last = key === 'demand' ? part.series.at(-1)?.timestamp : part.fetched_at;
-    const aged = last && Date.now() - Date.parse(last) > part.stale_after_hours * 3600000;
-    const historical = key === 'pml' && part.period < new Intl.DateTimeFormat('en-CA', {timeZone:dataset.timezone, year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    const status = part.status === 'official' && aged ? 'stale' : part.status;
-    $(`${key}-badge`).textContent = historical && status === 'official' ? 'HISTÓRICO' : statusLabels[status];
-    $(`${key}-badge`).dataset.status = status;
-    const host = $(`${key}-source`); host.replaceChildren();
-    const link = document.createElement('a'); link.href = part.source.url; link.textContent = `${part.source.name} ↗`; link.target = '_blank'; link.rel = 'noreferrer'; host.append(link);
-    const note = document.createElement('p');
-    note.textContent = part.fetched_at ? `Descarga: ${stampLabel(part.fetched_at)}. ${status === 'stale' ? 'Dato sin actualizar; consulta la fuente.' : ''} ${part.error || ''}` : 'Sin una descarga válida. No se sustituyen datos con ejemplos.';
-    host.append(note);
+
+  async function cambiarDia(dia) {
+    estado.dia = dia; estado.aviso = null;
+    if (!estado.dias.has(dia)) {
+      $('d-estado').textContent = `Cargando ${fechaLarga(dia)}…`;
+      try { await cargarDia(dia); } catch (error) { mostrarError(error); return; }
+    }
+    estado.error = null;
+    $('d-error').hidden = true;
+    renderDemanda();
   }
-  function table(target, headers, rows, caption) {
-    const el = document.createElement('table');
-    el.createCaption().textContent = caption;
-    const head = el.createTHead().insertRow();
-    headers.forEach(text => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = text; head.append(th); });
-    const body = el.createTBody();
-    rows.forEach(row => { const tr = body.insertRow(); row.forEach(text => { tr.insertCell().textContent = text; }); });
-    $(target).replaceChildren(el);
+
+  function llenarDias() {
+    const sel = $('f-dia');
+    const dias = [...estado.meta.dias].reverse();
+    sel.replaceChildren(...dias.map((d, i) => el('option', { value: d, text: `${fechaLarga(d)}${i === 0 ? ' · último publicado' : ''}` })));
+    sel.value = estado.dia;
+    const horas = $('f-hora');
+    if (!horas.options.length) horas.replaceChildren(...Array.from({ length: 24 }, (_, i) => el('option', { value: String(i + 1), text: `H${i + 1} · ${D.tramoHora(i + 1)}` })));
+    ['f-dia', 'f-ambito', 'f-hora', 'b-actualizar'].forEach((id) => { $(id).disabled = false; });
   }
-  function chart(target, rows, title, rowLabel) {
-    const host = $(target); host.replaceChildren();
-    if (!rows.length) { host.textContent = 'Sin observaciones disponibles.'; return; }
+
+  function notaFila(c, diaEsHoy) {
+    if (!c.fila) return 'Sin fila publicada para esta hora';
+    const partes = [];
+    if (c.estado === 'pendiente') partes.push('Pendiente en la última lectura');
+    else if (c.estado === 'sin_dato') partes.push('Sin dato en la última lectura');
+    partes.push(`consulta ${horaCDMX(c.consultado, true)} CDMX`);
+    if (diaEsHoy) {
+      const f = D.frescura(c.consultado, estado.dia, ahora());
+      if (f.estado === 'atrasada') partes.push(`lectura retrasada, ${hace(f.minutos)}`);
+    }
+    return partes.join(' · ');
+  }
+
+  function renderDemanda() {
+    const entrada = estado.dias.get(estado.dia);
+    if (!entrada || !estado.meta) return;
+    const { filas } = entrada;
+    const ultimo = estado.meta.dias.at(-1);
+    const esHoy = estado.dia === hoy();
+    $('d-contenido').hidden = false; $('d-error').hidden = true;
+    $('f-dia').value = estado.dia; $('f-ambito').value = estado.ambito; $('f-hora').value = String(estado.hora);
+
+    // contexto y estado de actualización
+    if (estado.dia !== ultimo) $('d-contexto').textContent = `Consulta histórica · ${fechaLarga(estado.dia)}`;
+    else if (ultimo < hoy()) $('d-contexto').textContent = `Último día disponible: ${fechaLarga(ultimo)}`;
+    else $('d-contexto').textContent = `Hoy · ${fechaLarga(estado.dia)}`;
+    if (estado.dia === ultimo) {
+      const f = D.frescura(estado.meta.ultima_lectura, estado.dia, ahora());
+      const etiqueta = f.estado === 'al_dia' ? 'Al día' : f.estado === 'atrasada' ? 'Atrasada: más de 90 min sin una lectura nueva' : 'Día anterior a hoy';
+      $('d-estado').textContent = `Consulta global a CENACE: ${fechaHoraCDMX(estado.meta.ultima_lectura)} CDMX · ${hace(f.minutos)} · ${etiqueta}`;
+      $('d-estado').dataset.estado = f.estado;
+    } else {
+      $('d-estado').textContent = `Última lectura guardada de ese día: ${fechaHoraCDMX(lecturaDelDia(filas))} CDMX`;
+      $('d-estado').dataset.estado = 'historico';
+    }
+    $('m-generado').textContent = estado.meta.generado_utc ? `${fechaHoraCDMX(estado.meta.generado_utc)} CDMX` : 'no declarado';
+    const aviso = $('d-aviso');
+    aviso.hidden = !estado.aviso;
+    if (estado.aviso) aviso.textContent = `No se pudo actualizar (${horaCDMX(estado.aviso.cuando)} CDMX: ${estado.aviso.error.message}). Se conserva la lectura válida cargada a las ${horaCDMX(entrada.leido)} CDMX (${hace(D.minutos(new Date(entrada.leido).toISOString(), ahora()))}).`;
+
+    // hora de corte
+    const ultimaValida = D.ultimaHoraValida(filas, estado.ambito);
+    $('b-ultima').disabled = ultimaValida === null;
+    const notaHora = $('d-nota-hora');
+    if (ultimaValida === null) {
+      notaHora.hidden = false;
+      notaHora.textContent = `Sin observaciones publicadas de ${nombre(estado.ambito)} en este día. H${estado.hora} queda como referencia de consulta: el pronóstico sigue disponible, observado y desvío quedan vacíos.`;
+    } else { notaHora.hidden = true; }
+
+    // 3 · cuatro cifras
+    const c = D.cifras(filas, estado.ambito, estado.hora);
+    const corte = `H${estado.hora} · ${D.tramoHora(estado.hora)}`;
+    $('k-demanda').textContent = c.demanda === null ? '—' : `${mw(c.demanda)} MW`;
+    $('k-demanda-nota').textContent = `${corte} · ${notaFila(c, esHoy)}`;
+    $('k-pronostico').textContent = c.pronostico === null ? '—' : `${mw(c.pronostico)} MW`;
+    $('k-pronostico-nota').textContent = c.pronostico === null ? `${corte} · sin pronóstico publicado` : `${corte} · disponible en la última lectura`;
+    $('k-desvio').textContent = c.desvio.mw === null ? '—' : `${conSigno(c.desvio.mw, entero)} MW`;
+    $('k-desvio').dataset.signo = c.desvio.mw === null ? '' : c.desvio.mw > 0 ? 'pos' : c.desvio.mw < 0 ? 'neg' : '';
+    $('k-desvio-nota').textContent = c.desvio.mw === null ? 'Sin desvío: falta la demanda o el pronóstico'
+      : `${c.desvio.pct === null ? 'sin %' : `${conSigno(c.desvio.pct, dos)} %`} · demanda − pronóstico`;
+    $('k-maximo').textContent = c.maximo ? `${mw(c.maximo.valor)} MW` : '—';
+    $('k-maximo-nota').textContent = `${c.maximo ? `H${c.maximo.hora} · ` : ''}${c.cobertura.con_dato}/${c.cobertura.horas} horas con dato entre H1 y H${estado.hora}`;
+
+    // 4 · curva
+    $('c-titulo').textContent = `${nombre(estado.ambito)} · ${fechaLarga(estado.dia)} · corte ${corte}`;
+    const puntos = D.serie(filas, estado.ambito);
+    dibujarCurva(puntos);
+    tabla('c-tabla', ['Hora', 'Tramo CDMX', 'Demanda MW', 'Pronóstico MW', 'Desvío MW', 'Estado', 'Consulta CDMX'],
+      puntos.map((p) => {
+        const x = D.cifras(filas, estado.ambito, p.hora);
+        const est = { ok: 'ok', pendiente: 'Pendiente en la última lectura', sin_dato: 'Sin dato', sin_fila: 'Sin fila' }[x.estado];
+        return [`H${p.hora}`, D.tramoHora(p.hora), mw(p.demanda), mw(p.pronostico), x.desvio.mw === null ? '—' : conSigno(x.desvio.mw, entero), est, x.consultado ? horaCDMX(x.consultado) : '—'];
+      }), `${nombre(estado.ambito)} · ${estado.dia} · MW por hora CENACE`);
+    const csvUrl = `${D.URL_BASE}/${estado.dia}.csv`;
+    $('m-csv').href = csvUrl; $('m-csv').textContent = `CSV de demanda · ${estado.dia} ↓`;
+    $('m-meta').href = `${D.URL_BASE}/metadata.json`;
+
+    renderComparacion(filas, esHoy);
+  }
+
+  function dibujarCurva(puntos) {
+    const host = $('c-curva');
+    const W = Math.max(280, Math.round(host.clientWidth || 720));
+    const H = W < 560 ? 230 : 300;
+    const m = { l: W < 560 ? 46 : 62, r: 12, t: 14, b: 30 };
+    const valores = puntos.flatMap((p) => [p.demanda, p.pronostico]).filter((v) => v !== null);
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 520 190'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `${title}. Fuente CENACE; valores completos en la tabla siguiente.`);
-    const add = (tag, attrs, content) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value)); if (content !== undefined) el.textContent = content; svg.append(el); return el; };
-    const min = Math.min(0, ...rows.map(r => r.value));
-    const max = Math.max(1, ...rows.map(r => r.value));
-    const position = r => r.hour ?? Date.parse(r.timestamp);
-    const span = position(rows.at(-1)) - position(rows[0]);
-    const x = i => 60 + (span ? (position(rows[i]) - position(rows[0])) / span * 434 : 217);
-    const y = value => 152 - (value - min) / (max - min) * 130;
-    [min, (min + max) / 2, max].forEach(v => { add('line', { x1:60, x2:494, y1:y(v), y2:y(v), class:'gridline' }); add('text', { x:52, y:y(v) + 4, 'text-anchor':'end' }, number(v)); });
-    const points = rows.map((r, i) => `${x(i)},${y(r.value)}`).join(' ');
-    if (target === 'pml-chart') add('polygon', { points:`${x(0)},${y(0)} ${points} ${x(rows.length-1)},${y(0)}`, class:'area' });
-    if (target === 'pml-chart') add('polyline', { points, class:'trace' });
-    rows.forEach((r, i) => { const dot = add('circle', { cx:x(i), cy:y(r.value), r:2.5, fill:'#83bedc' }); const tip = document.createElementNS(ns, 'title'); tip.textContent = `${rowLabel(r)}: ${number(r.value)}`; dot.append(tip); });
-    [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])].forEach(i => add('text', { x:x(i), y:179, 'text-anchor':'middle' }, rowLabel(rows[i])));
-    host.append(svg);
-  }
-  function metric(target, value, unit) {
-    $(target).replaceChildren(document.createTextNode(value === null ? '— ' : `${number(value)} `));
-    const small = document.createElement('small'); small.textContent = unit; $(target).append(small);
-  }
-  function renderPml() {
-    const part = dataset.pml;
-    const node = part.nodes.find(n => n.id === $('node-select').value);
-    const rows = node?.series ?? [];
-    const mean = rows.length ? rows.reduce((sum,r) => sum + r.value, 0) / rows.length : null;
-    metric('pml-value', mean, 'MXN/MWh');
-    if (mean !== null) $('pml-value').firstChild.textContent = `${mean.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})} `;
-    $('pml-caption').textContent = rows.length ? `Promedio aritmético de 24 horas · MDA · ${part.period}` : 'Sin precios verificados';
-    chart('pml-chart', rows, `PML ${node?.id || ''}`, r => `H${r.hour}`);
-    table('pml-table', ['Hora de operación', 'MXN/MWh'], rows.map(r => [r.hour, r.value.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})]), `PML · ${part.period ?? 'Sin fecha'}`);
-  }
-  function render() {
-    $('period').textContent = 'CORTES INDEPENDIENTES / FUENTES CENACE';
-    $('timezone').textContent = dataset.timezone;
-    const demand = dataset.demand;
-    const last = demand.series.at(-1);
-    metric('demand-value', last?.value ?? null, 'MW');
-    $('demand-caption').textContent = last ? `Observación: ${stampLabel(last.timestamp)} · neta` : 'Sin demanda verificada';
-    chart('demand-chart', demand.series, 'Demanda neta SIN', r => time(r.timestamp));
-    table('demand-table', ['Observación (CDMX)', 'MW'], demand.series.map(r => [stampLabel(r.timestamp), number(r.value)]), 'Capturas oficiales; no se interpolan intervalos');
-    $('market').textContent = `${dataset.pml.market} · SIN`;
-    $('node-select').replaceChildren(...dataset.pml.nodes.map(node => { const option = document.createElement('option'); option.value = node.id; option.textContent = `${node.name || node.id} · ${node.id}`; return option; }));
-    $('node-select').disabled = !dataset.pml.nodes.length;
-    renderPml();
-    const generation = dataset.generation;
-    const total = generation.items.reduce((sum, row) => sum + row.value, 0);
-    metric('generation-value', generation.items.length ? total / 1000000 : null, 'TWh');
-    if (generation.items.length) $('generation-value').firstChild.textContent = `${(total / 1000000).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})} `;
-    $('generation-caption').textContent = generation.items.length ? `Mes de operación: ${generation.period} · ${generation.liquidation}` : 'Sin generación verificada';
-    $('generation-bars').replaceChildren();
-    generation.items.forEach(row => {
-      const percent = total ? row.value / total * 100 : 0;
-      const div = document.createElement('div'); div.className = 'bar-row';
-      const label = document.createElement('div'); label.className = 'bar-label';
-      const name = document.createElement('span'); name.textContent = row.technology;
-      const value = document.createElement('span'); value.textContent = `${number(row.value)} MWh · ${percent.toFixed(1)}%`;
-      label.append(name, value);
-      const track = document.createElement('div'); track.className = 'bar-track'; track.setAttribute('aria-hidden', 'true');
-      const fill = document.createElement('div'); fill.className = 'bar-fill'; fill.style.width = `${percent}%`; track.append(fill); div.append(label, track); $('generation-bars').append(div);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('role', 'img');
+    const add = (tag, attrs, contenido, padre = svg) => { const n = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); if (contenido !== undefined) n.textContent = contenido; padre.append(n); return n; };
+    if (!valores.length) { host.replaceChildren(el('p', { class: 'ops-note', text: 'Sin demanda ni pronóstico publicados para este ámbito y día.' })); return; }
+    let lo = Math.min(...valores); let hi = Math.max(...valores);
+    const pad = Math.max((hi - lo) * 0.08, hi * 0.01, 1); lo -= pad; hi += pad;
+    const paso = (() => { const crudo = (hi - lo) / 4; const p = 10 ** Math.floor(Math.log10(crudo)); return [1, 2, 2.5, 5, 10].map((k) => k * p).find((k) => k >= crudo); })();
+    lo = Math.floor(lo / paso) * paso; hi = Math.ceil(hi / paso) * paso;
+    const x = (h) => m.l + (h - 1) / 23 * (W - m.l - m.r);
+    const y = (v) => m.t + (hi - v) / (hi - lo) * (H - m.t - m.b);
+    for (let v = lo; v <= hi + paso / 2; v += paso) {
+      add('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' });
+      add('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, entero.format(v));
+    }
+    const marcas = W < 560 ? [1, 6, 12, 18, 24] : [1, 3, 6, 9, 12, 15, 18, 21, 24];
+    marcas.forEach((h) => add('text', { x: x(h), y: H - 8, 'text-anchor': 'middle' }, `H${h}`));
+    // corte
+    add('line', { x1: x(estado.hora), x2: x(estado.hora), y1: m.t, y2: H - m.b, class: 'cut' });
+    add('text', { x: Math.min(x(estado.hora) + 6, W - m.r - 30), y: m.t + 12, class: 'cut-label' }, `H${estado.hora}`);
+    const linea = (campo, clase, etiqueta) => D.tramos(puntos, campo).forEach((t) => {
+      if (t.length > 1) add('polyline', { points: t.map((p) => `${x(p.hora)},${y(p.valor)}`).join(' '), class: clase });
+      t.forEach((p) => { const c = add('circle', { cx: x(p.hora), cy: y(p.valor), r: campo === 'demanda' ? 3 : 2, class: `${clase}-pt` }); add('title', {}, `${etiqueta} H${p.hora}: ${entero.format(p.valor)} MW`, c); });
     });
-    if (!generation.items.length) $('generation-bars').textContent = 'Sin observaciones disponibles.';
-    table('generation-table', ['Tecnología', 'MWh', '%'], generation.items.map(r => [r.technology, number(r.value), total ? (r.value / total * 100).toFixed(1) : '0.0']), `Generación liquidada · SEN · ${generation.period ?? 'Sin fecha'}`);
-    ['demand','pml','generation'].forEach(sourceInfo);
+    linea('pronostico', 'pron', 'Pronóstico');
+    linea('demanda', 'obs', 'Demanda observada');
+    const obs = puntos.filter((p) => p.demanda !== null).length;
+    svg.setAttribute('aria-label', `Demanda observada (línea continua, ${obs} horas con dato) y pronóstico (línea discontinua) de ${nombre(estado.ambito)} el ${estado.dia}, corte en H${estado.hora}. Valores completos en «Ver valores por hora».`);
+    host.replaceChildren(svg);
   }
-  async function load() {
-    $('dashboard').hidden = true; $('retry').hidden = true;
-    $('load-status').textContent = 'Cargando publicaciones de CENACE…';
+
+  // ---------- B · Comparación a la misma hora ----------
+  function renderComparacion(filas, esHoy) {
+    const r = D.comparacion(filas, estado.nivel, estado.hora);
+    document.querySelectorAll('.ops-levels button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nivel === estado.nivel)));
+    $('r-nivel-titulo').textContent = estado.nivel === 'regiones' ? 'región del SIN' : 'sistema';
+    const unidad = estado.nivel === 'regiones' ? 'regiones' : 'sistemas';
+    $('r-cobertura').textContent = `${fechaLarga(estado.dia)} · H${estado.hora} · ${D.tramoHora(estado.hora)} · ${r.cobertura.completas} de ${r.cobertura.total} ${unidad} con demanda y pronóstico`;
+
+    const ref = $('r-referencia');
+    ref.replaceChildren();
+    if (r.referencia) {
+      const s = r.referencia;
+      const b = el('button', { type: 'button', class: 'ops-ref-btn', 'data-gerencia': 'SIN' });
+      b.append(el('span', { class: 'ops-ref-kicker', text: 'Referencia agregada · no se suma a las regiones' }),
+        el('span', { text: `SIN · ${s.demanda === null ? notaFila(s, esHoy) : `${mw(s.demanda)} MW`} · pronóstico ${mw(s.pronostico)} MW · desvío ${s.desvio.mw === null ? '—' : `${conSigno(s.desvio.mw, entero)} MW (${s.desvio.pct === null ? 'sin %' : `${conSigno(s.desvio.pct, dos)} %`})`}` }));
+      if (estado.ambito === 'SIN') b.setAttribute('aria-current', 'true');
+      ref.append(b);
+    }
+
+    const escala = Math.max(1, ...r.filas.map((x) => Math.abs(x.desvio.pct ?? 0)));
+    $('r-barras').replaceChildren(...r.filas.map((x) => {
+      const b = el('button', { type: 'button', class: 'ops-bar', 'data-gerencia': x.gerencia });
+      if (x.gerencia === estado.ambito) b.setAttribute('aria-current', 'true');
+      const pista = el('span', { class: 'ops-bar-track', 'aria-hidden': 'true' });
+      if (x.desvio.pct !== null) {
+        const ancho = Math.abs(x.desvio.pct) / escala * 50;
+        const relleno = el('span', { class: `ops-bar-fill ${x.desvio.pct < 0 ? 'neg' : 'pos'}` });
+        relleno.style.width = `${ancho}%`;
+        relleno.style[x.desvio.pct < 0 ? 'right' : 'left'] = '50%';
+        pista.append(relleno);
+      }
+      const valor = x.desvio.mw === null
+        ? (x.estado === 'pendiente' ? `Pendiente en la última lectura · pronóstico ${mw(x.pronostico)} MW` : `Sin demanda · pronóstico ${mw(x.pronostico)} MW`)
+        : `${x.desvio.pct === null ? 'sin %' : `${conSigno(x.desvio.pct, dos)} %`} · ${conSigno(x.desvio.mw, entero)} MW`;
+      b.append(el('span', { class: 'ops-bar-name', text: nombre(x.gerencia) }), pista, el('span', { class: `ops-bar-value${x.desvio.mw === null ? ' vacio' : ''}`, text: valor }));
+      b.setAttribute('aria-label', `${nombre(x.gerencia)}: ${valor}. Ver su curva.`);
+      return b;
+    }));
+
+    const fila = (x) => {
+      const consulta = x.consultado ? `${horaCDMX(x.consultado, true)}${esHoy && D.frescura(x.consultado, estado.dia, ahora()).estado === 'atrasada' ? ' · retrasada' : ''}` : '—';
+      const est = x.estado === 'pendiente' ? 'Pendiente en la última lectura' : x.estado === 'sin_dato' ? 'Sin dato' : x.estado === 'sin_fila' ? 'Sin fila' : 'ok';
+      return [nombre(x.gerencia), mw(x.demanda), mw(x.pronostico), x.desvio.mw === null ? '—' : conSigno(x.desvio.mw, entero), x.desvio.pct === null ? '—' : conSigno(x.desvio.pct, dos), est, consulta];
+    };
+    tabla('r-tabla', ['Ámbito', 'Demanda MW', 'Pronóstico MW', 'Desvío MW', 'Desvío %', 'Estado', 'Consulta CDMX'],
+      r.filas.map(fila), `${unidad === 'regiones' ? 'Regiones del SIN' : 'Sistemas'} · ${estado.dia} · H${estado.hora} (todas las filas a la misma hora)`,
+      r.referencia ? [`SIN · referencia`, ...fila(r.referencia).slice(1)] : null);
+  }
+
+  // ---------- C · Generación mensual ----------
+  const TECNOLOGIAS = {
+    Eolica: 'Eólica', Fotovoltaica: 'Fotovoltaica', Biomasa: 'Biomasa', Carboelectrica: 'Carboeléctrica', 'Ciclo Combinado': 'Ciclo combinado',
+    'Combustion Interna': 'Combustión interna', Geotermoelectrica: 'Geotermoeléctrica', Hidroelectrica: 'Hidroeléctrica',
+    Nucleoelectrica: 'Nucleoeléctrica', 'Termica Convencional': 'Térmica convencional', 'Turbo Gas': 'Turbogás',
+  };
+  const mesLargo = (p) => new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${p}-15T12:00:00Z`));
+
+  async function cargarGeneracion() {
+    $('g-error').hidden = true;
+    $('g-estado').textContent = 'Cargando el reporte mensual…';
     try {
-      const response = await fetch('data/monitor.json', { cache:'no-store', signal:AbortSignal.timeout(10000) });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json(); validate(data); dataset = data; render();
-      $('dashboard').hidden = false; $('load-status').textContent = `Última ejecución del conector: ${stampLabel(dataset.generated_at)} · Consulta el corte de cada módulo`;
+      const r = await fetch('data/monitor.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status} en monitor.json`);
+      renderGeneracion(D.leerGeneracion(await r.json()));
     } catch (error) {
-      $('load-status').textContent = 'No se pudieron cargar los datos. Verifica el archivo JSON y abre el sitio mediante HTTP o GitHub Pages.';
-      $('retry').hidden = false; console.error('MEM Monitor:', error);
+      $('g-contenido').hidden = true; $('g-error').hidden = false;
+      $('g-error').querySelector('p').textContent = `No se pudo leer la generación mensual (${error.message}). La demanda del día no depende de este bloque.`;
+      $('g-estado').textContent = 'Generación no disponible.';
+      console.error('MEM Monitor · generación:', error);
     }
   }
-  $('node-select').addEventListener('change', renderPml);
-  $('retry').addEventListener('click', load);
-  setInterval(() => { if (dataset && !$('dashboard').hidden) ['demand','pml','generation'].forEach(sourceInfo); }, 60000);
-  load();
+
+  function renderGeneracion(g) {
+    if (!g.items.length) {
+      $('g-contenido').hidden = true;
+      $('g-estado').textContent = `Sin un reporte de generación válido. Último intento: ${fechaHoraCDMX(g.last_attempt_at)} CDMX.`;
+      return;
+    }
+    const total = g.items.reduce((s, x) => s + x.value, 0);
+    const items = [...g.items].sort((a, b) => b.value - a.value);
+    $('g-total').textContent = `${dos.format(total / 1e6)} TWh`;
+    $('g-mes').textContent = `${mesLargo(g.period)} (${g.period})`;
+    $('g-liquidacion').textContent = g.liquidation || 'No declarada';
+    $('g-publicacion').textContent = g.published_label || 'No declarada';
+    $('g-estado').textContent = `Descarga del reporte: ${fechaHoraCDMX(g.fetched_at)} CDMX${g.status === 'stale' ? ' · sin actualizar: consulta la fuente' : ''}`;
+    const maximo = items[0].value || 1;
+    $('g-barras').replaceChildren(...items.map((x) => {
+      const pct = total ? x.value / total * 100 : 0;
+      const fila = el('div', { class: 'ops-gen-row' });
+      const pista = el('span', { class: 'ops-gen-track', 'aria-hidden': 'true' });
+      const relleno = el('span', { class: 'ops-gen-fill' }); relleno.style.width = `${x.value / maximo * 100}%`; pista.append(relleno);
+      fila.append(el('span', { class: 'ops-gen-name', text: TECNOLOGIAS[x.technology] || x.technology }), el('span', { class: 'ops-gen-val', text: `${entero.format(x.value)} MWh · ${pct.toFixed(1)} %` }), pista);
+      return fila;
+    }));
+    tabla('g-tabla', ['Tecnología', 'MWh', '%'], items.map((x) => [TECNOLOGIAS[x.technology] || x.technology, entero.format(x.value), (total ? x.value / total * 100 : 0).toFixed(1)]),
+      `Generación liquidada · SEN · ${g.period} · ${g.liquidation || ''}`, ['Total', entero.format(total), '100.0']);
+    $('g-contenido').hidden = false;
+  }
+
+  // ---------- eventos ----------
+  $('f-dia').addEventListener('change', (e) => cambiarDia(e.target.value));
+  $('f-ambito').addEventListener('change', (e) => { estado.ambito = e.target.value; estado.nivel = D.nivelDe(estado.ambito); renderDemanda(); });
+  $('f-hora').addEventListener('change', (e) => { estado.hora = Number(e.target.value); renderDemanda(); });
+  $('b-ultima').addEventListener('click', () => {
+    const h = D.ultimaHoraValida(estado.dias.get(estado.dia).filas, estado.ambito);
+    if (h !== null) { estado.hora = h; renderDemanda(); }
+  });
+  $('b-actualizar').addEventListener('click', actualizar);
+  $('d-reintentar').addEventListener('click', () => { if (estado.meta && estado.dia && !estado.dias.has(estado.dia)) cambiarDia(estado.dia); else iniciarDemanda(); });
+  $('g-reintentar').addEventListener('click', cargarGeneracion);
+  document.querySelector('.ops-levels').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-nivel]');
+    if (!b || !estado.dias.has(estado.dia)) return;
+    estado.nivel = b.dataset.nivel;
+    if (!D.perteneceA(estado.ambito, estado.nivel)) estado.ambito = 'SIN';
+    renderDemanda();
+  });
+  const abrirCurva = (e) => {
+    const b = e.target.closest('button[data-gerencia]');
+    if (!b) return;
+    estado.ambito = b.dataset.gerencia; // conserva nivel, fecha y hora
+    renderDemanda();
+    document.getElementById('demanda').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+  $('r-barras').addEventListener('click', abrirCurva);
+  $('r-referencia').addEventListener('click', abrirCurva);
+  let ancho = 0;
+  window.addEventListener('resize', () => { const w = $('c-curva').clientWidth; if (w && w !== ancho) { ancho = w; renderDemanda(); } });
+  setInterval(() => { if (!estado.error) renderDemanda(); }, 60000); // antigüedad recalculada cada minuto
+
+  iniciarDemanda();
+  cargarGeneracion();
 })();

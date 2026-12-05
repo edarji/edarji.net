@@ -8,6 +8,12 @@ Lalo rechazó la versión de rostro frontal de `017cb09`. La edición vigente pa
 
 Estas instrucciones sustituyen las recomendaciones de cierre inferior en #20 y la integración de #23.
 
+## Ajuste de proporción · 5 de diciembre de 2026
+
+Después de integrar #24, Lalo pidió reducir ligeramente la cabeza porque se veía grande respecto al cuerpo. Esta revisión parte de la imagen exacta seleccionada por él y reduce la cabeza junto con el mohawk, conservando la inclinación hacia el trapeador y las facciones de la revisión anterior. El piano sigue pintado sobre la pared y la composición permanece en la cabecera.
+
+Se sustituyen los tres WebP con las mismas dimensiones y rutas. La edición queda documentada en `prompt-proporcion.txt`. Se inspeccionó visualmente la imagen y se verificaron la decodificación, las dimensiones y los hashes de Git de los archivos exportados.
+
 ## Archivos y cambio
 
 - `assets/sala-maquinas-jazz-1600.webp`: 1600 × 533; escritorio.

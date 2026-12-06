@@ -1,0 +1,15 @@
+Use case: precise-object-edit.
+Output: a single corrected panoramic 3:1 HEADER image for MEM Monitor.
+
+INPUT ROLES:
+Image 1 is the EXACT USER-SELECTED EDIT SOURCE. Use it as the base canvas, retaining its scene, camera, composition, person, body and objects.
+Image 2 is ONLY a supporting reference for the painted LEFT WALL vignette. Transfer that left-wall artwork into image 1; do not substitute image 2 as the base or use it to change the rest of the scene.
+
+REQUESTED FACE CORRECTION on the man mopping near left of center:
+Make the entire head and grey-white mohawk approximately 15–18% smaller than in image 1, with a natural join at the existing neck and collar. The user says the head still feels oversized. Additionally, correct the oversized CHIN: make the chin subtly shorter vertically, less protruding and less bulky, with a gentler naturally rounded jaw contour. Reduce excess mass below the lower lip and soften the exaggerated chin shadow. Keep his recognizable facial identity, eyes, nose, mouth, age and expression; do not invent a different face. Keep the exact downward head tilt and gaze toward the mop/floor. He must not look at the camera. Keep all body and shoulder dimensions, ivory tuxedo with black lapels and bow tie, hand placements, stance and mop unchanged. Do not create an elongated neck.
+
+LEFT WALL ART:
+Reproduce the left-wall artwork from image 2 in the same position, scale, colors and weathered stencil treatment: ochre light/energy symbol and curved swoosh, large aged off-white text reading EXACTLY "Aquí solo energía limpia, gracias", cleaning tools (broom, mop, spray bottle, bucket), a small drawn Edarji in tuxedo with mohawk, and the small hand-drawn word "edarji". Keep all accents and spelling. It is flat paint on the left brick/plaster wall with its old texture showing through, opposite the musical instruments. Keep it as artwork on that wall, not a second real person.
+
+LOCK THE REST OF IMAGE 1:
+Same 3:1 full panorama, blue industrial turbine hall, brick and worn plaster, tall windows, massive machinery, amber lamps, wet floor and reflections, slight artistic glaze/transparency on the main man, metal bucket and mop, all jazz instruments on the right. The piano remains PAINTED FLAT ON THE RIGHT WALL. No crop, no reframing, no extra objects or interface. Preserve the existing detailed realistic mural appearance. The corrected head and chin must look understated, anatomically natural and proportionate to the unchanged body.

@@ -22,6 +22,14 @@ El personaje principal conserva la mirada hacia el trapeador; el piano permanece
 
 Se inspeccionaron la proporción, los textos y los elementos del mural. Los tres WebP conservan sus dimensiones y rutas, y se verificaron su decodificación y sus hashes de Git. Esta revisión de arte no incluye una nueva prueba visual del sitio en navegador.
 
+## Cabeza, mentón y grafiti · 6 de diciembre de 2026
+
+Lalo pidió reducir un poco más la cabeza y el mentón del personaje. La edición usa como base la imagen exacta que seleccionó, conserva la inclinación hacia el trapeador e incorpora el mural izquierdo de la versión posterior. El segundo pase modifica únicamente el grafiti: esténcil negro y marfil, bordes de aerosol, letras y pintura desgastadas, un rayo ocre, artículos de limpieza y un pequeño Edarji dibujado. Conserva la frase **«Aquí solo energía limpia, gracias»** y la cara corregida.
+
+**Ubicación confirmada: arriba, en la cabecera del MEM Monitor, una sola vez.** El HTML y CSS de `a1ce40a5` ya contienen la imagen en `.ops-head > .ops-strip`, antes de los datos. No hay una copia artística al final. La sustitución de assets conserva esa colocación.
+
+Prompts de esta revisión: `prompt-cabeza-menton.txt` y `prompt-grafiti.txt`. Se inspeccionó el arte final y se comprobaron decodificación, dimensiones y hashes de Git de las tres exportaciones WebP.
+
 ## Archivos y cambio
 
 - `assets/sala-maquinas-jazz-1600.webp`: 1600 × 533; escritorio.

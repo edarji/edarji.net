@@ -14,6 +14,14 @@ Después de integrar #24, Lalo pidió reducir ligeramente la cabeza porque se ve
 
 Se sustituyen los tres WebP con las mismas dimensiones y rutas. La edición queda documentada en `prompt-proporcion.txt`. Se inspeccionó visualmente la imagen y se verificaron la decodificación, las dimensiones y los hashes de Git de los archivos exportados.
 
+## Energía limpia en la pared izquierda
+
+La nueva petición de Lalo reduce un poco más la cabeza del personaje y añade el letrero **«Aquí solo energía limpia, gracias»** en la pared opuesta a los instrumentos. Debajo aparecen artículos de limpieza pintados como esténcil —escoba, trapeador, atomizador y cubeta—, un pequeño Edarji dibujado con smoking y mohawk, y su nombre dibujado. La pintura deja ver el desgaste de la pared y mantiene la escena industrial azul.
+
+El personaje principal conserva la mirada hacia el trapeador; el piano permanece pintado en la pared derecha. La imagen sigue siendo la cabecera única del monitor. La edición se documenta en `prompt-energia-limpia.txt` y el texto alternativo de la cabecera incorpora el letrero.
+
+Se inspeccionaron la proporción, los textos y los elementos del mural. Los tres WebP conservan sus dimensiones y rutas, y se verificaron su decodificación y sus hashes de Git. Esta revisión de arte no incluye una nueva prueba visual del sitio en navegador.
+
 ## Archivos y cambio
 
 - `assets/sala-maquinas-jazz-1600.webp`: 1600 × 533; escritorio.
@@ -21,7 +29,7 @@ Se sustituyen los tres WebP con las mismas dimensiones y rutas. La edición qued
 - `diseno/mem-cabecera/sala-maquinas-jazz-2172.webp`: máster 2172 × 724.
 - `mem-monitor/index.html`: usa la escena en `.ops-strip` de la cabecera y retira la figura inferior.
 - `mem-monitor/monitor.css`: conserva la panorámica completa con `object-fit:contain`; texto y arte ocupan áreas distintas en escritorio, y la franja precede al título en móvil.
-- `prompt-piano.txt` y `prompt-rostro.txt`: trazabilidad de las dos ediciones.
+- `prompt-piano.txt`, `prompt-rostro.txt`, `prompt-proporcion.txt` y `prompt-energia-limpia.txt`: trazabilidad de las ediciones.
 
 Carga prioritaria de la imagen de cabecera, con dimensiones explícitas y `srcset`. La escena ocupa una sola instancia; los datos siguen sobre superficies opacas.
 

@@ -114,7 +114,7 @@ def parse_generation(text):
         if len(row) != len(headers) or row[0] != 'SEN':
             raise ValueError('Fila de generación incompatible')
         day = datetime.strptime(row[1], '%d/%m/%Y').date(); hour = int(row[2])
-        if not 1 <= hour <= 24 or (day, hour) in seen:
+        if not 1 <= hour <= 25 or (day, hour) in seen:
             raise ValueError('Hora duplicada o incompatible')
         seen.add((day, hour)); months.add((day.year, day.month))
         for i, cell in enumerate(row[3:]):
@@ -123,7 +123,10 @@ def parse_generation(text):
     if len(months) != 1:
         raise ValueError('Más de un mes o sin observaciones')
     year, month = months.pop()
-    if len(seen) != calendar.monthrange(year, month)[1] * 24:
+    expected = {(date(year, month, day), hour)
+                for day in range(1, calendar.monthrange(year, month)[1] + 1)
+                for hour in range(1, 25)}
+    if not expected.issubset(seen):
         raise ValueError('Mes incompleto; no se agregan valores faltantes')
     liquidation = re.search(r'Proceso de Liquidacion:\s*([^\r\n]+)', preamble)
     published = re.search(r'creado el ([^\r\n]+? hrs\.)', preamble)

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="MEM Monitor · México · Operación y fundamentos: demanda observada y pronóstico por sistema y región del CENACE, comparación regional a la misma hora y generación mensual por tecnología.">
+<meta name="description" content="MEM Monitor · México · Operación y fundamentos: demanda observada y pronóstico por sistema y región del CENACE, comparación regional a la misma hora y estacionalidad de la generación semanal.">
 <title>MEM Monitor · Operación y fundamentos — Eduardo Arriola</title>
 <link rel="icon" href="../assets/mem-energy.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="monitor.css">
-<script src="../script.js" defer></script><script src="demanda.js" defer></script><script src="monitor.js" defer></script>
+<script src="../script.js" defer></script><script src="demanda.js" defer></script><script src="generacion-semanal.js" defer></script><script src="monitor.js" defer></script>
 </head>
 <body class="markets-page ops-page">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -39,7 +39,7 @@
       </nav>
       <h1 id="ops-title">MEM <em>Monitor</em></h1>
       <p class="ops-sub">México · Operación y fundamentos</p>
-      <p class="ops-lead">Demanda observada y pronóstico por sistema y región, con contexto de generación mensual. Consulta el periodo y la hora de cada bloque.</p>
+      <p class="ops-lead">Demanda observada y pronóstico por sistema y región, con contexto de generación semanal. Consulta el periodo y la hora de cada bloque.</p>
     </div>
   </section>
 
@@ -110,27 +110,30 @@
       <div class="ops-table-scroll" id="r-tabla"></div>
     </section>
 
-    <!-- Bloque C · Generación por tecnología -->
+    <!-- Bloque C · Estacionalidad de la generación semanal -->
     <section class="ops-block" id="generacion" aria-labelledby="generacion-title">
       <header class="ops-block-head">
-        <p class="card-kicker">C · Fundamentos · SEN · MWh</p>
-        <h2 id="generacion-title">Generación por tecnología · Último mes publicado</h2>
+        <p class="card-kicker">C · Fundamentos · SEN · GWh por semana</p>
+        <h2 id="generacion-title">Generación semanal · Estacionalidad</h2>
       </header>
-      <p id="g-estado" role="status">Cargando el reporte mensual…</p>
+      <p id="g-estado" role="status">Cargando la generación semanal…</p>
       <div id="g-error" class="ops-error" role="alert" hidden><p></p><button type="button" id="g-reintentar">Reintentar</button></div>
       <div id="g-contenido" hidden>
-        <div class="ops-gen-grid">
-          <dl class="ops-gen-meta">
-            <div><dt>Total</dt><dd id="g-total"></dd></div>
-            <div><dt>Mes de operación</dt><dd id="g-mes"></dd></div>
-            <div><dt>Cobertura</dt><dd>SEN · Sistema Eléctrico Nacional (SIN + BCA + BCS)</dd></div>
-            <div><dt>Liquidación</dt><dd id="g-liquidacion"></dd></div>
-            <div><dt>Publicación CENACE</dt><dd id="g-publicacion"></dd></div>
-          </dl>
-          <div id="g-barras" class="ops-gen-bars"></div>
-        </div>
-        <p class="ops-note">Energía liquidada del mes completo, independiente del día de demanda elegido arriba. Participación sobre el total del mismo reporte. 1 TWh = 1,000,000 MWh.</p>
-        <details class="ops-details"><summary>Ver tabla de generación</summary><div class="ops-table-scroll" id="g-tabla"></div></details>
+        <dl class="ops-gen-meta">
+          <div><dt>Última semana completa</dt><dd id="g-total"></dd><dd id="g-ultima" class="ops-gen-sub"></dd></div>
+          <div><dt>Año ISO de la línea</dt><dd id="g-anio"></dd><dt>Liquidación</dt><dd id="g-liquidacion"></dd></div>
+          <div><dt>Último día con registros</dt><dd id="g-corte"></dd><dt>Cobertura</dt><dd>SEN · SIN + BCA + BCS</dd></div>
+        </dl>
+        <figure class="ops-figure ops-gen-figure">
+          <figcaption>
+            <span>Generación liquidada · SEN</span>
+            <span class="ops-gen-legend"><span class="ops-gen-current" id="g-leyenda-anio"></span><span class="ops-gen-history" id="g-leyenda-historico"></span></span>
+          </figcaption>
+          <div id="g-curva" class="ops-gen-chart"></div>
+          <p class="ops-note" id="g-nota"></p>
+          <p class="ops-note" id="g-parcial" hidden></p>
+          <details class="ops-details"><summary>Ver valores por semana</summary><div class="ops-table-scroll" id="g-tabla"></div></details>
+        </figure>
       </div>
     </section>
 
@@ -159,13 +162,14 @@
         </div>
         <div>
           <h3>Generación</h3>
-          <p><a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx" rel="noopener">CENACE · Energía generada por tipo de tecnología ↗</a>. Suma de MWh por tecnología del mes completo, SEN, con la liquidación y la publicación indicadas. SEN no es SIN: no se compara esa energía mensual con la potencia horaria de demanda.</p>
+          <p><a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx" rel="noopener">CENACE · Energía generada por tipo de tecnología ↗</a>. Energía horaria de todas las tecnologías del SEN, sumada por semana ISO (lunes–domingo) y dividida entre 1,000 para expresarla en GWh. Cada punto es el total de esa semana; la selección de demanda no altera esta serie.</p>
+          <p>La banda muestra el mínimo y máximo entre los totales de la misma semana de años anteriores, con al menos dos años completos por semana y sin incluir el año de la línea. Las semanas parciales y los huecos no se dibujan ni se rellenan. Una semana ISO puede incluir días del año calendario contiguo; las fechas y la cobertura aparecen en la tabla.</p>
           <p>Intercambios, reservas y generación por tecnología intradía quedan para ampliaciones posteriores con fuentes verificadas.</p>
           <h3>Descargas</h3>
           <ul class="ops-downloads">
             <li><a id="m-csv" href="#">CSV de demanda del día ↓</a></li>
             <li><a id="m-meta" href="#">metadata.json de demanda ↓</a></li>
-            <li><a href="data/monitor.json" download>JSON de generación mensual ↓</a></li>
+            <li><a href="data/generacion-semanal.json" download>JSON de generación semanal ↓</a></li>
           </ul>
         </div>
       </div>

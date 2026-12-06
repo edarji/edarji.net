@@ -1,0 +1,11 @@
+{
+  "url": "https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx",
+  "source_file": "Generacion Liquidada_L0 SEN octubre 2021 v2021 11 14_05 00 01.csv",
+  "raw_sha256": "5ebafb666b7fd6971ecf7d99e68f9193b7557d60c84dec3328063c8f7ece8ae0",
+  "fixture_sha256": "222d4388b68f1f8040cc8aedda1c643b19c6ca079e8672c23fd2b46bc4cfeac2",
+  "normalization": "CSV reserialized as UTF-8/LF; trailing CR removed from preamble cells. All hourly values and keys retained.",
+  "period": "2021-10",
+  "liquidation": "Original (L0)",
+  "rows": 745,
+  "total_mwh": "27626322.4019"
+}

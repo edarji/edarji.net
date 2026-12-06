@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "metric": "generation",
+  "unit": "GWh",
+  "system": "SEN",
+  "calendar": "ISO-8601",
+  "current_year": 2026,
+  "status": "official",
+  "generated_at": "2026-12-06T00:00:00Z",
+  "fetched_at": "2026-12-06T00:00:00Z",
+  "source": {
+    "name": "CENACE · Energía generada por tipo de tecnología",
+    "url": "https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx",
+    "liquidation": "Original (L0)",
+    "liquidation_policy": "L0_only",
+    "last_observed_date": "2026-10-31",
+    "last_complete_date": "2026-10-25"
+  },
+  "history": {
+    "from_year": 2021,
+    "to_year": 2025,
+    "available_years": [],
+    "min_years": 2
+  },
+  "weeks": [
+    {
+      "week": 41,
+      "start_date": "2026-10-05",
+      "end_date": "2026-10-11",
+      "current_gwh": 7260.6327036,
+      "current_status": "complete",
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": null,
+      "historical_max_gwh": null,
+      "historical_years": []
+    },
+    {
+      "week": 42,
+      "start_date": "2026-10-12",
+      "end_date": "2026-10-18",
+      "current_gwh": 7026.2188204,
+      "current_status": "complete",
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": null,
+      "historical_max_gwh": null,
+      "historical_years": []
+    },
+    {
+      "week": 43,
+      "start_date": "2026-10-19",
+      "end_date": "2026-10-25",
+      "current_gwh": 6765.2985341,
+      "current_status": "complete",
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": null,
+      "historical_max_gwh": null,
+      "historical_years": []
+    },
+    {
+      "week": 44,
+      "start_date": "2026-10-26",
+      "end_date": "2026-11-01",
+      "current_gwh": null,
+      "current_status": "partial",
+      "partial_gwh": 5773.3439248,
+      "days_observed": 6,
+      "hours_observed": 144,
+      "hours_expected": null,
+      "historical_min_gwh": null,
+      "historical_max_gwh": null,
+      "historical_years": []
+    }
+  ]
+}

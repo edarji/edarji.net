@@ -1,0 +1,18 @@
+Use case: precise-object-edit.
+Edit target: the provided current 3:1 panoramic MEM Monitor header. Make only the following requested changes, preserving the entire panoramic scene and its composition.
+
+1. The real man mopping at left of center: make his whole head INCLUDING his grey-white mohawk another 12–15 percent smaller than it is in this input. Keep the same recognizable facial identity and expression, the exact downward inclination, and his gaze toward the mop and floor. Scale the whole head proportionately, not just the face. Keep his body, shoulders, ivory tuxedo with black lapels, hands, and stance unchanged in size and position. Blend naturally at the neck and collar. No eye contact with viewer. Do not replace his face.
+
+2. On the LEFT brick wall, opposite the musical instruments at right, add a tasteful ORIGINAL painted street-art vignette with an energy/cleaning visual pun. Everything in this new vignette is painted flat onto the existing left wall, with the same perspective and light and its worn plaster/brick texture showing through. Use aged off-white, charcoal and restrained faded ochre, rough stencil edges, subtle spray overspray and light translucent weathering, visually integrated into the blue industrial hall. Leave the architecture recognizable.
+
+3. The wall sign must read exactly this Spanish sentence, with correct accents and all words legible:
+"Aquí solo energía limpia, gracias"
+Set in a simple bold, legible hand-cut stencil arrangement. Suggested line breaks:
+"Aquí solo"
+"energía limpia,"
+"gracias"
+Do NOT omit or substitute words. Paint directly on the wall; no floating text, UI label or framed graphic. This sign belongs on the left wall only.
+
+4. Below/around that sign paint a compact, witty stencil grouping of CLEANING ITEMS: a broom, a mop, a spray bottle and a bucket. Include a small DRAWN Edarji character as part of this wall artwork: an original monochrome stencil/line-drawn figure with the man's distinctive short mohawk and tuxedo, seen in a small side view with a cleaning tool. Give this little wall character natural body proportions and a small head. Add a small hand-drawn "edarji" tag beside it. This little figure is wall art, not a second real person standing in the hall. Keep the additions on the left wall so they balance the jazz instruments on the right. The scene remains primarily realistic, with the street-art insert visibly painted.
+
+INVARIANTS: retain exact 3:1 wide canvas and camera perspective, deep blue industrial turbine hall, old bricks and peeling wall paint, windows, turbines, amber lighting, floor reflections, main man's subtle artistic glaze/transparency, mop and bucket on floor, and every jazz instrument on the right. The piano must remain PAINTED FLAT ON THE RIGHT WALL. Keep all other scene content and placement unchanged. No copied famous street-art composition, no artist signature, no new human figures except the requested tiny drawn wall character.

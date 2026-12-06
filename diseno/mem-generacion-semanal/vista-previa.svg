@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 310" width="1140" height="310" role="img" aria-labelledby="g-svg-titulo g-svg-desc">
+<title id="g-svg-titulo">Generación semanal SEN · 2026 · GWh</title>
+<desc id="g-svg-desc">Semanas ISO de lunes a domingo. Histórico 2021–2025; banda mínimo–máximo sólo con dos o más años por semana. Línea hasta la semana que termina el 2026-10-25. Las líneas y la banda se interrumpen cuando falta una semana completa. Los valores exactos están en la tabla.</desc>
+<rect width="1140" height="310" fill="#0b0b0c"/>
+<g fill="#a1a1a6" font-family="IBM Plex Mono,monospace" font-size="11">
+<text x="54" y="16">GWh</text>
+<line x1="54" x2="1126" y1="262" y2="262" stroke="#2c2c2e" stroke-width="1"/>
+<text x="46" y="266" text-anchor="end">4,000</text>
+<line x1="54" x2="1126" y1="215.2" y2="215.2" stroke="#2c2c2e" stroke-width="1"/>
+<text x="46" y="219.2" text-anchor="end">5,000</text>
+<line x1="54" x2="1126" y1="168.4" y2="168.4" stroke="#2c2c2e" stroke-width="1"/>
+<text x="46" y="172.4" text-anchor="end">6,000</text>
+<line x1="54" x2="1126" y1="121.6" y2="121.6" stroke="#2c2c2e" stroke-width="1"/>
+<text x="46" y="125.6" text-anchor="end">7,000</text>
+<line x1="54" x2="1126" y1="74.8" y2="74.8" stroke="#2c2c2e" stroke-width="1"/>
+<text x="46" y="78.8" text-anchor="end">8,000</text>
+<line x1="54" x2="1126" y1="28" y2="28" stroke="#2c2c2e" stroke-width="1"/>
+<text x="46" y="32" text-anchor="end">9,000</text>
+<text x="54" y="282" text-anchor="middle">1</text>
+<text x="136.46" y="282" text-anchor="middle">5</text>
+<text x="239.54" y="282" text-anchor="middle">10</text>
+<text x="342.62" y="282" text-anchor="middle">15</text>
+<text x="445.69" y="282" text-anchor="middle">20</text>
+<text x="548.77" y="282" text-anchor="middle">25</text>
+<text x="651.85" y="282" text-anchor="middle">30</text>
+<text x="754.92" y="282" text-anchor="middle">35</text>
+<text x="858" y="282" text-anchor="middle">40</text>
+<text x="961.08" y="282" text-anchor="middle">45</text>
+<text x="1064.15" y="282" text-anchor="middle">50</text>
+<text x="1126" y="282" text-anchor="middle">53</text>
+<text x="1126" y="301" text-anchor="end">Semana ISO</text>
+</g>
+<polygon class="gen-band" data-weeks="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52" points="54,181.78 74.62,166.65 95.23,166.47 115.85,165 136.46,168.72 157.08,169.26 177.69,158.33 198.31,158.85 218.92,157.88 239.54,151.02 260.15,151.2 280.77,158.5 301.38,139.97 322,128.76 342.62,138.12 363.23,121.18 383.85,121.53 404.46,116.43 425.08,101.14 445.69,93.14 466.31,79.72 486.92,83.07 507.54,79.06 528.15,81 548.77,76.2 569.38,90.92 590,97.39 610.62,85.69 631.23,83.95 651.85,94.85 672.46,93.08 693.08,83.12 713.69,87.58 734.31,89.85 754.92,92.79 775.54,93.56 796.15,101.97 816.77,102.97 837.38,105.32 858,119.78 878.62,126.12 899.23,132.19 919.85,127.18 940.46,148.43 961.08,147.06 981.69,153.36 1002.31,153.08 1022.92,157.2 1043.54,158.78 1064.15,167.26 1084.77,165.29 1105.38,195.89 1105.38,213.08 1084.77,206.72 1064.15,182.55 1043.54,177.61 1022.92,181.57 1002.31,182.29 981.69,187.18 961.08,178.76 940.46,180.9 919.85,163.05 899.23,161.36 878.62,151.32 858,153.36 837.38,147.82 816.77,143.73 796.15,146.42 775.54,139.85 754.92,134.42 734.31,127.54 713.69,127.77 693.08,128.7 672.46,129.38 651.85,126.39 631.23,127.13 610.62,131.64 590,132.98 569.38,143.97 548.77,124.96 528.15,123.73 507.54,117.09 486.92,133.94 466.31,129.21 445.69,139.48 425.08,143 404.46,141.58 383.85,149.73 363.23,154.95 342.62,159.47 322,167.59 301.38,188.84 280.77,172.49 260.15,176 239.54,175.41 218.92,179.02 198.31,182.85 177.69,203.27 157.08,186.55 136.46,195.82 115.85,188.39 95.23,189.53 74.62,188.86 54,205.53" fill="#2a3340" stroke="#596575" stroke-width="1" stroke-linejoin="round"/>
+<polyline class="gen-line" data-weeks="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43" points="54,205.71 74.62,164.92 95.23,164.69 115.85,163.11 136.46,166.85 157.08,176.43 177.69,160.94 198.31,151.54 218.92,155.64 239.54,139.32 260.15,138.68 280.77,152.08 301.38,130.91 322,150.96 342.62,133.75 363.23,116.12 383.85,115.02 404.46,106.76 425.08,96.68 445.69,89.61 466.31,86.01 486.92,90.85 507.54,90.76 528.15,88.99 548.77,83.7 569.38,76.74 590,79.94 610.62,83.54 631.23,84.4 651.85,70.89 672.46,66.89 693.08,73.13 713.69,70.78 734.31,65.89 754.92,63.58 775.54,70.63 796.15,74.74 816.77,93.65 837.38,88.97 858,101.88 878.62,109.4 899.23,120.37 919.85,132.58" fill="none" stroke="#64d2ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="gen-point" data-week="1" cx="54" cy="205.71" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="2" cx="74.62" cy="164.92" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="3" cx="95.23" cy="164.69" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="4" cx="115.85" cy="163.11" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="5" cx="136.46" cy="166.85" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="6" cx="157.08" cy="176.43" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="7" cx="177.69" cy="160.94" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="8" cx="198.31" cy="151.54" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="9" cx="218.92" cy="155.64" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="10" cx="239.54" cy="139.32" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="11" cx="260.15" cy="138.68" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="12" cx="280.77" cy="152.08" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="13" cx="301.38" cy="130.91" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="14" cx="322" cy="150.96" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="15" cx="342.62" cy="133.75" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="16" cx="363.23" cy="116.12" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="17" cx="383.85" cy="115.02" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="18" cx="404.46" cy="106.76" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="19" cx="425.08" cy="96.68" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="20" cx="445.69" cy="89.61" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="21" cx="466.31" cy="86.01" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="22" cx="486.92" cy="90.85" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="23" cx="507.54" cy="90.76" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="24" cx="528.15" cy="88.99" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="25" cx="548.77" cy="83.7" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="26" cx="569.38" cy="76.74" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="27" cx="590" cy="79.94" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="28" cx="610.62" cy="83.54" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="29" cx="631.23" cy="84.4" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="30" cx="651.85" cy="70.89" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="31" cx="672.46" cy="66.89" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="32" cx="693.08" cy="73.13" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="33" cx="713.69" cy="70.78" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="34" cx="734.31" cy="65.89" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="35" cx="754.92" cy="63.58" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="36" cx="775.54" cy="70.63" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="37" cx="796.15" cy="74.74" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="38" cx="816.77" cy="93.65" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="39" cx="837.38" cy="88.97" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="40" cx="858" cy="101.88" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="41" cx="878.62" cy="109.4" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="42" cx="899.23" cy="120.37" r="2.5" fill="#64d2ff"/>
+<circle class="gen-point" data-week="43" cx="919.85" cy="132.58" r="2.5" fill="#64d2ff"/>
+<rect class="gen-hit" x="54" y="28" width="10.31" height="234" fill="transparent"><title>S1 · 2026: 5,202.8 GWh · Histórico: 5,206.63–5,714.15 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="64.31" y="28" width="20.62" height="234" fill="transparent"><title>S2 · 2026: 6,074.29 GWh · Histórico: 5,562.91–6,037.32 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="84.92" y="28" width="20.62" height="234" fill="transparent"><title>S3 · 2026: 6,079.35 GWh · Histórico: 5,548.57–6,041.28 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="105.54" y="28" width="20.62" height="234" fill="transparent"><title>S4 · 2026: 6,113.04 GWh · Histórico: 5,572.87–6,072.6 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="126.15" y="28" width="20.62" height="234" fill="transparent"><title>S5 · 2026: 6,033.07 GWh · Histórico: 5,414.06–5,993.13 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="146.77" y="28" width="20.62" height="234" fill="transparent"><title>S6 · 2026: 5,828.5 GWh · Histórico: 5,612.16–5,981.59 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="167.38" y="28" width="20.62" height="234" fill="transparent"><title>S7 · 2026: 6,159.45 GWh · Histórico: 5,254.86–6,215.2 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="188" y="28" width="20.62" height="234" fill="transparent"><title>S8 · 2026: 6,360.29 GWh · Histórico: 5,691.15–6,204.15 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="208.62" y="28" width="20.62" height="234" fill="transparent"><title>S9 · 2026: 6,272.76 GWh · Histórico: 5,773.13–6,224.82 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="229.23" y="28" width="20.62" height="234" fill="transparent"><title>S10 · 2026: 6,621.3 GWh · Histórico: 5,850.24–6,371.28 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="249.85" y="28" width="20.62" height="234" fill="transparent"><title>S11 · 2026: 6,634.99 GWh · Histórico: 5,837.53–6,367.54 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="270.46" y="28" width="20.62" height="234" fill="transparent"><title>S12 · 2026: 6,348.79 GWh · Histórico: 5,912.53–6,211.44 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="291.08" y="28" width="20.62" height="234" fill="transparent"><title>S13 · 2026: 6,801.15 GWh · Histórico: 5,563.33–6,607.53 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="311.69" y="28" width="20.62" height="234" fill="transparent"><title>S14 · 2026: 6,372.61 GWh · Histórico: 6,017.36–6,847.03 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="332.31" y="28" width="20.62" height="234" fill="transparent"><title>S15 · 2026: 6,740.43 GWh · Histórico: 6,190.85–6,646.93 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="352.92" y="28" width="20.62" height="234" fill="transparent"><title>S16 · 2026: 7,116.99 GWh · Histórico: 6,287.47–7,008.96 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="373.54" y="28" width="20.62" height="234" fill="transparent"><title>S17 · 2026: 7,140.61 GWh · Histórico: 6,398.98–7,001.49 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="394.15" y="28" width="20.62" height="234" fill="transparent"><title>S18 · 2026: 7,317.06 GWh · Histórico: 6,573.05–7,110.38 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="414.77" y="28" width="20.62" height="234" fill="transparent"><title>S19 · 2026: 7,532.5 GWh · Histórico: 6,542.8–7,437.13 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="435.38" y="28" width="20.62" height="234" fill="transparent"><title>S20 · 2026: 7,683.46 GWh · Histórico: 6,617.96–7,608.1 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="456" y="28" width="20.62" height="234" fill="transparent"><title>S21 · 2026: 7,760.57 GWh · Histórico: 6,837.47–7,894.84 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="476.62" y="28" width="20.62" height="234" fill="transparent"><title>S22 · 2026: 7,657.1 GWh · Histórico: 6,736.35–7,823.18 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="497.23" y="28" width="20.62" height="234" fill="transparent"><title>S23 · 2026: 7,659.08 GWh · Histórico: 7,096.34–7,909.02 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="517.85" y="28" width="20.62" height="234" fill="transparent"><title>S24 · 2026: 7,696.82 GWh · Histórico: 6,954.58–7,867.54 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="538.46" y="28" width="20.62" height="234" fill="transparent"><title>S25 · 2026: 7,809.9 GWh · Histórico: 6,928.15–7,970.04 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="559.08" y="28" width="20.62" height="234" fill="transparent"><title>S26 · 2026: 7,958.65 GWh · Histórico: 6,522.01–7,655.62 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="579.69" y="28" width="20.62" height="234" fill="transparent"><title>S27 · 2026: 7,890.25 GWh · Histórico: 6,756.85–7,517.34 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="600.31" y="28" width="20.62" height="234" fill="transparent"><title>S28 · 2026: 7,813.15 GWh · Histórico: 6,785.45–7,767.29 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="620.92" y="28" width="20.62" height="234" fill="transparent"><title>S29 · 2026: 7,794.78 GWh · Histórico: 6,881.83–7,804.55 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="641.54" y="28" width="20.62" height="234" fill="transparent"><title>S30 · 2026: 8,083.65 GWh · Histórico: 6,897.61–7,571.63 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="662.15" y="28" width="20.62" height="234" fill="transparent"><title>S31 · 2026: 8,169.08 GWh · Histórico: 6,833.68–7,609.4 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="682.77" y="28" width="20.62" height="234" fill="transparent"><title>S32 · 2026: 8,035.74 GWh · Histórico: 6,848.35–7,822.32 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="703.38" y="28" width="20.62" height="234" fill="transparent"><title>S33 · 2026: 8,085.84 GWh · Histórico: 6,868.08–7,726.86 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="724" y="28" width="20.62" height="234" fill="transparent"><title>S34 · 2026: 8,190.46 GWh · Histórico: 6,873.1–7,678.52 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="744.62" y="28" width="20.62" height="234" fill="transparent"><title>S35 · 2026: 8,239.74 GWh · Histórico: 6,726.04–7,615.52 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="765.23" y="28" width="20.62" height="234" fill="transparent"><title>S36 · 2026: 8,089.1 GWh · Histórico: 6,610.14–7,599.15 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="785.85" y="28" width="20.62" height="234" fill="transparent"><title>S37 · 2026: 8,001.38 GWh · Histórico: 6,469.59–7,419.41 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="806.46" y="28" width="20.62" height="234" fill="transparent"><title>S38 · 2026: 7,597.21 GWh · Histórico: 6,527.08–7,398.04 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="827.08" y="28" width="20.62" height="234" fill="transparent"><title>S39 · 2026: 7,697.22 GWh · Histórico: 6,439.73–7,347.8 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="847.69" y="28" width="20.62" height="234" fill="transparent"><title>S40 · 2026: 7,421.3 GWh · Histórico: 6,321.38–7,038.96 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="868.31" y="28" width="20.62" height="234" fill="transparent"><title>S41 · 2026: 7,260.63 GWh · Histórico: 6,364.96–6,903.47 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="888.92" y="28" width="20.62" height="234" fill="transparent"><title>S42 · 2026: 7,026.22 GWh · Histórico: 6,150.43–6,773.78 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="909.54" y="28" width="20.62" height="234" fill="transparent"><title>S43 · 2026: 6,765.3 GWh · Histórico: 6,114.34–6,880.86 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="930.15" y="28" width="20.62" height="234" fill="transparent"><title>S44 · 2026: semana parcial, fuera de la línea · Histórico: 5,732.99–6,426.73 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="950.77" y="28" width="20.62" height="234" fill="transparent"><title>S45 · 2026: sin dato completo · Histórico: 5,778.54–6,455.91 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="971.38" y="28" width="20.62" height="234" fill="transparent"><title>S46 · 2026: sin dato completo · Histórico: 5,598.82–6,321.27 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="992" y="28" width="20.62" height="234" fill="transparent"><title>S47 · 2026: sin dato completo · Histórico: 5,703.17–6,327.4 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="1012.62" y="28" width="20.62" height="234" fill="transparent"><title>S48 · 2026: sin dato completo · Histórico: 5,718.64–6,239.34 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="1033.23" y="28" width="20.62" height="234" fill="transparent"><title>S49 · 2026: sin dato completo · Histórico: 5,803.25–6,205.53 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="1053.85" y="28" width="20.62" height="234" fill="transparent"><title>S50 · 2026: sin dato completo · Histórico: 5,697.76–6,024.33 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="1074.46" y="28" width="20.62" height="234" fill="transparent"><title>S51 · 2026: sin dato completo · Histórico: 5,181.3–6,066.49 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="1095.08" y="28" width="20.62" height="234" fill="transparent"><title>S52 · 2026: sin dato completo · Histórico: 5,045.28–5,412.57 GWh, 5 años</title></rect>
+<rect class="gen-hit" x="1115.69" y="28" width="10.31" height="234" fill="transparent"><title>S53 · 2026: sin dato completo · Histórico: sin banda, 0 años</title></rect>
+</svg>

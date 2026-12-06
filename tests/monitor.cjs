@@ -28,7 +28,9 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
       const cuerpo = propio ?? (fs.existsSync(path.join(FIX, nombre)) ? fs.readFileSync(path.join(FIX, nombre), 'utf8') : null);
       return cuerpo === null ? route.fulfill({ status: 404, body: 'no' }) : route.fulfill({ body: cuerpo, headers: { 'access-control-allow-origin': '*' } });
     });
-    if (opciones.generacion) await page.route('**/data/monitor.json', (r) => r.fulfill(opciones.generacion));
+    await page.route('**/data/generacion-semanal.json', (r) => r.fulfill(opciones.generacion || {
+      body: fs.readFileSync(path.join(__dirname, 'fixtures', 'generacion-semanal.json'), 'utf8'), contentType: 'application/json',
+    }));
     await page.goto(BASE);
     return { page, ctx };
   }
@@ -59,11 +61,17 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     assert.equal(await page.locator('#c-curva circle.obs-pt').count(), 7);
     assert.equal(await page.locator('#c-curva circle.pron-pt').count(), 24);
     assert.equal(await page.locator('#c-curva polyline.pron').getAttribute('class'), 'pron');
-    // A7 · generación: mes, SEN, liquidación
-    assert.match(await texto(page, '#g-mes'), /octubre de 2026 \(2026-10\)/);
+    // A7 · generación semanal: muestra oficial S41–S43; S44 parcial fuera de la línea
+    assert.match(await texto(page, '#g-ultima'), /S43/);
+    assert.equal(await texto(page, '#g-anio'), '2026');
     assert.match(await texto(page, '#g-liquidacion'), /L0/);
-    assert.match(await texto(page, '#g-total'), /TWh/);
-    assert.equal(await page.locator('#g-tabla tbody tr').count(), 11);
+    assert.equal(await texto(page, '#g-total'), '6,765.30 GWh');
+    assert.match(await texto(page, '#g-corte'), /31.*oct.*2026/);
+    assert.match(await texto(page, '#g-parcial'), /S44 · 6\/7 días · 144 registros observados/);
+    assert.equal(await page.locator('#g-tabla tbody tr').count(), 53);
+    assert.equal(await page.locator('#g-curva .gen-point').count(), 3);
+    assert.equal(await page.locator('#g-curva .gen-band').count(), 0);
+    assert.equal(await page.locator('#g-curva .gen-line').getAttribute('data-weeks'), '41,42,43');
     await page.screenshot({ path: `${SHOTS}/operacion-1440.png`, fullPage: true });
 
     // ---- Peninsular: H7 pendiente con su propio sello; H6 con dato solo al pedirlo ----

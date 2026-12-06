@@ -1,10 +1,11 @@
 /* MEM Monitor · México · Operación y fundamentos (edarji.net#18).
    A · Demanda del día frente a pronóstico (feed público «demanda v1»), B · comparación a una misma hora,
-   C · generación mensual por tecnología (bloque generation de data/monitor.json).
-   Demanda y generación cargan y fallan por separado. Las reglas del contrato viven en demanda.js. */
+   C · generación semanal y banda histórica (data/generacion-semanal.json).
+   Demanda y generación cargan y fallan por separado; cada contrato tiene su propio módulo. */
 (() => {
   'use strict';
   const D = window.MEMDemanda;
+  const G = window.MEMGeneracionSemanal;
   const $ = (id) => document.getElementById(id);
   const ZONA = D.ZONA;
   const MENOS = '−';
@@ -77,7 +78,7 @@
     const invalido = error instanceof D.DemandaInvalida;
     $('d-error').querySelector('p').textContent = invalido
       ? `La demanda publicada no cumple el contrato «demanda v1» (${error.message}). No se muestra ninguna cifra.`
-      : `No se pudo leer la demanda publicada (${error.message}). La generación mensual sigue disponible más abajo.`;
+      : `No se pudo leer la demanda publicada (${error.message}). La generación semanal sigue disponible más abajo.`;
     $('d-estado').textContent = 'Demanda no disponible.';
     ['r-cobertura', 'r-referencia', 'r-barras', 'r-tabla'].forEach((id) => $(id).replaceChildren());
     $('r-cobertura').textContent = 'Sin datos de demanda para comparar.';
@@ -311,54 +312,72 @@
       r.referencia ? [`SIN · referencia`, ...fila(r.referencia).slice(1)] : null);
   }
 
-  // ---------- C · Generación mensual ----------
-  const TECNOLOGIAS = {
-    Eolica: 'Eólica', Fotovoltaica: 'Fotovoltaica', Biomasa: 'Biomasa', Carboelectrica: 'Carboeléctrica', 'Ciclo Combinado': 'Ciclo combinado',
-    'Combustion Interna': 'Combustión interna', Geotermoelectrica: 'Geotermoeléctrica', Hidroelectrica: 'Hidroeléctrica',
-    Nucleoelectrica: 'Nucleoeléctrica', 'Termica Convencional': 'Térmica convencional', 'Turbo Gas': 'Turbogás',
-  };
-  const mesLargo = (p) => new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${p}-15T12:00:00Z`));
+  // ---------- C · Generación semanal ----------
+  let generacion = null;
+  let anchoGeneracion = 0;
+  const fechaCorta = (dia) => new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${dia}T12:00:00Z`));
+  const rangoSemana = (r) => `${fechaCorta(r.start_date)} – ${fechaCorta(r.end_date)}`;
 
   async function cargarGeneracion() {
     $('g-error').hidden = true;
-    $('g-estado').textContent = 'Cargando el reporte mensual…';
+    $('g-estado').textContent = 'Cargando la generación semanal…';
     try {
-      const r = await fetch('data/monitor.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status} en monitor.json`);
-      renderGeneracion(D.leerGeneracion(await r.json()));
+      const r = await fetch('data/generacion-semanal.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status} en generacion-semanal.json`);
+      renderGeneracion(G.leer(await r.json()));
     } catch (error) {
+      generacion = null;
       $('g-contenido').hidden = true; $('g-error').hidden = false;
-      $('g-error').querySelector('p').textContent = `No se pudo leer la generación mensual (${error.message}). La demanda del día no depende de este bloque.`;
+      $('g-error').querySelector('p').textContent = `No se pudo leer la generación semanal (${error.message}). La demanda del día no depende de este bloque.`;
       $('g-estado').textContent = 'Generación no disponible.';
       console.error('MEM Monitor · generación:', error);
     }
   }
 
   function renderGeneracion(g) {
-    if (!g.items.length) {
+    generacion = g;
+    if (g.status === 'unavailable') {
       $('g-contenido').hidden = true;
-      $('g-estado').textContent = `Sin un reporte de generación válido. Último intento: ${fechaHoraCDMX(g.last_attempt_at)} CDMX.`;
+      $('g-estado').textContent = `Generación semanal no disponible. Archivo generado: ${fechaHoraCDMX(g.generated_at)} CDMX.`;
       return;
     }
-    const total = g.items.reduce((s, x) => s + x.value, 0);
-    const items = [...g.items].sort((a, b) => b.value - a.value);
-    $('g-total').textContent = `${dos.format(total / 1e6)} TWh`;
-    $('g-mes').textContent = `${mesLargo(g.period)} (${g.period})`;
-    $('g-liquidacion').textContent = g.liquidation || 'No declarada';
-    $('g-publicacion').textContent = g.published_label || 'No declarada';
-    $('g-estado').textContent = `Descarga del reporte: ${fechaHoraCDMX(g.fetched_at)} CDMX${g.status === 'stale' ? ' · sin actualizar: consulta la fuente' : ''}`;
-    const maximo = items[0].value || 1;
-    $('g-barras').replaceChildren(...items.map((x) => {
-      const pct = total ? x.value / total * 100 : 0;
-      const fila = el('div', { class: 'ops-gen-row' });
-      const pista = el('span', { class: 'ops-gen-track', 'aria-hidden': 'true' });
-      const relleno = el('span', { class: 'ops-gen-fill' }); relleno.style.width = `${x.value / maximo * 100}%`; pista.append(relleno);
-      fila.append(el('span', { class: 'ops-gen-name', text: TECNOLOGIAS[x.technology] || x.technology }), el('span', { class: 'ops-gen-val', text: `${entero.format(x.value)} MWh · ${pct.toFixed(1)} %` }), pista);
-      return fila;
-    }));
-    tabla('g-tabla', ['Tecnología', 'MWh', '%'], items.map((x) => [TECNOLOGIAS[x.technology] || x.technology, entero.format(x.value), (total ? x.value / total * 100 : 0).toFixed(1)]),
-      `Generación liquidada · SEN · ${g.period} · ${g.liquidation || ''}`, ['Total', entero.format(total), '100.0']);
+    const ultima = g.weeks.filter((r) => r.current_status === 'complete').at(-1);
+    const parciales = g.weeks.filter((r) => r.current_status === 'partial');
+    const parcial = parciales.at(-1);
+    $('g-total').textContent = ultima ? `${dos.format(ultima.current_gwh)} GWh` : '—';
+    $('g-ultima').textContent = ultima ? `S${ultima.week} · ${rangoSemana(ultima)}` : 'Sin semanas completas publicadas';
+    $('g-anio').textContent = String(g.current_year);
+    $('g-liquidacion').textContent = g.source.liquidation || g.source.liquidation_policy;
+    $('g-corte').textContent = g.source.last_observed_date ? fechaCorta(g.source.last_observed_date) : 'Sin registros';
+    $('g-estado').textContent = `Descarga de la fuente: ${fechaHoraCDMX(g.fetched_at)} CDMX${g.status === 'stale' ? ' · descarga sin actualizar: consulta la fuente' : ''}. La línea termina en la última semana completa publicada.`;
+    $('g-leyenda-anio').textContent = `${g.current_year} · semanas completas`;
+    $('g-leyenda-historico').textContent = g.weeks.some((r) => r.historical_years.length >= 2)
+      ? `Mín–máx ${G.aniosTexto(g.history.available_years)} · ≥2 años por semana`
+      : `Sin banda histórica disponible (${g.history.from_year}–${g.history.to_year})`;
+    $('g-parcial').hidden = !parcial;
+    $('g-parcial').textContent = parcial
+      ? `Última semana parcial: S${parcial.week} · ${parcial.days_observed}/7 días · ${parcial.hours_observed} registros observados${parcial.partial_gwh === null || parcial.partial_gwh === undefined ? '' : ` · ${dos.format(parcial.partial_gwh)} GWh publicados`}. Queda fuera de la línea.`
+      : '';
+    tabla('g-tabla', ['Semana', 'Fechas (lunes–domingo)', `${g.current_year} · GWh`, 'Cobertura del año', 'Mín · GWh', 'Máx · GWh', 'Años históricos'],
+      g.weeks.map((r) => {
+        const cobertura = r.current_status === 'complete' ? `Completa · 7/7 días · ${r.hours_observed} registros`
+          : r.current_status === 'partial' ? `Parcial · ${r.days_observed}/7 días · ${r.hours_observed} registros${r.partial_gwh === null || r.partial_gwh === undefined ? '' : ` · ${dos.format(r.partial_gwh)} GWh parciales`}` : 'Sin dato';
+        return [`S${r.week}`, rangoSemana(r), r.current_gwh === null ? '—' : dos.format(r.current_gwh), cobertura,
+          r.historical_min_gwh === null ? '—' : dos.format(r.historical_min_gwh), r.historical_max_gwh === null ? '—' : dos.format(r.historical_max_gwh),
+          r.historical_years.length ? `${r.historical_years.length} · ${G.aniosTexto(r.historical_years)}` : '0'];
+      }), `Generación liquidada · SEN · año ISO ${g.current_year}. Cada fila es energía de esa semana; los parciales no entran en la línea. Mínimo y máximo requieren al menos dos años.`);
     $('g-contenido').hidden = false;
+    dibujarGeneracion();
+  }
+
+  function dibujarGeneracion() {
+    if (!generacion || $('g-contenido').hidden) return;
+    anchoGeneracion = $('g-curva').clientWidth || 960;
+    $('g-curva').innerHTML = G.svg(generacion, anchoGeneracion);
+    const escala = G.dominio(generacion.weeks);
+    $('g-nota').textContent = escala
+      ? `Semanas ISO · lunes–domingo. Los huecos y las semanas parciales no se unen.${escala.lo > 0 ? ' Escala vertical ajustada; no inicia en cero.' : ''}`
+      : 'Sin semanas completas ni banda histórica para dibujar. Los registros parciales, si existen, están en la tabla.';
   }
 
   // ---------- eventos ----------
@@ -389,7 +408,12 @@
   $('r-barras').addEventListener('click', abrirCurva);
   $('r-referencia').addEventListener('click', abrirCurva);
   let ancho = 0;
-  window.addEventListener('resize', () => { const w = $('c-curva').clientWidth; if (w && w !== ancho) { ancho = w; renderDemanda(); } });
+  window.addEventListener('resize', () => {
+    const w = $('c-curva').clientWidth;
+    if (w && w !== ancho) { ancho = w; renderDemanda(); }
+    const wg = $('g-curva').clientWidth;
+    if (wg && wg !== anchoGeneracion) dibujarGeneracion();
+  });
   setInterval(() => { if (!estado.error) renderDemanda(); }, 60000); // antigüedad recalculada cada minuto
 
   iniciarDemanda();

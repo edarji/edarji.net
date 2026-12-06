@@ -1,0 +1,1105 @@
+{
+  "schema_version": 1,
+  "metric": "generation",
+  "unit": "GWh",
+  "system": "SEN",
+  "calendar": "ISO-8601",
+  "current_year": 2026,
+  "status": "official",
+  "generated_at": "2026-12-06T15:32:07.977822+00:00",
+  "fetched_at": "2026-12-06T15:32:07.977822+00:00",
+  "last_attempt_at": "2026-12-06T15:32:07.977822+00:00",
+  "error": null,
+  "source": {
+    "name": "CENACE · Generación liquidada · SEN",
+    "url": "https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx",
+    "liquidation": "Original (L0)",
+    "liquidation_policy": "L0_only",
+    "last_observed_date": "2026-10-31",
+    "last_complete_date": "2026-10-25",
+    "last_published_period": "2026-10",
+    "published_label": "14/nov/2026 05:00:01 hrs.",
+    "technologies": [
+      "Eolica",
+      "Fotovoltaica",
+      "Biomasa",
+      "Carboelectrica",
+      "Ciclo Combinado",
+      "Combustion Interna",
+      "Geotermoelectrica",
+      "Hidroelectrica",
+      "Nucleoelectrica",
+      "Termica Convencional",
+      "Turbo Gas"
+    ],
+    "hour_basis": "CENACE operation-day records 1–24, plus official 25 when present"
+  },
+  "history": {
+    "from_year": 2021,
+    "to_year": 2025,
+    "available_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "min_years": 2
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "start_date": "2025-12-29",
+      "end_date": "2026-01-04",
+      "current_status": "complete",
+      "current_gwh": 5202.7953803,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5206.6260906,
+      "historical_max_gwh": 5714.1500671,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 2,
+      "start_date": "2026-01-05",
+      "end_date": "2026-01-11",
+      "current_status": "complete",
+      "current_gwh": 6074.2900517,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5562.9080059,
+      "historical_max_gwh": 6037.3181479,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 3,
+      "start_date": "2026-01-12",
+      "end_date": "2026-01-18",
+      "current_status": "complete",
+      "current_gwh": 6079.3494823,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5548.5685587,
+      "historical_max_gwh": 6041.2829302,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 4,
+      "start_date": "2026-01-19",
+      "end_date": "2026-01-25",
+      "current_status": "complete",
+      "current_gwh": 6113.0430414,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5572.8720779,
+      "historical_max_gwh": 6072.5989629,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 5,
+      "start_date": "2026-01-26",
+      "end_date": "2026-02-01",
+      "current_status": "complete",
+      "current_gwh": 6033.0659184,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5414.0588919,
+      "historical_max_gwh": 5993.1294235,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 6,
+      "start_date": "2026-02-02",
+      "end_date": "2026-02-08",
+      "current_status": "complete",
+      "current_gwh": 5828.4984896,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5612.1567832,
+      "historical_max_gwh": 5981.5881286,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 7,
+      "start_date": "2026-02-09",
+      "end_date": "2026-02-15",
+      "current_status": "complete",
+      "current_gwh": 6159.4478804,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5254.8623507,
+      "historical_max_gwh": 6215.2045255,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 8,
+      "start_date": "2026-02-16",
+      "end_date": "2026-02-22",
+      "current_status": "complete",
+      "current_gwh": 6360.2938139,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5691.1499931,
+      "historical_max_gwh": 6204.1502399,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 9,
+      "start_date": "2026-02-23",
+      "end_date": "2026-03-01",
+      "current_status": "complete",
+      "current_gwh": 6272.7554669,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5773.1261758,
+      "historical_max_gwh": 6224.8223499,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 10,
+      "start_date": "2026-03-02",
+      "end_date": "2026-03-08",
+      "current_status": "complete",
+      "current_gwh": 6621.2973497,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5850.241601,
+      "historical_max_gwh": 6371.2817313,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 11,
+      "start_date": "2026-03-09",
+      "end_date": "2026-03-15",
+      "current_status": "complete",
+      "current_gwh": 6634.9903144,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5837.5299361,
+      "historical_max_gwh": 6367.5390962,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 12,
+      "start_date": "2026-03-16",
+      "end_date": "2026-03-22",
+      "current_status": "complete",
+      "current_gwh": 6348.7897867,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5912.528243,
+      "historical_max_gwh": 6211.4446511,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 13,
+      "start_date": "2026-03-23",
+      "end_date": "2026-03-29",
+      "current_status": "complete",
+      "current_gwh": 6801.149279,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 5563.3262094,
+      "historical_max_gwh": 6607.5309204,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 14,
+      "start_date": "2026-03-30",
+      "end_date": "2026-04-05",
+      "current_status": "complete",
+      "current_gwh": 6372.6076192,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6017.3601877,
+      "historical_max_gwh": 6847.0312283,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 15,
+      "start_date": "2026-04-06",
+      "end_date": "2026-04-12",
+      "current_status": "complete",
+      "current_gwh": 6740.4307468,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6190.8502057,
+      "historical_max_gwh": 6646.9250176,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 16,
+      "start_date": "2026-04-13",
+      "end_date": "2026-04-19",
+      "current_status": "complete",
+      "current_gwh": 7116.990103,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6287.4650969,
+      "historical_max_gwh": 7008.9579164,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 17,
+      "start_date": "2026-04-20",
+      "end_date": "2026-04-26",
+      "current_status": "complete",
+      "current_gwh": 7140.6128368,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6398.9805658,
+      "historical_max_gwh": 7001.4863499,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 18,
+      "start_date": "2026-04-27",
+      "end_date": "2026-05-03",
+      "current_status": "complete",
+      "current_gwh": 7317.0630249,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6573.0479712,
+      "historical_max_gwh": 7110.380692,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 19,
+      "start_date": "2026-05-04",
+      "end_date": "2026-05-10",
+      "current_status": "complete",
+      "current_gwh": 7532.4988079,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6542.7975112,
+      "historical_max_gwh": 7437.1295862,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 20,
+      "start_date": "2026-05-11",
+      "end_date": "2026-05-17",
+      "current_status": "complete",
+      "current_gwh": 7683.4640314,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6617.9641384,
+      "historical_max_gwh": 7608.0964467,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 21,
+      "start_date": "2026-05-18",
+      "end_date": "2026-05-24",
+      "current_status": "complete",
+      "current_gwh": 7760.569589,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6837.4673769,
+      "historical_max_gwh": 7894.8408338,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 22,
+      "start_date": "2026-05-25",
+      "end_date": "2026-05-31",
+      "current_status": "complete",
+      "current_gwh": 7657.1003909,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6736.35434,
+      "historical_max_gwh": 7823.1843848,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 23,
+      "start_date": "2026-06-01",
+      "end_date": "2026-06-07",
+      "current_status": "complete",
+      "current_gwh": 7659.0800657,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 7096.3402154,
+      "historical_max_gwh": 7909.0211999,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 24,
+      "start_date": "2026-06-08",
+      "end_date": "2026-06-14",
+      "current_status": "complete",
+      "current_gwh": 7696.8230402,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6954.5750717,
+      "historical_max_gwh": 7867.5442433,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 25,
+      "start_date": "2026-06-15",
+      "end_date": "2026-06-21",
+      "current_status": "complete",
+      "current_gwh": 7809.9003548,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6928.1475937,
+      "historical_max_gwh": 7970.0437054,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 26,
+      "start_date": "2026-06-22",
+      "end_date": "2026-06-28",
+      "current_status": "complete",
+      "current_gwh": 7958.6486715,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6522.0098695,
+      "historical_max_gwh": 7655.6153156,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 27,
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-05",
+      "current_status": "complete",
+      "current_gwh": 7890.2465024,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6756.8469294,
+      "historical_max_gwh": 7517.3357869,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 28,
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-12",
+      "current_status": "complete",
+      "current_gwh": 7813.1452441,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6785.4510773,
+      "historical_max_gwh": 7767.2916739,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 29,
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-19",
+      "current_status": "complete",
+      "current_gwh": 7794.7771296,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6881.8316531,
+      "historical_max_gwh": 7804.55289,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 30,
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-26",
+      "current_status": "complete",
+      "current_gwh": 8083.6518233,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6897.6113468,
+      "historical_max_gwh": 7571.6252747,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 31,
+      "start_date": "2026-07-27",
+      "end_date": "2026-08-02",
+      "current_status": "complete",
+      "current_gwh": 8169.0812646,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6833.6800894,
+      "historical_max_gwh": 7609.396119,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 32,
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-09",
+      "current_status": "complete",
+      "current_gwh": 8035.7364886,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6848.3482391,
+      "historical_max_gwh": 7822.3220601,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 33,
+      "start_date": "2026-08-10",
+      "end_date": "2026-08-16",
+      "current_status": "complete",
+      "current_gwh": 8085.8403443,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6868.0775107,
+      "historical_max_gwh": 7726.8594288,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 34,
+      "start_date": "2026-08-17",
+      "end_date": "2026-08-23",
+      "current_status": "complete",
+      "current_gwh": 8190.4618719,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6873.1041217,
+      "historical_max_gwh": 7678.5187688,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 35,
+      "start_date": "2026-08-24",
+      "end_date": "2026-08-30",
+      "current_status": "complete",
+      "current_gwh": 8239.7405096,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6726.0446086,
+      "historical_max_gwh": 7615.5243149,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 36,
+      "start_date": "2026-08-31",
+      "end_date": "2026-09-06",
+      "current_status": "complete",
+      "current_gwh": 8089.0993056,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6610.1376882,
+      "historical_max_gwh": 7599.1508643,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 37,
+      "start_date": "2026-09-07",
+      "end_date": "2026-09-13",
+      "current_status": "complete",
+      "current_gwh": 8001.382222,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6469.5856856,
+      "historical_max_gwh": 7419.4119065,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 38,
+      "start_date": "2026-09-14",
+      "end_date": "2026-09-20",
+      "current_status": "complete",
+      "current_gwh": 7597.2060696,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6527.0841698,
+      "historical_max_gwh": 7398.0382778,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 39,
+      "start_date": "2026-09-21",
+      "end_date": "2026-09-27",
+      "current_status": "complete",
+      "current_gwh": 7697.2183843,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6439.7306557,
+      "historical_max_gwh": 7347.8020221,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 40,
+      "start_date": "2026-09-28",
+      "end_date": "2026-10-04",
+      "current_status": "complete",
+      "current_gwh": 7421.2987877,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6321.3784567,
+      "historical_max_gwh": 7038.9565158,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 41,
+      "start_date": "2026-10-05",
+      "end_date": "2026-10-11",
+      "current_status": "complete",
+      "current_gwh": 7260.6327036,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6364.9575338,
+      "historical_max_gwh": 6903.4744852,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 42,
+      "start_date": "2026-10-12",
+      "end_date": "2026-10-18",
+      "current_status": "complete",
+      "current_gwh": 7026.2188204,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6150.4301085,
+      "historical_max_gwh": 6773.7826736,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 43,
+      "start_date": "2026-10-19",
+      "end_date": "2026-10-25",
+      "current_status": "complete",
+      "current_gwh": 6765.2985341,
+      "partial_gwh": null,
+      "days_observed": 7,
+      "hours_observed": 168,
+      "hours_expected": 168,
+      "historical_min_gwh": 6114.3410667,
+      "historical_max_gwh": 6880.8605247,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 44,
+      "start_date": "2026-10-26",
+      "end_date": "2026-11-01",
+      "current_status": "partial",
+      "current_gwh": null,
+      "partial_gwh": 5773.3439248,
+      "days_observed": 6,
+      "hours_observed": 144,
+      "hours_expected": null,
+      "historical_min_gwh": 5732.9920745,
+      "historical_max_gwh": 6426.7291513,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 45,
+      "start_date": "2026-11-02",
+      "end_date": "2026-11-08",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5778.5394065,
+      "historical_max_gwh": 6455.9075149,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 46,
+      "start_date": "2026-11-09",
+      "end_date": "2026-11-15",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5598.8155996,
+      "historical_max_gwh": 6321.2674399,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 47,
+      "start_date": "2026-11-16",
+      "end_date": "2026-11-22",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5703.1716881,
+      "historical_max_gwh": 6327.4014867,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 48,
+      "start_date": "2026-11-23",
+      "end_date": "2026-11-29",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5718.6369923,
+      "historical_max_gwh": 6239.3442251,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 49,
+      "start_date": "2026-11-30",
+      "end_date": "2026-12-06",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5803.2512273,
+      "historical_max_gwh": 6205.5289359,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 50,
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-13",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5697.7556621,
+      "historical_max_gwh": 6024.3253736,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 51,
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-20",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5181.3014798,
+      "historical_max_gwh": 6066.4876741,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 52,
+      "start_date": "2026-12-21",
+      "end_date": "2026-12-27",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": 5045.2807445,
+      "historical_max_gwh": 5412.5650343,
+      "historical_years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "week": 53,
+      "start_date": "2026-12-28",
+      "end_date": "2027-01-03",
+      "current_status": "missing",
+      "current_gwh": null,
+      "partial_gwh": null,
+      "days_observed": 0,
+      "hours_observed": 0,
+      "hours_expected": null,
+      "historical_min_gwh": null,
+      "historical_max_gwh": null,
+      "historical_years": []
+    }
+  ]
+}

@@ -208,7 +208,7 @@ El conector consulta la fecha máxima del reporte MDA por SIN/BCA/BCS, toma la m
 reciente común y descarga tres ZIP diarios completos. La hora inicial 24 es la última
 hora de operación del reporte publicado, **no la hora actual ni un precio MTR**.
 Se puede elegir cualquiera de las 24 horas, sistema, tensión y estado. La escala
-se recalcula con cada cambio de hora/filtros. El directorio permite buscar municipio,
+permanece fija al cambiar la hora o seleccionar una entidad. El directorio permite buscar municipio,
 nombre o clave y muestra 40 resultados por página, ordenados por precio descendente.
 
 ### Filtros y selección territorial
@@ -229,6 +229,21 @@ actuales; el aviso es visible y accesible. Los nodos sin ubicación verificable
 permanecen en el directorio cuando no hay un filtro de estado.
 
 Prueba de regresión con nodos sintéticos: `node --test tests/map-filters.test.cjs`.
+
+### Escala de color de 24 horas
+
+Para cada combinación de sistema y tensión, `mapa-escala.js` calcula los promedios por entidad
+de las 24 horas del día disponible. Los extremos de esos promedios, incluyendo cero, definen
+un único dominio: no se usan extremos de precios nodales para colorear promedios estatales.
+La leyenda «Escala fija · 24 h · fecha» conserva ese dominio al mover la hora, elegir una entidad
+o buscar en el directorio. Solo cambia al seleccionar otro sistema/tensión o cargar nuevos datos.
+
+Los precios negativos usan azul; cero es claro y está marcado en la leyenda; los positivos
+usan tonos cálidos. El gris neutro indica ausencia de datos y nunca representa cero. Un conjunto
+sin entidades ubicadas muestra extremos «—»; un conjunto de ceros mantiene el valor y no divide
+entre cero. Los nodos sin ubicación siguen consultables en el directorio, fuera del dominio.
+
+Pruebas sin red ni navegador: `node --test tests/map-scale.test.cjs`.
 
 ### Tensiones del catálogo
 

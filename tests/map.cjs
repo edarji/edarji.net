@@ -7,7 +7,11 @@ await page.locator('.ops-tabs a[href="mapa.html"]').click();await page.locator('
 assert.equal(await page.locator('.monitor-tabs a[href="./"]').innerText(),'Operación');
 assert.equal(await page.locator('#mexico-map path.state').count(),32);assert.match(await page.locator('#map-coverage').innerText(),/[\d,]+ nodos con PML .* 32\/32 entidades/); // sin cifras fijas: el JSON cambia cada día
 await page.screenshot({path:'/tmp/mem-map-desktop.png',fullPage:true});
-const before=await page.locator('#state-price').innerText();await page.locator('#hour-filter').fill('1');assert.notEqual(await page.locator('#state-price').innerText(),before);
+const before=await page.locator('#state-price').innerText();
+const legend=await page.locator('#legend-min,#legend-max').allTextContents();
+assert.match(await page.locator('#legend-caption').innerText(),/^Escala fija · 24 h · \d{4}-\d{2}-\d{2}$/);
+await page.locator('#hour-filter').fill('1');assert.notEqual(await page.locator('#state-price').innerText(),before);
+assert.deepEqual(await page.locator('#legend-min,#legend-max').allTextContents(),legend);
 await page.selectOption('#voltage-filter','400');await page.locator('path[data-code="19"]').click();assert.equal(await page.locator('#selected-state').innerText(),'Nuevo León');
 await page.locator('#node-search').fill('Escobedo');assert.match(await page.locator('#node-rows').innerText(),/06ESC-400/);
 await page.locator('#clear-state').click();await page.locator('#node-search').fill('Valladolid');assert.match(await page.locator('#node-rows').innerText(),/08RMV-400/);

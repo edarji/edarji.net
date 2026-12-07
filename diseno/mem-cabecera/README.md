@@ -62,3 +62,15 @@ Se mantienen las rutas y dimensiones de los tres WebP y el montaje de #29: mural
 Se inspeccionaron la panorámica y las ampliaciones del rostro, saxofón, contrabajo y turbina: cabeza más proporcionada con mentón redondeado y mirada hacia el trapeador; grafiti reducido con los textos completos; carcasa azul parcialmente transparente con rotor y álabes visibles; tudel curvo con boquilla negra y llaves más definidas; cuatro cuerdas visibles hasta el cordal. El piano pintado, las herramientas de limpieza y los demás elementos principales permanecen en la escena.
 
 Los WebP se exportan desde el resultado de la herramienta integrada de edición de imágenes y se comprueban mediante decodificación, dimensiones y hashes de Git. La comprobación responsive de la cabecera integrada y la verificación en vivo corresponden a Claude, según el reparto acordado. El PR incluye la cabecera anterior de `main` y la nueva versión para comparar el resultado.
+
+## Grafiti sobre pared y orientación del tudel · 7 de diciembre de 2026
+
+Después de integrar #34, Lalo pidió dos correcciones: el grafiti debe dejar ver la pared, sin una mancha de fondo que haga parecer la composición una estampa; el tudel del sax debe tener una geometría y orientación correctas.
+
+El encargo conserva el tamaño del grafiti y sus elementos, pero sustituye el fondo continuo por la propia pared azul, visible entre letras, trazos y espacios del esténcil. La pintura sigue el relieve, las juntas y el desgaste de la pared. El tudel se guía por una fotografía de instrumento real: unión concéntrica con el cuerpo, curva continua y boquilla elevada hacia el atril, separándose del contrabajo.
+
+Referencia anatómica: [Yamaha YAS-875EX, fotografía oficial](https://au.yamaha.com/en/files/yas-875ex_02_tcm138-1725481.jpg), junto con el detalle del tudel en la [página del fabricante](https://au.yamaha.com/en/musical-instruments/brass-woodwinds/products/saxophones/yas-875ex-02/index.html). Las fotografías se usan como referencia de forma; no se incorporan al repositorio ni se añaden marcas a la escena. El prompt está en `prompt-grafiti-pared-tudel.txt`.
+
+La edición parte del máster de #34 presente en `main@7b1c148`. Se conservan la proporción del personaje, la turbina parcialmente transparente, las cuatro cuerdas del contrabajo y el montaje de la cabecera.
+
+Se revisaron ampliaciones de la pared y del sax: ya no hay un fondo continuo detrás de los trazos, y la boquilla se orienta hacia arriba y a la izquierda con una curva de tudel continua. Un segundo pase recupera la escala del sax junto al contrabajo sin reinterpretar esa geometría. Se comprueban la decodificación, las dimensiones y los hashes de los WebP 2172/1600/800. Esta corrección sustituye únicamente los tres assets y añade su documentación; Claude conserva la revisión de la cabecera integrada y la verificación en vivo.

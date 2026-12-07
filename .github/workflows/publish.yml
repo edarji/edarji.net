@@ -25,7 +25,7 @@ jobs:
       - name: Pruebas de importación
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Pruebas de contratos de datos (muestras fijas)
-        run: node --test tests/demanda.test.cjs tests/map-voltage.test.cjs tests/generacion-semanal.test.cjs
+        run: node --test tests/*.test.cjs
       - name: Actualizar demanda, PML y generación
         id: official
         continue-on-error: true

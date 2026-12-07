@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="monitor.css">
-<script src="../script.js" defer></script><script src="mapa.js" defer></script></head>
+<script src="../script.js" defer></script><script src="mapa-escala.js" defer></script><script src="mapa.js" defer></script></head>
 <body><a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header" data-header>
       <a class="brand" href="../#inicio" aria-label="Eduardo Arriola, inicio">
@@ -40,7 +40,12 @@
 <p id="map-filter-message" class="note map-filter-message" role="status" aria-live="polite" aria-atomic="true"></p>
 <div id="map-empty" class="map-filter-empty" hidden><p id="map-empty-text"></p><button id="map-clear-filter" type="button"></button></div>
 <p id="map-period" class="overview"></p><p id="map-coverage" class="note"></p>
-<div class="map-layout"><section class="map-canvas module" aria-label="Mapa de México"><svg id="mexico-map" viewBox="0 0 1000 640" role="group" aria-label="Estados de México coloreados por PML promedio. Activa un estado para consultar los nodos."></svg><div class="map-legend"><span id="legend-min"></span><span class="legend-gradient" aria-hidden="true"></span><span id="legend-max"></span><span>MXN/MWh · gris: sin datos</span></div><p class="note">Cartografía: INEGI, Marco Geoestadístico diciembre 2025. Geometría simplificada para visualización. Tab + Enter para seleccionar un estado.</p></section>
+<div class="map-layout"><section class="map-canvas module" aria-label="Mapa de México"><svg id="mexico-map" viewBox="0 0 1000 640" role="group" aria-label="Estados de México coloreados por PML promedio. Activa un estado para consultar los nodos."></svg>
+<div class="map-legend" aria-label="Escala de precios en MXN por MWh">
+  <p id="legend-caption"></p>
+  <div class="map-legend-scale"><span id="legend-min"></span><span id="legend-gradient" class="legend-gradient" aria-hidden="true"><span id="legend-zero" class="legend-zero" hidden>0</span></span><span id="legend-max"></span></div>
+  <div class="map-legend-key"><span>MXN/MWh</span><span><i class="legend-negative" aria-hidden="true"></i>Negativo</span><span><i class="legend-neutral" aria-hidden="true"></i>Cero</span><span><i class="legend-positive" aria-hidden="true"></i>Positivo</span><span><i class="legend-missing" aria-hidden="true"></i>Sin datos</span></div>
+</div><p class="note">Cartografía: INEGI, Marco Geoestadístico diciembre 2025. Geometría simplificada para visualización. Tab + Enter para seleccionar un estado.</p></section>
 <aside class="module map-summary"><p class="section-number">Lectura territorial</p><h2 id="selected-state">Todos los sistemas</h2><p class="metric" id="state-price">—</p><p class="note" id="state-summary"></p><button id="clear-state" type="button">Quitar filtro de estado</button><p class="note">El promedio no está ponderado por demanda. El color no representa un precio continuo entre nodos.</p><div id="selected-nodes"></div></aside></div>
 <section class="module node-directory" aria-labelledby="directory-title"><div class="module-top"><span>DIRECTORIO / NODOS Y UBICACIÓN</span><span id="node-count"></span></div><h2 id="directory-title" class="jazz-title">All the Things You Are<span>Directorio de nodos · cada ubicación, su precio</span></h2>
 <label for="node-search">Buscar clave, nombre o municipio</label><input id="node-search" type="search" placeholder="Clave, nombre o municipio" aria-describedby="node-search-help">

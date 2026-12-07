@@ -82,8 +82,17 @@ th { color:var(--muted); position:sticky; top:0; background:#1c1b17; }
 #mexico-map .state { stroke:#d4c6aa; stroke-width:.6; cursor:pointer; transition:fill .18s; }
 #mexico-map .state:hover,#mexico-map .state:focus,#mexico-map .state.selected { stroke:#fff; stroke-width:2; outline:none; }
 #mexico-map text { fill:#afa796; font:12px var(--font-body); pointer-events:none; letter-spacing:.08em; }
-.map-legend { display:flex; align-items:center; gap:10px; font:11px ui-monospace,monospace; flex-wrap:wrap; }
-.legend-gradient { width:130px; height:9px; background:linear-gradient(90deg,#173b73,#4c94b5,#bfdce6,#e7b185,#c45b55); }
+.map-page .map-legend { display:grid; gap:12px; font:11px ui-monospace,monospace; }
+.map-page #legend-caption { margin:0; color:var(--paper); }
+.map-page .map-legend-scale { display:grid; grid-template-columns:max-content minmax(40px,1fr) max-content; gap:10px; align-items:center; padding-top:12px; }
+.map-page .legend-gradient { position:relative; display:block; width:100%; height:12px; background:#4b4b4e; }
+.map-page .legend-zero { position:absolute; top:-17px; transform:translateX(-50%); color:var(--paper); font-size:10px; }
+.map-page .legend-zero::after { content:""; position:absolute; top:15px; left:50%; width:1px; height:16px; background:#111; box-shadow:0 0 0 1px #f2f2f7; }
+.map-page .map-legend-key { display:flex; flex-wrap:wrap; gap:8px 14px; color:var(--muted); }
+.map-page .map-legend-key > span { display:inline-flex; gap:5px; align-items:center; }
+.map-page .map-legend-key i { display:inline-block; width:10px; height:10px; border:1px solid #777; }
+.map-page .legend-negative { background:#4c94b5; }.map-page .legend-neutral { background:#f2f2f7; }
+.map-page .legend-positive { background:#c45b55; }.map-page .legend-missing { background:#4b4b4e; }
 .map-summary .metric { font-size:30px; }.map-summary button { margin:15px 0; }
 .node-directory { margin-top:20px; }
 .node-directory input { display:block; width:min(100%,480px); margin:12px 0; padding:12px; color:var(--paper); background:#1c1b17; border:1px solid #75664a; font:14px var(--font-body); }

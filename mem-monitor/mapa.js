@@ -4,7 +4,7 @@
   const format=value=>value.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
   let data,geo,selected=null,page=0,paths=new Map();
   const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const colors=[[23,59,115],[76,148,181],[191,220,230],[231,177,133],[196,91,85]];
+  let scaleCache=null;
   function voltageLevels(node) {
     const valid=value=>typeof value==='number'&&Number.isFinite(value)&&value>0;
     // Older schema-1 snapshots only have the scalar voltage field.
@@ -24,11 +24,19 @@
     const levels=voltageLevels(node);
     return node.voltage_raw?.trim()?node.voltage_raw:(levels.length?levels.join('/'):'—');
   }
-  function color(value,min,max) {
-    if(value===null)return '#26384b';
-    const position=max===min?2:Math.max(0,Math.min(4,(value-min)/(max-min)*4));
-    const i=Math.min(3,Math.floor(position)),f=position-i;
-    return `rgb(${colors[i].map((c,k)=>Math.round(c*(1-f)+colors[i+1][k]*f)).join(',')})`;
+  function dailyScale(nodes) {
+    const key=`${$('system-filter').value}|${$('voltage-filter').value}`;
+    if(!scaleCache||scaleCache.source!==data||scaleCache.key!==key)
+      scaleCache={source:data,key,domain:MEMMapaEscala.domain24h(nodes)};
+    return scaleCache.domain;
+  }
+  function renderScale(domain) {
+    $('legend-caption').textContent=`Escala fija · 24 h · ${data.date}`;
+    $('legend-min').textContent=domain.hasData?format(domain.min):'—';
+    $('legend-max').textContent=domain.hasData?format(domain.max):'—';
+    $('legend-gradient').style.background=MEMMapaEscala.gradient(domain);
+    $('legend-zero').hidden=!domain.hasData;
+    if(domain.hasData)$('legend-zero').style.left=`${MEMMapaEscala.zeroPosition(domain)}%`;
   }
   function filterNodes(nodes,system,voltage){return nodes.filter(n=>(system==='all'||n.system===system)&&matchesVoltage(n,voltage));}
   function reconcileFilters(nodes,system,voltage,state){
@@ -88,12 +96,12 @@
     const hour=Number($('hour-filter').value),nodes=filtered(),aggregates=new Map();
     nodes.forEach(n=>{if(n.state_code){const v=aggregates.get(n.state_code)||[];v.push(n.pml[hour-1]);aggregates.set(n.state_code,v);}});
     const means=new Map([...aggregates].map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]));
-    const values=[...means.values()],min=values.length?Math.min(...values):0,max=values.length?Math.max(...values):0;
+    const scale=dailyScale(nodes);
     $('hour-value').textContent=String(hour).padStart(2,'0');
     $('map-period').textContent=`MDA / DÍA DE OPERACIÓN ${data.date} / HORA ${hour} / MXN/MWh`;
-    $('legend-min').textContent=values.length?format(min):'—';$('legend-max').textContent=values.length?format(max):'—';
-    $('map-coverage').textContent=`${nodes.length.toLocaleString('es-MX')} nodos con PML · ${nodes.filter(n=>n.state_code).length.toLocaleString('es-MX')} ubicados por entidad · ${nodes.filter(n=>!n.state_code).length} sin ubicación verificable · ${means.size}/32 entidades con datos. Escala recalculada para la hora y filtros elegidos.`;
-    paths.forEach(({path,title,name},code)=>{const value=means.get(code)??null;path.setAttribute('fill',color(value,min,max));path.classList.toggle('selected',code===selected);const label=`${name}: ${value===null?'sin datos':format(value)+' MXN/MWh; '+aggregates.get(code).length+' nodos'}`;title.textContent=label;path.setAttribute('aria-label',label);path.setAttribute('aria-pressed',String(code===selected));});
+    renderScale(scale);
+    $('map-coverage').textContent=`${nodes.length.toLocaleString('es-MX')} nodos con PML · ${nodes.filter(n=>n.state_code).length.toLocaleString('es-MX')} ubicados por entidad · ${nodes.filter(n=>!n.state_code).length} sin ubicación verificable · ${means.size}/32 entidades con datos. Misma escala en las 24 horas para el sistema y la tensión elegidos.`;
+    paths.forEach(({path,title,name},code)=>{const value=means.get(code)??null;path.setAttribute('fill',MEMMapaEscala.color(value,scale));path.classList.toggle('selected',code===selected);const label=`${name}: ${value===null?'sin datos':format(value)+' MXN/MWh; '+aggregates.get(code).length+' nodos'}`;title.textContent=label;path.setAttribute('aria-label',label);path.setAttribute('aria-pressed',String(code===selected));});
     const area=selected?nodes.filter(n=>n.state_code===selected):nodes.filter(n=>n.state_code);
     const mean=area.length?area.reduce((sum,n)=>sum+n.pml[hour-1],0)/area.length:null;
     $('map-scope').textContent=`Ámbito: ${scopeLabel()} · ${selected?paths.get(selected).name:'sin filtro de estado'}`;

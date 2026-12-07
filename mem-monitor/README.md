@@ -211,6 +211,25 @@ Se puede elegir cualquiera de las 24 horas, sistema, tensión y estado. La escal
 se recalcula con cada cambio de hora/filtros. El directorio permite buscar municipio,
 nombre o clave y muestra 40 resultados por página, ordenados por precio descendente.
 
+### Filtros y selección territorial
+
+Al cambiar sistema o tensión, se conserva el estado elegido solo si tiene nodos
+en el nuevo conjunto. De lo contrario se retira ese filtro y se anuncia el cambio;
+la hora y la búsqueda permanecen. Por ejemplo, Nuevo León → BCS muestra el ámbito
+BCS y sus nodos, sin arrastrar la selección de Nuevo León.
+
+«Quitar filtro de estado» conserva sistema, tensión y búsqueda. El ámbito activo
+aparece junto a los controles, en la lectura territorial y en el directorio. Una
+combinación vacía explica sus filtros y ofrece una salida explícita, como «Ver
+todos los niveles de tensión» para BCS + 400 kV. No se muestra un promedio cero.
+
+La búsqueda solo filtra el directorio y puede borrarse sin cambiar el mapa ni su
+promedio. No se pueden seleccionar entidades sin nodos para el sistema/tensión
+actuales; el aviso es visible y accesible. Los nodos sin ubicación verificable
+permanecen en el directorio cuando no hay un filtro de estado.
+
+Prueba de regresión con nodos sintéticos: `node --test tests/map-filters.test.cjs`.
+
 ### Tensiones del catálogo
 
 El esquema 1 de `price-map.json` conserva `voltage` y añade dos campos por nodo:

@@ -71,6 +71,11 @@ th { color:var(--muted); position:sticky; top:0; background:#1c1b17; }
 .map-controls label { display:grid; gap:8px; min-width:160px; }
 .map-controls input { accent-color:var(--gold); width:220px; }
 .map-controls label:last-child { display:block; }.map-controls label:last-child input { display:block; margin-top:14px; }
+.map-page .map-filter-message:empty { margin:0; }
+.map-page .map-filter-message { color:var(--gold-light); }
+.map-page .map-filter-empty { margin:12px 0; padding:12px 14px; border-left:2px solid var(--gold); background:var(--ink-soft); font-size:13px; }
+.map-page .map-filter-empty p { margin:0 0 10px; }
+.map-page .map-filter-empty button { max-width:100%; white-space:normal; }
 .map-layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(230px,1fr); gap:14px; }
 .map-canvas { padding:14px; background:radial-gradient(ellipse at center,#28251d,#11110f 75%); }
 #mexico-map { width:100%; height:auto; display:block; }

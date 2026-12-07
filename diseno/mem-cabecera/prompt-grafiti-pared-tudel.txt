@@ -1,0 +1,34 @@
+Cabecera MEM Monitor · grafiti sobre pared y tudel · 7 dic 2026
+
+Base: máster vigente tras #34, main@7b1c148. Referencias de forma: fotos oficiales del Yamaha YAS-875EX y del tudel G1, enlazadas en README.md. Las fotos de referencia no forman parte del repositorio.
+
+## Pase 1 · pared y anatomía del tudel
+
+Two precise local corrections to the EXISTING MEM Monitor panorama.
+
+INPUT 1 is the EXACT panoramic edit target: the current full 2172x724 mural, already published in PR #34.
+INPUT 2 is an official photograph of a REAL Yamaha alto saxophone, for anatomical geometry ONLY, especially the relationship between body, bell, neck and mouthpiece.
+INPUT 3 is a close-up of its neck, for mechanical construction ONLY.
+Do not copy the reference photos' white backgrounds, labels, brands, text, or overall composition.
+
+EDIT A — REAL GRAFFITI DIRECTLY ON THE WALL:
+The left graffiti currently looks like a complete black-backed decal or pasted poster. REMOVE THE ENTIRE continuous dark/black backing area, panel shape, silhouette mat and halo behind the composition. Restore the SAME existing aged blue masonry/plaster, brick lines, peeling paint and lighting continuously THROUGH THAT ENTIRE AREA, matching the adjacent wall. The wall must remain clearly visible in every space between letters, words, cleaning tools, lightning bolt, stencil figure and signature, and through all negative-space cutouts.
+Then retain ONLY the actual individual painted strokes and lettering directly sprayed onto that wall: distressed ivory and some black spray-paint strokes, ochre bolt, gentle irregular overspray, pores/cracks and brick joints passing visibly through the pigment, slight rubbed-off patches. NO rectangular or silhouette backing, NO poster, sticker, sheet, plaque, framed panel, opaque unified background, paper edge, cast drop shadow or dark halo. Paint follows the wall surface. Keep the current smaller size, left-wall position, all elements and exact words "Aquí solo energía limpia, gracias" and signature "edarji". Keep them legible. This should unmistakably read as weathered graffiti/stencil PAINT ON THE ACTUAL WALL.
+
+EDIT B — CORRECT SAXOPHONE NECK AND MOUTHPIECE GEOMETRY:
+The existing neck points sideways RIGHT toward the double bass; this is the wrong geometry. Use the REAL complete saxophone in input 2 as the governing reference. Keep the existing sax body, bell, keywork, stand, location, height and lean exactly as in input 1. Change ONLY the neck from its receiver upward and the attached mouthpiece.
+The cylindrical lower tenon must enter the receiver STRAIGHT and CONCENTRIC with the main sax body tube. Above it, give the neck ONE smooth generous continuous curve into a straight terminal section, following the real alto neck. The black mouthpiece must point UP AND LEFT toward the music stand/center of the panorama, AWAY FROM THE DOUBLE BASS, as in the reference photo. It must NOT point right, hang horizontal toward the bass, have an S kink, be bent or twisted sideways, or form a disconnected tube.
+Include a small visible cork band, black ebonite mouthpiece seated straight on the cork, compact metal ligature and subtle reed underside. The octave key is a thin parallel lever, not a second brass tube or strange loop. Keep the neck proportionate to the existing sax. Preserve realistic golden brass and the scene's light; no added logos or markings. The body→receiver→neck→mouthpiece must be one mechanically convincing aligned assembly.
+
+STRICT INVARIANTS: preserve the entire full-width 3:1 panorama and both edges. Preserve Eduardo's now smaller proportional head and face, downward gaze, pose, ivory tuxedo, mop and bucket EXACTLY; DO NOT edit or enlarge the person. Preserve the turbine's semi-transparent blue casing and internal blades/rotor, the four double-bass strings, all other instruments, the flat piano PAINTED ON THE RIGHT WALL, architecture, reflections, and blue/amber light. Do not recompose, crop, zoom, add anything, or alter any other region. Return one opaque final full-resolution 2172x724 panorama.
+
+## Pase 2 · recuperar la proporción del sax sin cambiar la geometría corregida
+
+Make ONE local scale correction to the supplied panorama. The previous edit fixed the left graffiti and the saxophone neck direction, but accidentally made the ENTIRE SAXOPHONE MUCH TOO LARGE.
+
+TARGET: the complete gold alto saxophone standing to the left of the double bass on the right side of the image.
+REDUCE THE ENTIRE SAXOPHONE (body, bell, all keys, neck and black mouthpiece TOGETHER) to approximately 62 percent of its current width and height, a clearly visible 38 percent reduction. Keep its new mechanically correct shape and the mouthpiece pointing UP AND LEFT toward the music stand. Do not alter the neck shape, bend or direction; simply scale the whole instrument down proportionately.
+
+PLACEMENT: anchor the sax's lower end in the same floor/stand location near x=1640, y=590 in the 2172x724 panorama. The mouthpiece should end around y=375, near the height of the music sheet, instead of high above the music stand. The sax should be around HALF the visible height of the upright double bass, a plausible alto sax beside a double bass. Keep it on its small black stand with a natural contact. Restore the existing wall and floor that become visible behind the smaller sax. Do NOT shrink or enlarge the double bass, its four strings, the stand area, chair, music stand, or anything else.
+
+ALL ELSE STRICTLY LOCKED: the graffiti painted directly on the aged blue wall MUST stay exactly as it is now, with NO backing panel or dark patch. Keep every letter, stencil, tool and the signature. Preserve Eduardo and his head size, face, body, pose, mop and bucket; the blue semi-transparent turbine and its internal parts; all architecture, other instruments, reflections, lighting, panorama edges and camera. No reframing, no crop, no other edits. This is only a proportional shrink of the saxophone, with its corrected neck preserved. Return one opaque 2172x724 full panorama.

@@ -81,6 +81,8 @@
       : `No se pudo leer la demanda publicada (${error.message}). La generación semanal sigue disponible más abajo.`;
     $('d-estado').textContent = 'Demanda no disponible.';
     ['r-cobertura', 'r-referencia', 'r-barras', 'r-tabla'].forEach((id) => $(id).replaceChildren());
+    $('r-detalle').hidden = true;
+    $('r-accion').hidden = true;
     $('r-cobertura').textContent = 'Sin datos de demanda para comparar.';
     console.error('MEM Monitor · demanda:', error);
   }
@@ -145,16 +147,25 @@
     ['f-dia', 'f-ambito', 'f-hora', 'b-actualizar'].forEach((id) => { $(id).disabled = false; });
   }
 
+  function retrasoFila(c, diaEsHoy) {
+    if (!diaEsHoy || !c.consultado) return null;
+    const f = D.frescura(c.consultado, estado.dia, ahora());
+    return f.estado === 'atrasada' ? f : null;
+  }
+
+  function avisoRetraso(c, diaEsHoy) {
+    const retraso = retrasoFila(c, diaEsHoy);
+    return retraso ? `Consulta ${horaCDMX(c.consultado, true)} CDMX · lectura retrasada, ${hace(retraso.minutos)}` : '';
+  }
+
   function notaFila(c, diaEsHoy) {
     if (!c.fila) return 'Sin fila publicada para esta hora';
     const partes = [];
     if (c.estado === 'pendiente') partes.push('Pendiente en la última lectura');
     else if (c.estado === 'sin_dato') partes.push('Sin dato en la última lectura');
     partes.push(`consulta ${horaCDMX(c.consultado, true)} CDMX`);
-    if (diaEsHoy) {
-      const f = D.frescura(c.consultado, estado.dia, ahora());
-      if (f.estado === 'atrasada') partes.push(`lectura retrasada, ${hace(f.minutos)}`);
-    }
+    const retraso = retrasoFila(c, diaEsHoy);
+    if (retraso) partes.push(`lectura retrasada, ${hace(retraso.minutos)}`);
     return partes.join(' · ');
   }
 
@@ -269,6 +280,10 @@
     document.querySelectorAll('.ops-levels button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nivel === estado.nivel)));
     $('r-nivel-titulo').textContent = estado.nivel === 'regiones' ? 'región del SIN' : 'sistema';
     const unidad = estado.nivel === 'regiones' ? 'regiones' : 'sistemas';
+    $('r-detalle-titulo').textContent = `Ver detalle por ${estado.nivel === 'regiones' ? 'región' : 'sistema'}`;
+    $('r-accion').textContent = `Selecciona ${estado.nivel === 'regiones' ? 'una región' : 'un sistema'} en las barras para consultar su curva con el mismo día y hora.`;
+    $('r-detalle').hidden = false;
+    $('r-accion').hidden = false;
     $('r-cobertura').textContent = `${fechaLarga(estado.dia)} · H${estado.hora} · ${D.tramoHora(estado.hora)} · ${r.cobertura.completas} de ${r.cobertura.total} ${unidad} con demanda y pronóstico`;
 
     const ref = $('r-referencia');
@@ -278,6 +293,8 @@
       const b = el('button', { type: 'button', class: 'ops-ref-btn', 'data-gerencia': 'SIN' });
       b.append(el('span', { class: 'ops-ref-kicker', text: 'Referencia agregada · no se suma a las regiones' }),
         el('span', { text: `SIN · ${s.demanda === null ? notaFila(s, esHoy) : `${mw(s.demanda)} MW`} · pronóstico ${mw(s.pronostico)} MW · desvío ${s.desvio.mw === null ? '—' : `${conSigno(s.desvio.mw, entero)} MW (${s.desvio.pct === null ? 'sin %' : `${conSigno(s.desvio.pct, dos)} %`})`}` }));
+      const aviso = avisoRetraso(s, esHoy);
+      if (aviso && s.demanda !== null) b.append(el('span', { class: 'ops-row-warn', text: aviso }));
       if (estado.ambito === 'SIN') b.setAttribute('aria-current', 'true');
       ref.append(b);
     }
@@ -298,12 +315,14 @@
         ? (x.estado === 'pendiente' ? `Pendiente en la última lectura · pronóstico ${mw(x.pronostico)} MW` : `Sin demanda · pronóstico ${mw(x.pronostico)} MW`)
         : `${x.desvio.pct === null ? 'sin %' : `${conSigno(x.desvio.pct, dos)} %`} · ${conSigno(x.desvio.mw, entero)} MW`;
       b.append(el('span', { class: 'ops-bar-name', text: nombre(x.gerencia) }), pista, el('span', { class: `ops-bar-value${x.desvio.mw === null ? ' vacio' : ''}`, text: valor }));
-      b.setAttribute('aria-label', `${nombre(x.gerencia)}: ${valor}. Ver su curva.`);
+      const aviso = avisoRetraso(x, esHoy);
+      if (aviso) b.append(el('span', { class: 'ops-row-warn', text: aviso }));
+      b.setAttribute('aria-label', `${nombre(x.gerencia)}: ${valor}.${aviso ? ` ${aviso}.` : ''} Ver su curva.`);
       return b;
     }));
 
     const fila = (x) => {
-      const consulta = x.consultado ? `${horaCDMX(x.consultado, true)}${esHoy && D.frescura(x.consultado, estado.dia, ahora()).estado === 'atrasada' ? ' · retrasada' : ''}` : '—';
+      const consulta = x.consultado ? `${horaCDMX(x.consultado, true)}${retrasoFila(x, esHoy) ? ' · retrasada' : ''}` : '—';
       const est = x.estado === 'pendiente' ? 'Pendiente en la última lectura' : x.estado === 'sin_dato' ? 'Sin dato' : x.estado === 'sin_fila' ? 'Sin fila' : 'ok';
       return [nombre(x.gerencia), mw(x.demanda), mw(x.pronostico), x.desvio.mw === null ? '—' : conSigno(x.desvio.mw, entero), x.desvio.pct === null ? '—' : conSigno(x.desvio.pct, dos), est, consulta];
     };

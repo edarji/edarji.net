@@ -50,3 +50,15 @@ No se ejecutó una comprobación visual de la página: el navegador remoto no pu
 ## Revisión de integración
 
 Comprobar que Edarji, los instrumentos y el piano pintado permanecen visibles; que el título y la navegación se leen; que no aparece una segunda imagen al pie; y que no hay desbordamiento horizontal ni una cabecera desproporcionada.
+
+## Dirección vigente · proporción e instrumentos · 7 de diciembre de 2026
+
+Lalo pidió acercar el rostro a sus facciones y reducir el mentón. Después de revisar los primeros intentos, seleccionó una imagen exacta y amplió el encargo: cabeza proporcional al cuerpo, grafiti más pequeño, carcasa de la turbina delantera ligeramente transparente para mostrar su interior, tudel y boquilla correctos en el saxofón, mecanismos más definidos y cuerdas visibles en el contrabajo.
+
+La edición parte de esa imagen seleccionada. La fotografía auténtica se utiliza solo como referencia de facciones y permanece fuera del repositorio. Los intentos anteriores no son la entrega vigente. El prompt de esta revisión se conserva en `prompt-proporcion-turbina-instrumentos.txt`.
+
+Se mantienen las rutas y dimensiones de los tres WebP y el montaje de #29: mural a todo el ancho en la cabecera, título superpuesto en escritorio y texto debajo hasta 1100 px. El único ajuste de HTML es el texto alternativo, que describe el interior visible de la turbina. La escena sigue apareciendo una sola vez.
+
+Se inspeccionaron la panorámica y las ampliaciones del rostro, saxofón, contrabajo y turbina: cabeza más proporcionada con mentón redondeado y mirada hacia el trapeador; grafiti reducido con los textos completos; carcasa azul parcialmente transparente con rotor y álabes visibles; tudel curvo con boquilla negra y llaves más definidas; cuatro cuerdas visibles hasta el cordal. El piano pintado, las herramientas de limpieza y los demás elementos principales permanecen en la escena.
+
+Los WebP se exportan desde el resultado de la herramienta integrada de edición de imágenes y se comprueban mediante decodificación, dimensiones y hashes de Git. La comprobación responsive de la cabecera integrada y la verificación en vivo corresponden a Claude, según el reparto acordado. El PR incluye la cabecera anterior de `main` y la nueva versión para comparar el resultado.

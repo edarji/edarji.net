@@ -163,6 +163,8 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .featured-tool h3 { font-size: clamp(28px, 2.8vw, 38px); }
 .featured-tool p:not(.card-kicker) { margin: 0; color: var(--muted); font-size: 15px; }
 .featured-tool .status-badge { color: var(--amber); }
+.featured-tool .featured-tool-next { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+.featured-tool .text-link { align-self: flex-start; }
 .status-badge { display: inline-block; align-self: flex-start; margin-top: 14px; padding: 6px 12px; border: 1px solid currentColor; font-size: 11px; }
 
 .about, .interests, .contact { padding-block: clamp(90px, 10vw, 140px); }

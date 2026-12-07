@@ -43,6 +43,12 @@
     </div>
   </section>
 
+  <nav class="section-shell ops-section-nav" aria-label="Secciones de Operación y fundamentos">
+    <a href="#demanda">Demanda</a>
+    <a href="#comparacion">Comparación</a>
+    <a href="#generacion">Generación</a>
+  </nav>
+
   <div class="section-shell ops-body">
     <!-- Bloque A · Demanda del día -->
     <section class="ops-block" id="demanda" aria-labelledby="demanda-title">
@@ -106,8 +112,11 @@
       <p id="r-cobertura" class="ops-context"></p>
       <div id="r-referencia" class="ops-reference"></div>
       <div id="r-barras" class="ops-bars"></div>
-      <p class="ops-note">Barras: desvío % = 100 × (demanda − pronóstico) / pronóstico. El signo identifica el sentido; el color no implica bueno o malo. Pulsa una fila para ver su curva con el mismo día y hora.</p>
-      <div class="ops-table-scroll" id="r-tabla"></div>
+      <p class="ops-note">Barras: desvío % = 100 × (demanda − pronóstico) / pronóstico. El signo identifica el sentido; el color no implica bueno o malo. <span id="r-accion" hidden>Selecciona una región en las barras para consultar su curva con el mismo día y hora.</span></p>
+      <details class="ops-details" id="r-detalle" hidden>
+        <summary id="r-detalle-titulo">Ver detalle por región</summary>
+        <div class="ops-table-scroll" id="r-tabla"></div>
+      </details>
     </section>
 
     <!-- Bloque C · Estacionalidad de la generación semanal -->

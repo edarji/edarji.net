@@ -53,10 +53,29 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     assert.match(await texto(page, '#r-cobertura'), /H7 · 06:00–07:00 · 6 de 7 regiones con demanda y pronóstico/);
     assert.equal(await page.locator('#r-barras .ops-bar').count(), 7);
     assert.match(await texto(page, '#r-barras [data-gerencia="PENINSULAR"]'), /Pendiente en la última lectura · pronóstico 1,772 MW/);
+    // Navegación nativa entre bloques: funciona por teclado y conserva la consulta.
+    for (const id of ['demanda', 'comparacion', 'generacion']) {
+      await page.locator(`.ops-section-nav a[href="#${id}"]`).focus();
+      await page.keyboard.press('Enter');
+      assert.equal(new URL(page.url()).hash, `#${id}`);
+      assert.equal(await page.locator('#f-dia').inputValue(), '2026-12-05');
+      assert.equal(await page.locator('#f-ambito').inputValue(), 'SIN');
+      assert.equal(await page.locator('#f-hora').inputValue(), '7');
+    }
+    // El detalle regional empieza plegado; cifras, cobertura y pendientes siguen visibles.
+    assert(await page.locator('#r-tabla').isHidden());
+    assert.equal(await texto(page, '#r-detalle-titulo'), 'Ver detalle por región');
+    assert.match(await texto(page, '#r-accion'), /Selecciona una región en las barras/);
+    await page.locator('#r-detalle-titulo').focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#r-tabla').isVisible());
     const pen = await page.locator('#r-tabla tbody tr', { hasText: 'Peninsular' }).innerText();
     assert.match(pen, /—\s+1,772\s+—\s+—\s+Pendiente en la última lectura\s+06:10:06/);
     assert.match(await page.locator('#r-tabla tfoot').innerText(), /SIN · referencia\s+33,057/);
     assert.match(await texto(page, '#r-referencia'), /no se suma/i);
+    await page.locator('#r-detalle-titulo').focus();
+    await page.keyboard.press('Enter');
+    assert(await page.locator('#r-tabla').isHidden());
     // A5 · la curva observada solo cubre H1–H7 y el pronóstico las 24 horas
     assert.equal(await page.locator('#c-curva circle.obs-pt').count(), 7);
     assert.equal(await page.locator('#c-curva circle.pron-pt').count(), 24);
@@ -94,12 +113,15 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     assert.equal(await page.locator('.ops-levels [aria-pressed="true"]').innerText(), 'Sistemas');
     assert.equal(await page.locator('#r-barras .ops-bar').count(), 3);
     assert.equal(await page.locator('#r-referencia button').count(), 0);
+    assert.equal(await texto(page, '#r-detalle-titulo'), 'Ver detalle por sistema');
+    assert.match(await texto(page, '#r-accion'), /Selecciona un sistema en las barras/);
     await page.locator('#r-barras [data-gerencia="SIN"]').click();
     assert.equal(await page.locator('.ops-levels [aria-pressed="true"]').innerText(), 'Sistemas', 'pulsar una fila conserva el nivel');
     await page.selectOption('#f-ambito', 'BCS');
     await page.locator('.ops-levels [data-nivel="regiones"]').click();
     assert.equal(await page.locator('#f-ambito').inputValue(), 'SIN');
     assert.equal(await page.locator('#f-hora').inputValue(), '6');
+    assert.equal(await texto(page, '#r-detalle-titulo'), 'Ver detalle por región');
 
     // ---- Consulta histórica: otro día conserva la hora y no lleva alarma ----
     await page.selectOption('#f-dia', '2026-12-04');
@@ -120,13 +142,38 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     await page.selectOption('#f-dia', '2026-12-03');
     await page.locator('#d-error:not([hidden])').waitFor();
     assert(await page.locator('#d-contenido').isHidden());
+    assert(await page.locator('#r-detalle').isHidden(), 'un fallo no deja un detalle vacío o incompatible');
     assert(await page.locator('#g-contenido').isVisible(), 'la generación sigue visible');
     await ctx.close();
 
-    // ---- Fuente retrasada: 15:00Z = 09:00 CDMX, 19 min 55 s después de la consulta global (07:10:05) ----
+    // ---- Global reciente, filas con valor válido y lectura antigua: el aviso no depende de abrir la tabla ----
+    const filasAntiguas = csv5.split('\n').map((l, i) => {
+      if (!i || !l) return l;
+      const c = l.split(',');
+      if (['NORTE', 'SIN'].includes(c[1]) && c[2] === '7') c[8] = '2026-12-05T11:10:05Z';
+      return c.join(',');
+    }).join('\n');
+    ({ page, ctx } = await abrir(390, { archivos: { '2026-12-05.csv': filasAntiguas } }));
+    await page.locator('#d-contenido').waitFor();
+    assert.match(await texto(page, '#d-estado'), /Al día/);
+    assert(await page.locator('#r-tabla').isHidden());
+    const avisoNorte = page.locator('#r-barras [data-gerencia="NORTE"] .ops-row-warn');
+    assert(await avisoNorte.isVisible());
+    assert.match(await avisoNorte.textContent(), /Consulta 05:10:05 CDMX · lectura retrasada, hace 2 h 09 min/);
+    assert.match(await texto(page, '#r-barras [data-gerencia="NORTE"] .ops-bar-value'), /\+2\.73 % · \+73 MW/);
+    assert.match(await page.locator('#r-barras [data-gerencia="NORTE"]').getAttribute('aria-label'), /lectura retrasada/);
+    assert.match(await texto(page, '#r-referencia .ops-row-warn'), /05:10:05 CDMX · lectura retrasada/);
+    assert(await sinDesborde(page), 'avisos por fila sin desborde a 390px');
+    await page.selectOption('#f-dia', '2026-12-04');
+    await page.locator('#d-contexto', { hasText: 'Consulta histórica' }).waitFor();
+    assert.equal(await page.locator('#comparacion .ops-row-warn').count(), 0, 'consulta histórica sin alarma de datos actuales');
+    await ctx.close();
+
+    // ---- Fuente retrasada: 15:00Z = 09:00 CDMX, 1 h 49 min 55 s después de la consulta global (07:10:05) ----
     ({ page, ctx } = await abrir(1440, { ahora: new Date('2026-12-05T15:00:00Z') }));
     await page.locator('#d-contenido').waitFor();
     assert.match(await texto(page, '#d-estado'), /Atrasada/);
+    assert.match(await texto(page, '#r-barras [data-gerencia="PENINSULAR"] .ops-row-warn'), /Consulta 06:10:06 CDMX · lectura retrasada, hace 2 h 49 min/);
     await ctx.close();
 
     // ---- Día siguiente sin abrir: «Último día disponible» ----
@@ -174,6 +221,10 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
       await page.locator('#d-contenido').waitFor(); await page.locator('#g-contenido').waitFor();
       assert(await sinDesborde(page), `sin desborde horizontal a ${w}px`);
       await page.screenshot({ path: `${SHOTS}/operacion-${w}.png`, fullPage: true });
+      await page.locator('#r-detalle-titulo').focus();
+      await page.keyboard.press('Enter');
+      assert(await page.locator('#r-tabla').isVisible());
+      assert(await sinDesborde(page), `detalle regional abierto sin desborde a ${w}px`);
       await page.locator('#metodologia summary').click();
       assert(await sinDesborde(page), `metodología abierta sin desborde a ${w}px`);
       await ctx.close();
@@ -202,6 +253,6 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     await ctx.close();
 
     assert.deepEqual(errores, []);
-    console.log('PASS: A2/A3 muestra fija (SIN H7, máximo, 6/7, Peninsular H7/H6), niveles, histórico, actualización fallida, día que falla, fuente atrasada, último día, día sin observaciones, CSV inválido, generación caída, 320/390/1440, teclado, recorrido Mercados/Operación/Precios/Mapa.');
+    console.log('PASS: A2/A3 muestra fija (SIN H7, máximo, 6/7, Peninsular H7/H6), navegación entre bloques, detalle regional plegable, avisos de filas antiguas con global reciente, niveles, histórico, actualización fallida, día que falla, fuente atrasada, último día, día sin observaciones, CSV inválido, generación caída, 320/390/1440, teclado, recorrido Mercados/Operación/Precios/Mapa.');
   } finally { await browser.close(); }
 })().catch((error) => { console.error(error); process.exit(1); });

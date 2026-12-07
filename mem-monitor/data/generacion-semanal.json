@@ -6,9 +6,9 @@
   "calendar": "ISO-8601",
   "current_year": 2026,
   "status": "official",
-  "generated_at": "2026-12-06T21:21:11.922688+00:00",
-  "fetched_at": "2026-12-06T21:21:11.922688+00:00",
-  "last_attempt_at": "2026-12-06T21:21:11.922688+00:00",
+  "generated_at": "2026-12-07T15:08:28.198808+00:00",
+  "fetched_at": "2026-12-07T15:08:28.198808+00:00",
+  "last_attempt_at": "2026-12-07T15:08:28.198808+00:00",
   "error": null,
   "source": {
     "name": "CENACE · Generación liquidada · SEN",

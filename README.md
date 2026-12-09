@@ -5,7 +5,7 @@ Sitio profesional estático de Eduardo Arriola, preparado para GitHub Pages. Ide
 
 ## Editar el contenido
 
-- `index.html`: textos, secciones y enlaces. Busca los comentarios `EDITAR`.
+- `index.html`: textos, secciones y enlaces. La revisión editorial aprobada se sigue en la Issue #30.
 - `styles.css`: colores, tipografía y diseño responsive.
 - `script.js`: menú móvil, navegación activa y animaciones.
 - `assets/mural-electrico.webp`: mural fotográfico de la portada (1774×887; composición generada para
@@ -29,8 +29,11 @@ personalizado `edarji.net`.
 
 Sección estática en `mem-monitor/`, enlazada desde /mercados/: **MEM Monitor · México · Operación y
 fundamentos**. Demanda observada frente a pronóstico por sistema y región (feed público «demanda v1»),
-comparación regional a una misma hora y generación mensual por tecnología del SEN. Grafito y tipografías de
-/mercados/, con el friso «central y orquesta». El mapa de precios sigue en `mem-monitor/mapa.html`.
+comparación regional a una misma hora y estacionalidad de la generación semanal del SEN. Grafito y tipografías de
+/mercados/, con el mural «sala de máquinas» en la cabecera. El mapa de precios sigue en `mem-monitor/mapa.html`.
+
+`/mercados/` reúne las herramientas disponibles de México y Guatemala; el Mercado Eléctrico Regional (MER)
+permanece como una etapa futura. Cada fuente muestra su propio corte y actualización dentro de la herramienta.
 
 Consulta [la documentación del monitor](mem-monitor/README.md) para actualizar
 los datos, conocer sus límites y revisar el flujo Python → JSON → GitHub Pages.

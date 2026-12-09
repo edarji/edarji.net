@@ -3,6 +3,7 @@
   const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
   const format=value=>value.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
   let data,geo,selected=null,page=0,paths=new Map();
+  let profileSelection=null,profileView=null,profileButtons=new Map();
   const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   let scaleCache=null;
   function voltageLevels(node) {
@@ -53,6 +54,92 @@
   function directoryRows(nodes,state,query,hour){
     const search=normalize(query.trim());
     return nodes.filter(n=>(!state||n.state_code===state)&&normalize(`${n.id} ${n.name} ${n.municipality} ${n.state}`).includes(search)).sort((a,b)=>b.pml[hour-1]-a.pml[hour-1]||a.id.localeCompare(b.id));
+  }
+  // A profile is identified separately from the directory filters and pagination.
+  function nodeProfile(packet,selection,rows,hour){
+    if(!selection)return null;
+    const node=packet.nodes.find(n=>n.id===selection.id)||null;
+    const result={id:selection.id,node,date:packet.date,hour,
+      updated:selection.date!==packet.date||selection.fetchedAt!==packet.fetched_at,
+      outside:!!node&&!rows.some(n=>n.id===selection.id),hours:[],segments:[],price:null,min:0,max:0};
+    if(!node)return result;
+    result.hours=Array.from({length:24},(_,i)=>({hour:i+1,
+      price:typeof node.pml[i]==='number'&&Number.isFinite(node.pml[i])?node.pml[i]:null}));
+    let segment=[];
+    for(const point of result.hours){
+      if(point.price===null){segment=[];continue;}
+      if(!segment.length)result.segments.push(segment);
+      segment.push(point);result.min=Math.min(result.min,point.price);result.max=Math.max(result.max,point.price);
+    }
+    result.price=result.hours[hour-1]?.price??null;
+    return result;
+  }
+  function profileGeometry(profile,width=760){
+    const w=Math.max(200,width),height=240,left=78,right=w-18,top=20,bottom=202;
+    const min=profile.min===profile.max?-1:profile.min,max=profile.min===profile.max?1:profile.max;
+    const x=hour=>left+(hour-1)*(right-left)/23,y=price=>bottom-(price-min)*(bottom-top)/(max-min);
+    return {width:w,height,left,right,top,bottom,zero:y(0),selectedX:x(profile.hour),
+      selectedY:profile.price===null?null:y(profile.price),
+      paths:profile.segments.map(segment=>segment.map((p,i)=>`${i?'L':'M'}${x(p.hour).toFixed(2)},${y(p.price).toFixed(2)}`).join(' ')),
+      singles:profile.segments.filter(s=>s.length===1).map(([p])=>({x:x(p.hour),y:y(p.price)})),
+      priceTicks:[...new Set([profile.min,0,profile.max])].map(price=>({price,y:y(price)})),
+      hourTicks:[1,6,12,18,24].map(hour=>({hour,x:x(hour)}))};
+  }
+  function markProfileButtons(){
+    profileButtons.forEach((button,id)=>button.setAttribute('aria-expanded',String(id===profileSelection?.id)));
+  }
+  function openNodeProfile(id){
+    profileSelection={id,date:data.date,fetchedAt:data.fetched_at};
+    renderNodeProfile(directoryRows(filtered(),selected,$('node-search').value,Number($('hour-filter').value)),Number($('hour-filter').value));
+    markProfileButtons();$('node-profile-title').focus();
+  }
+  function closeNodeProfile(){
+    const id=profileSelection?.id;profileSelection=null;profileView=null;$('node-profile').hidden=true;
+    markProfileButtons();(profileButtons.get(id)||$('node-search')).focus();
+  }
+  function drawNodeProfile(){
+    const svg=$('node-profile-chart');svg.replaceChildren();
+    if(!profileView?.node)return;
+    const view=profileView,g=profileGeometry(view,$('node-profile-plot').clientWidth||760);
+    svg.setAttribute('viewBox',`0 0 ${g.width} ${g.height}`);
+    const add=(tag,attrs,text)=>{const el=document.createElementNS(ns,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);if(text!==undefined)el.textContent=text;svg.append(el);return el;};
+    add('title',{id:'node-profile-chart-title'},`PML horario de ${view.id} · ${view.date}`);
+    add('desc',{id:'node-profile-chart-desc'},`Horas CENACE H1 a H24, en MXN/MWh. H${view.hour} seleccionada: ${view.price===null?'sin dato':format(view.price)}. Los valores están en la tabla de 24 horas.`);
+    for(const tick of g.priceTicks){
+      add('line',{x1:g.left,x2:g.right,y1:tick.y,y2:tick.y,class:tick.price===0?'node-profile-zero':'node-profile-grid'});
+      add('text',{x:g.left-9,y:tick.y+4,'text-anchor':'end'},format(tick.price));
+    }
+    for(const tick of g.hourTicks)add('text',{x:tick.x,y:g.bottom+24,'text-anchor':'middle'},`H${tick.hour}`);
+    add('line',{x1:g.selectedX,x2:g.selectedX,y1:g.top,y2:g.bottom,class:'node-profile-hour'});
+    for(const d of g.paths)add('path',{d,class:'node-profile-line'});
+    for(const p of g.singles)add('circle',{cx:p.x,cy:p.y,r:3,class:'node-profile-point'});
+    if(g.selectedY!==null)add('circle',{cx:g.selectedX,cy:g.selectedY,r:5,class:'node-profile-point'});
+  }
+  function renderNodeProfile(rows,hour){
+    profileView=nodeProfile(data,profileSelection,rows,hour);
+    $('node-profile').hidden=!profileView;if(!profileView)return;
+    const view=profileView,node=view.node,messages=[];
+    $('node-profile-title').textContent=node?`${node.id} · ${node.name}`:view.id;
+    $('node-profile-context').textContent=`Día de operación ${view.date} · MDA${node?' · '+node.system:''} · MXN/MWh`;
+    if(!node)messages.push('Este nodo ya no aparece en la descarga actual. No se conserva la curva de la descarga anterior.');
+    else {
+      if(view.updated)messages.push('La descarga cambió. La ficha muestra los datos de la fecha indicada.');
+      if(view.outside)messages.push('Este nodo queda fuera de los filtros o la búsqueda actuales. La ficha sigue abierta y el directorio conserva su ámbito.');
+      if(!view.segments.length)messages.push('No hay precios horarios disponibles para este nodo.');
+    }
+    $('node-profile-status').textContent=messages.join(' ');
+    $('node-profile-content').hidden=!node;
+    $('node-profile-rows').replaceChildren();drawNodeProfile();
+    if(!node)return;
+    $('node-profile-price').textContent=`H${hour} seleccionada · ${view.price===null?'Sin dato':format(view.price)+' MXN/MWh'}`;
+    $('node-profile-table-caption').textContent=`${node.id} · ${view.date} · precios nodales en MXN/MWh`;
+    for(const point of view.hours){
+      const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');
+      th.scope='row';th.textContent=`H${point.hour}${point.hour===hour?' · seleccionada':''}`;
+      td.textContent=point.price===null?'Sin dato':format(point.price);
+      if(point.hour===hour)tr.setAttribute('aria-current','true');
+      tr.append(th,td);$('node-profile-rows').append(tr);
+    }
   }
   function systemLabel(system){return {all:'Todos los sistemas · SIN + BCA + BCS',SIN:'SIN · Sistema Interconectado Nacional',BCA:'BCA · Baja California',BCS:'BCS · Baja California Sur'}[system];}
   function scopeLabel(){return `${systemLabel($('system-filter').value)} · ${$('voltage-filter').value==='all'?'todos los niveles de tensión':$('voltage-filter').value+' kV'}`;}
@@ -121,9 +208,13 @@
   function renderTable(nodes,hour){
     const query=$('node-search').value.trim(),rows=directoryRows(nodes,selected,query,hour);
     const pages=Math.max(1,Math.ceil(rows.length/40));page=Math.min(page,pages-1);
-    $('node-rows').replaceChildren();
+    $('node-rows').replaceChildren();profileButtons=new Map();
     rows.slice(page*40,(page+1)*40).forEach(n=>{const tr=document.createElement('tr');
       for(const [main,sub] of [[n.id,n.name],[n.municipality||'Sin municipio',n.state||'Sin entidad'],[n.system,''],[voltageLabel(n),''],[format(n.pml[hour-1]),'']]){const td=document.createElement('td');td.textContent=main;if(sub){const small=document.createElement('small');small.textContent=sub;td.append(small);}tr.append(td);}
+      const button=document.createElement('button');
+      button.type='button';button.className='node-profile-open';button.textContent='Ver 24 h';
+      button.setAttribute('aria-label',`Ver perfil de 24 horas de ${n.id}`);button.setAttribute('aria-controls','node-profile');
+      button.addEventListener('click',()=>openNodeProfile(n.id));profileButtons.set(n.id,button);tr.firstElementChild.append(button);
       $('node-rows').append(tr);
     });
     $('table-caption').textContent=`${rows.length} resultados · ${selected?paths.get(selected).name+' · ':''}${scopeLabel()} · ${data.date} · hora ${hour} · orden por PML descendente`;
@@ -131,6 +222,7 @@
     $('node-empty-text').textContent=rows.length?'':nodes.length&&query?`Sin coincidencias para «${query}» en el ámbito seleccionado. El mapa conserva sus valores.`:'No hay nodos con los filtros actuales. Usa la opción junto a los controles para ampliar el ámbito.';
     $('clear-search').hidden=rows.length>0||!query;
     $('node-count').textContent=`${rows.length} NODOS`;$('page-label').textContent=`${page+1} / ${pages}`;$('previous-page').disabled=page===0;$('next-page').disabled=page===pages-1;
+    markProfileButtons();renderNodeProfile(rows,hour);
   }
   async function load(){
     $('map-content').hidden=true;$('map-retry').hidden=true;$('map-status').textContent='Cargando mapa y precios oficiales…';
@@ -148,7 +240,10 @@
     }catch(error){$('map-status').textContent='No se pudo cargar o validar el mapa. Reintenta; no se mostrarán precios ficticios.';$('map-retry').hidden=false;console.error('Mapa MEM',error);}
   }
   // Export the data rules without starting the DOM application in Node.
-  if(typeof module==='object'&&module.exports){module.exports={voltageLevels,matchesVoltage,voltageLabel,validate,filterNodes,reconcileFilters,emptyFilterRecovery,directoryRows,systemLabel};return;}
+  if(typeof module==='object'&&module.exports){module.exports={voltageLevels,matchesVoltage,voltageLabel,validate,filterNodes,reconcileFilters,emptyFilterRecovery,directoryRows,systemLabel,nodeProfile,profileGeometry};return;}
+  $('node-profile-close').addEventListener('click',closeNodeProfile);
+  $('node-profile').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeNodeProfile();}});
+  if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(profileView?.node)drawNodeProfile();}).observe($('node-profile-plot'));
   ['system-filter','voltage-filter'].forEach(id=>$(id).addEventListener('input',changeFilters));
   ['hour-filter','node-search'].forEach(id=>$(id).addEventListener('input',()=>{page=0;if(data)render();}));
   $('clear-state').addEventListener('click',()=>{selected=null;page=0;$('map-filter-message').textContent='Filtro de estado retirado. Se conservan el sistema, la tensión y la búsqueda.';render();});

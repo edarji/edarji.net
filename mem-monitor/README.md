@@ -245,6 +245,23 @@ entre cero. Los nodos sin ubicación siguen consultables en el directorio, fuera
 
 Pruebas sin red ni navegador: `node --test tests/map-scale.test.cjs`.
 
+### Perfil nodal de 24 horas
+
+Cada fila del directorio ofrece **Ver 24 h** junto a la clave. Abre una ficha en la misma página con la
+serie `pml[0..23]` del nodo y del día publicado: fecha, sistema, MXN/MWh, curva H1–H24 con referencia cero,
+la hora elegida en el mapa y una tabla alternativa. La escala de esta curva pertenece al nodo y al día;
+el mapa conserva su escala fija de promedios por entidad.
+
+Abrir o cerrar la ficha no cambia filtros, búsqueda, página ni hora. El foco pasa al título al abrir y
+vuelve al botón de origen al cerrar; si esa fila ya no está visible, vuelve a la búsqueda. Escape también
+cierra la ficha. Un nodo excluido después por filtros/búsqueda permanece abierto con aviso. Una nueva
+descarga actualiza la ficha por clave; si esa clave desaparece, se retiran las cifras y la curva anteriores.
+No hay consultas adicionales, histórico ni enlace compartible del perfil.
+
+`node --test tests/map-profile.test.cjs` comprueba valores originales, H1/H24, selección independiente,
+correcciones de descarga, nodo ausente, signos, cero y tramos sin imputar faltantes. `tests/map.cjs` incluye
+el recorrido de apertura/cierre con teclado, contexto conservado y ficha fuera de búsqueda.
+
 ### Tensiones del catálogo
 
 El esquema 1 de `price-map.json` conserva `voltage` y añade dos campos por nodo:

@@ -311,3 +311,31 @@ th { color:var(--muted); position:sticky; top:0; background:#1c1b17; }
 @media(max-width:480px) { .map-page .monitor-tabs { gap:0 18px; font-size:13px; } }
 @media (max-width: 360px) { .ops-kpi-value { font-size:21px; } .ops-kpi-value { white-space:nowrap; } }
 
+/* Nodal detail stays within the map directory; no styles for the operations view. */
+.map-page .node-profile { margin:20px 0; padding:18px; border:1px solid var(--line); border-top:2px solid var(--gold); background:#0b0b0c; min-width:0; }
+.map-page .node-profile-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.map-page .node-profile-heading > div { min-width:0; }
+.map-page .node-profile-heading h3 { margin:6px 0; font:500 20px var(--font-display); overflow-wrap:anywhere; scroll-margin-top:calc(var(--header-h) + 18px); }
+.map-page .node-profile-heading button { flex-shrink:0; min-height:44px; }
+.map-page .node-profile-open { display:block; margin-top:8px; min-height:44px; white-space:nowrap; }
+.map-page .node-profile-open[aria-expanded="true"] { border-color:var(--gold); color:var(--gold-light); }
+.map-page .node-profile-status { font-size:13px; color:var(--gold-light); }
+.map-page .node-profile-status:empty { margin:0; }
+.map-page .node-profile-price { margin:16px 0; font:500 clamp(17px,2vw,23px) var(--font-display); font-variant-numeric:tabular-nums; }
+.map-page .node-profile-figure { margin:0; }
+.map-page .node-profile-figure figcaption { color:var(--muted); font-size:12px; }
+.map-page .node-profile-plot { width:100%; min-width:0; }
+.map-page .node-profile-plot svg { display:block; width:100%; height:auto; }
+.map-page .node-profile-plot text { fill:#c6c6cc; font:11px ui-monospace,monospace; }
+.map-page .node-profile-grid { stroke:#303034; }
+.map-page .node-profile-zero { stroke:#a1a1a6; }
+.map-page .node-profile-hour { stroke:#d1d1d6; stroke-dasharray:4 4; }
+.map-page .node-profile-line { stroke:var(--gold-light); stroke-width:2; fill:none; stroke-linejoin:round; }
+.map-page .node-profile-point { fill:var(--gold-light); stroke:#0b0b0c; stroke-width:1.5; }
+.map-page .node-profile-table summary { min-height:44px; padding-block:12px; }
+.map-page .node-profile-table caption { white-space:normal; overflow-wrap:anywhere; }
+.map-page .node-profile-table tbody th { position:static; background:none; color:var(--paper); font:12px var(--font-body); }
+.map-page .node-profile-table tr[aria-current="true"] { background:#2b2416; }
+.map-page .node-profile-table .table-scroll { max-height:320px; }
+@media(max-width:480px) { .map-page .node-profile { padding:12px; }.map-page .node-profile-heading { flex-wrap:wrap; gap:8px; } }
+

@@ -16,7 +16,7 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
   const browser = await chromium.launch({ headless: true, channel: process.env.CHROME_CHANNEL || undefined });
   const errores = [];
   async function abrir(width, opciones = {}) {
-    const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const ctx = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', hasTouch: Boolean(opciones.tactil) });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errores.push(e.message));
     await page.clock.setFixedTime(opciones.ahora || AHORA);
@@ -91,6 +91,36 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     assert.equal(await page.locator('#g-curva .gen-point').count(), 3);
     assert.equal(await page.locator('#g-curva .gen-band').count(), 0);
     assert.equal(await page.locator('#g-curva .gen-line').getAttribute('data-weeks'), '41,42,43');
+    // Selección semanal independiente: gráfica, teclado, parciales, huecos y resize.
+    assert.equal(await page.locator('#g-semana').inputValue(), '43');
+    assert.equal(await texto(page, '#g-seleccion-energia'), '6,765.30 GWh');
+    assert.match(await texto(page, '#g-seleccion-fechas'), /19.*oct.*2026.*25.*oct.*2026/);
+    assert.match(await texto(page, '#g-seleccion-cobertura'), /Completa · 7\/7 días/);
+    await page.locator('#g-curva .gen-hit[data-week="41"]').click();
+    assert.equal(await page.locator('#g-semana').inputValue(), '41');
+    assert.equal(await texto(page, '#g-seleccion-energia'), '7,260.63 GWh');
+    await page.locator('#g-semana').focus();
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await page.locator('#g-semana').inputValue(), '42');
+    assert.equal(await page.locator('#g-curva .gen-selected-point').getAttribute('data-week'), '42');
+    assert.equal(await page.locator('#f-dia').inputValue(), '2026-12-05');
+    assert.equal(await page.locator('#f-ambito').inputValue(), 'SIN');
+    assert.equal(await page.locator('#f-hora').inputValue(), '7');
+    await page.selectOption('#g-semana', '44');
+    assert.equal(await texto(page, '#g-seleccion-energia'), '5,773.34 GWh parciales');
+    assert.match(await texto(page, '#g-seleccion-cobertura'), /Parcial · 6\/7 días · 144 registros. Fuera de la línea/);
+    assert.equal(await page.locator('#g-curva .gen-selected-point').count(), 0);
+    await page.selectOption('#g-semana', '1');
+    assert.equal(await texto(page, '#g-seleccion-energia'), 'Sin dato');
+    assert.equal(await texto(page, '#g-seleccion-banda'), 'Sin banda');
+    assert.match(await texto(page, '#g-seleccion-anios'), /Sin años completos/);
+    await page.setViewportSize({ width: 390, height: 900 });
+    assert.equal(await page.locator('#g-semana').inputValue(), '1');
+    assert.equal(await page.locator('#g-curva .gen-selected-line').getAttribute('data-week'), '1');
+    assert.equal(await page.locator('#g-curva .gen-selected-point').count(), 0);
+    assert(await sinDesborde(page), 'ficha de selección sin desborde al redimensionar');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.selectOption('#g-semana', '41');
     await page.screenshot({ path: `${SHOTS}/operacion-1440.png`, fullPage: true });
 
     // ---- Peninsular: H7 pendiente con su propio sello; H6 con dato solo al pedirlo ----
@@ -129,6 +159,7 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     assert.equal(await page.locator('#f-hora').inputValue(), '6');
     assert.match(await texto(page, '#d-estado'), /Última lectura guardada de ese día/);
     assert.doesNotMatch(await texto(page, '#d-estado'), /Atrasada/);
+    assert.equal(await page.locator('#g-semana').inputValue(), '41', 'cambiar ámbito, hora y día en A/B conserva la semana de C');
     await page.selectOption('#f-dia', '2026-12-05');
 
     // ---- A6 · actualización fallida tras una lectura válida: se conserva con aviso ----
@@ -215,10 +246,34 @@ const csv5 = fs.readFileSync(path.join(FIX, '2026-12-05.csv'), 'utf8');
     assert.equal(await texto(page, '#k-demanda'), '33,057 MW');
     await ctx.close();
 
+    // ---- C · banda con años reales, cero válido y parcial sin total publicado ----
+    const seleccion = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'generacion-semanal.json'), 'utf8'));
+    seleccion.history.available_years = [2021, 2023];
+    Object.assign(seleccion.weeks[0], { current_gwh: 0, historical_years: [2021, 2023], historical_min_gwh: 5000, historical_max_gwh: 8000 });
+    seleccion.weeks[1].historical_years = [2021];
+    seleccion.weeks[3].partial_gwh = null;
+    ({ page, ctx } = await abrir(390, { generacion: { body: JSON.stringify(seleccion), contentType: 'application/json' } }));
+    await page.locator('#g-contenido').waitFor();
+    await page.selectOption('#g-semana', '41');
+    assert.equal(await texto(page, '#g-seleccion-energia'), '0.00 GWh');
+    assert.equal(await texto(page, '#g-seleccion-banda'), '5,000.00–8,000.00 GWh');
+    assert.equal(await texto(page, '#g-seleccion-anios'), '2 años · 2021, 2023');
+    assert.equal(await page.locator('#g-curva .gen-selected-point').count(), 1);
+    await page.selectOption('#g-semana', '42');
+    assert.equal(await texto(page, '#g-seleccion-banda'), 'Sin banda');
+    assert.match(await texto(page, '#g-seleccion-anios'), /1 año \(2021\); se requieren al menos 2/);
+    await page.selectOption('#g-semana', '44');
+    assert.equal(await texto(page, '#g-seleccion-energia'), 'Total parcial no publicado');
+    assert.equal(await page.locator('#g-curva .gen-selected-point').count(), 0);
+    await ctx.close();
+
     // ---- A9 · 320/390/1440 sin desborde; capturas móviles; teclado ----
     for (const w of [390, 320]) {
-      ({ page, ctx } = await abrir(w));
+      ({ page, ctx } = await abrir(w, { tactil: true }));
       await page.locator('#d-contenido').waitFor(); await page.locator('#g-contenido').waitFor();
+      await page.locator('#g-curva .gen-hit[data-week="44"]').tap();
+      assert.equal(await page.locator('#g-semana').inputValue(), '44');
+      assert.match(await texto(page, '#g-seleccion-energia'), /GWh parciales/);
       assert(await sinDesborde(page), `sin desborde horizontal a ${w}px`);
       await page.screenshot({ path: `${SHOTS}/operacion-${w}.png`, fullPage: true });
       await page.locator('#r-detalle-titulo').focus();

@@ -117,7 +117,7 @@
   }
 
   /** Mismo SVG en la página y en la revisión estática; sólo recibe el contrato validado por leer(). */
-  function svg(data, ancho = 960) {
+  function svg(data, ancho = 960, semanaSeleccionada = null) {
     const escala = dominio(data.weeks);
     if (!escala) return '';
     const w = Math.max(240, Math.round(ancho) || 960), h = w < 560 ? 250 : 310;
@@ -162,12 +162,19 @@
       if (tramo.length > 1) partes.push(`<polyline class="gen-line" data-weeks="${tramo.map((r) => r.week).join(',')}" points="${tramo.map((r) => coord(r, 'current_gwh')).join(' ')}" fill="none" stroke="#64d2ff" stroke-width="${w < 560 ? 2 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>`);
       for (const r of tramo) partes.push(`<circle class="gen-point" data-week="${r.week}" cx="${p(x(r.week))}" cy="${p(y(r.current_gwh))}" r="${w < 560 ? 1.8 : 2.5}" fill="#64d2ff"/>`);
     }
+    const seleccionada = data.weeks.find((r) => r.week === semanaSeleccionada);
+    if (seleccionada) {
+      const cx = p(x(seleccionada.week));
+      partes.push(`<line class="gen-selected-line" data-week="${seleccionada.week}" x1="${cx}" x2="${cx}" y1="${m.t}" y2="${m.t + ph}" stroke="#e6c577" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+      // Una selección sin total completo sólo marca la semana, nunca inventa un punto.
+      if (energia(seleccionada.current_gwh)) partes.push(`<circle class="gen-selected-point" data-week="${seleccionada.week}" cx="${cx}" cy="${p(y(seleccionada.current_gwh))}" r="5" fill="#0b0b0c" stroke="#e6c577" stroke-width="2"/>`);
+    }
     const pasoSemana = pw / (data.weeks.length - 1);
     for (const r of data.weeks) {
       const actual = r.current_status === 'complete' ? `${numero.format(r.current_gwh)} GWh` : r.current_status === 'partial' ? 'semana parcial, fuera de la línea' : 'sin dato completo';
       const rango = r.historical_years.length >= 2 ? `${numero.format(r.historical_min_gwh)}–${numero.format(r.historical_max_gwh)} GWh, ${r.historical_years.length} años` : `sin banda, ${r.historical_years.length} años`;
       const izq = Math.max(m.l, x(r.week) - pasoSemana / 2), der = Math.min(w - m.r, x(r.week) + pasoSemana / 2);
-      partes.push(`<rect class="gen-hit" x="${p(izq)}" y="${m.t}" width="${p(der - izq)}" height="${ph}" fill="transparent"><title>${escape(`S${r.week} · ${data.current_year}: ${actual} · Histórico: ${rango}`)}</title></rect>`);
+      partes.push(`<rect class="gen-hit" data-week="${r.week}" x="${p(izq)}" y="${m.t}" width="${p(der - izq)}" height="${ph}" fill="transparent"><title>${escape(`S${r.week} · ${data.current_year}: ${actual} · Histórico: ${rango}`)}</title></rect>`);
     }
     partes.push('</svg>');
     return partes.join('\n');

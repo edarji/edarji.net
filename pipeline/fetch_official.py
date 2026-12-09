@@ -155,6 +155,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', type=date.fromisoformat, help='Día de operación MDA; por defecto hoy en CDMX')
     parser.add_argument('--nodes', default='06ESC-400,03SAU-400,08RMV-400', help='Nodos SIN, separados por coma; máximo 20')
+    parser.add_argument('--skip-pml', action='store_true', help='Delegar PML a build_price_map.py; conservar su bloque y sellos sin consultar SW-PML')
     parser.add_argument('--output', type=Path, default=ROOT / 'mem-monitor/data/monitor.json')
     args = parser.parse_args()
     nodes = args.nodes.split(',')
@@ -203,7 +204,17 @@ def main():
         url = f'{PML_BASE}/SIN/MDA/{",".join(nodes)}/{date_path}/{date_path}/JSON'
         raw = fetch(url); archive('pml.json', raw, url)
         return {'period':day.isoformat(), 'nodes':parse_pml(json.loads(raw), day, nodes), 'request_url':url}
-    module('pml', {'system':'SIN','unit':'MXN/MWh','market':'MDA','nodes':[], 'period':day.isoformat(), 'source':{'name':'CENACE · SW-PML','url':'https://www.cenace.gob.mx/DocsMEM/2020-01-14%20Manual%20T%C3%A9cnico%20SW-PML.pdf'}, 'stale_after_hours':30}, pml)
+    pml_base = {'system':'SIN','unit':'MXN/MWh','market':'MDA','nodes':[], 'period':day.isoformat(), 'source':{'name':'CENACE · SW-PML','url':'https://www.cenace.gob.mx/DocsMEM/2020-01-14%20Manual%20T%C3%A9cnico%20SW-PML.pdf'}, 'stale_after_hours':30}
+    if args.skip_pml:
+        # generated_at corresponde al archivo, no a una nueva lectura de este bloque.
+        output['pml'] = old.get('pml') or {
+            **pml_base, 'period': None, 'status': 'unavailable', 'fetched_at': None, 'last_attempt_at': None,
+            'source': {'name': 'CENACE · Reporte horario MDA', 'url': 'https://www.cenace.gob.mx/Paginas/SIM/Reportes/PreEnerServConMDA.aspx'},
+            'error': 'PML pendiente de build_price_map.py; no se ha intentado una descarga.',
+        }
+        print('pml: delegado a build_price_map.py (--skip-pml); este paso no consulta ni renueva sus sellos')
+    else:
+        module('pml', pml_base, pml)
 
     def generation():
         raw = fetch(GEN_URL); archive('generation-page.html', raw, GEN_URL)
@@ -218,7 +229,8 @@ def main():
     atomic_json(raw_dir/'manifest.json', {'fetched_at':now.isoformat(), 'evidence':evidence})
     atomic_json(args.output, output)
     print(f'JSON guardado: {args.output}')
-    return 0 if all(output[k]['status'] == 'official' for k in ('demand','pml','generation')) else 1
+    requested = ('demand', 'generation') if args.skip_pml else ('demand', 'pml', 'generation')
+    return 0 if all(output[k]['status'] == 'official' for k in requested) else 1
 
 
 if __name__ == '__main__':

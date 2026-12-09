@@ -26,11 +26,11 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Pruebas de contratos de datos (muestras fijas)
         run: node --test tests/*.test.cjs
-      - name: Actualizar demanda, PML y generación
+      - name: Actualizar demanda y generación mensual
         id: official
         continue-on-error: true
-        run: python pipeline/fetch_official.py
-      - name: Actualizar mapa del día y nodos de 400 kV
+        run: python pipeline/fetch_official.py --skip-pml
+      - name: Actualizar PML, mapa del día y nodos de 400 kV
         id: map
         continue-on-error: true
         run: python pipeline/build_price_map.py
@@ -70,8 +70,8 @@ jobs:
       - name: Registrar resultado de fuentes
         run: |
           echo '### Actualización diaria CENACE' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Demanda/PML/generación: ${{ steps.official.outcome }}' >> "$GITHUB_STEP_SUMMARY"
-          echo 'Mapa: ${{ steps.map.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Demanda/generación mensual: ${{ steps.official.outcome }}' >> "$GITHUB_STEP_SUMMARY"
+          echo 'PML/mapa: ${{ steps.map.outcome }}' >> "$GITHUB_STEP_SUMMARY"
           echo 'Generación semanal: ${{ steps.weekly.outcome }}' >> "$GITHUB_STEP_SUMMARY"
     outputs:
       official: ${{ steps.official.outcome }}

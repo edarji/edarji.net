@@ -91,3 +91,32 @@ test('la escala ignora energía parcial y mantiene una serie vacía sin gráfica
   assert.equal(G.dominio(v.weeks), null);
   assert.equal(G.svg(v), '');
 });
+
+test('seleccionar semanas completas, parciales o ausentes no cambia la serie ni inventa puntos', () => {
+  const g = G.leer(real), antes = JSON.stringify(g);
+  for (const [week, completa] of [[43, true], [44, false], [1, false], [53, false]]) {
+    for (const ancho of [960, 254]) {
+      const s = G.svg(g, ancho, week);
+      assert.match(s, new RegExp(`class="gen-selected-line" data-week="${week}"`));
+      assert.equal((s.match(/class="gen-selected-point"/g) || []).length, completa ? 1 : 0);
+      assert.equal((s.match(/class="gen-point"/g) || []).length, 3);
+      assert.match(s, /class="gen-line" data-weeks="41,42,43"/);
+      assert.doesNotMatch(s, /NaN|Infinity/);
+    }
+  }
+  assert.equal(JSON.stringify(g), antes, 'selección y resize no modifican los datos');
+  assert.doesNotMatch(G.svg(g, 960, 54), /class="gen-selected-/);
+});
+
+test('un cero completo se destaca como dato; un parcial sin total no se dibuja', () => {
+  const f = copia();
+  f.weeks[0].current_gwh = 0;
+  f.weeks[3].partial_gwh = null;
+  const g = G.leer(f);
+  assert.match(G.svg(g, 960, 41), /class="gen-selected-point" data-week="41"/);
+  assert.doesNotMatch(G.svg(g, 960, 44), /class="gen-selected-point"/);
+  const sinCompletas = copia();
+  sinCompletas.weeks = [sinCompletas.weeks[3]];
+  sinCompletas.source.last_complete_date = null;
+  assert.equal(G.svg(G.leer(sinCompletas), 960, 44), '', 'sin escala no aparece una curva parcial');
+});

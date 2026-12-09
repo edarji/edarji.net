@@ -138,7 +138,20 @@
             <span>Generación liquidada · SEN</span>
             <span class="ops-gen-legend"><span class="ops-gen-current" id="g-leyenda-anio"></span><span class="ops-gen-history" id="g-leyenda-historico"></span></span>
           </figcaption>
+          <div class="gen-selection">
+            <label for="g-semana">Semana a consultar</label>
+            <select id="g-semana" aria-controls="g-curva g-seleccion" aria-describedby="g-semana-ayuda"></select>
+            <p class="ops-note" id="g-semana-ayuda">Elige una semana en el selector o en la gráfica.</p>
+          </div>
           <div id="g-curva" class="ops-gen-chart"></div>
+          <div id="g-seleccion" class="gen-selected" role="status" aria-live="polite" aria-atomic="true">
+            <h3 id="g-seleccion-titulo"></h3>
+            <p id="g-seleccion-fechas" class="gen-selected-note"></p>
+            <dl class="gen-selected-values">
+              <div><dt id="g-seleccion-energia-label"></dt><dd id="g-seleccion-energia"></dd><dd id="g-seleccion-cobertura" class="gen-selected-note"></dd></div>
+              <div><dt>Banda histórica · mín–máx</dt><dd id="g-seleccion-banda"></dd><dd id="g-seleccion-anios" class="gen-selected-note"></dd></div>
+            </dl>
+          </div>
           <p class="ops-note" id="g-nota"></p>
           <p class="ops-note" id="g-parcial" hidden></p>
           <details class="ops-details"><summary>Ver valores por semana</summary><div class="ops-table-scroll" id="g-tabla"></div></details>

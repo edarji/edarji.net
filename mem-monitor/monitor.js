@@ -334,6 +334,7 @@
   // ---------- C · Generación semanal ----------
   let generacion = null;
   let anchoGeneracion = 0;
+  let semanaGeneracion = null;
   const fechaCorta = (dia) => new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${dia}T12:00:00Z`));
   const rangoSemana = (r) => `${fechaCorta(r.start_date)} – ${fechaCorta(r.end_date)}`;
 
@@ -354,6 +355,7 @@
   }
 
   function renderGeneracion(g) {
+    const conservarSemana = generacion?.current_year === g.current_year && g.weeks.some((r) => r.week === semanaGeneracion);
     generacion = g;
     if (g.status === 'unavailable') {
       $('g-contenido').hidden = true;
@@ -363,6 +365,11 @@
     const ultima = g.weeks.filter((r) => r.current_status === 'complete').at(-1);
     const parciales = g.weeks.filter((r) => r.current_status === 'partial');
     const parcial = parciales.at(-1);
+    if (!conservarSemana) semanaGeneracion = ultima?.week ?? parcial?.week ?? 1;
+    $('g-semana').replaceChildren(...g.weeks.map((r) => el('option', {
+      value: r.week,
+      text: `S${r.week} · ${r.current_status === 'complete' ? 'Completa' : r.current_status === 'partial' ? 'Parcial' : 'Sin dato'}`,
+    })));
     $('g-total').textContent = ultima ? `${dos.format(ultima.current_gwh)} GWh` : '—';
     $('g-ultima').textContent = ultima ? `S${ultima.week} · ${rangoSemana(ultima)}` : 'Sin semanas completas publicadas';
     $('g-anio').textContent = String(g.current_year);
@@ -386,13 +393,34 @@
           r.historical_years.length ? `${r.historical_years.length} · ${G.aniosTexto(r.historical_years)}` : '0'];
       }), `Generación liquidada · SEN · año ISO ${g.current_year}. Cada fila es energía de esa semana; los parciales no entran en la línea. Mínimo y máximo requieren al menos dos años.`);
     $('g-contenido').hidden = false;
+    seleccionarSemanaGeneracion(semanaGeneracion);
+  }
+
+  function seleccionarSemanaGeneracion(semana) {
+    const r = generacion?.weeks.find((r) => r.week === semana);
+    if (!r) return;
+    semanaGeneracion = r.week;
+    $('g-semana').value = String(r.week);
+    $('g-seleccion-titulo').textContent = `Semana ${r.week} · ${generacion.current_year}`;
+    $('g-seleccion-fechas').textContent = rangoSemana(r);
+    $('g-seleccion-energia-label').textContent = `Generación · ${generacion.current_year}`;
+    const completa = r.current_status === 'complete', parcial = r.current_status === 'partial';
+    $('g-seleccion-energia').textContent = completa ? `${dos.format(r.current_gwh)} GWh`
+      : parcial ? (r.partial_gwh == null ? 'Total parcial no publicado' : `${dos.format(r.partial_gwh)} GWh parciales`) : 'Sin dato';
+    $('g-seleccion-cobertura').textContent = completa ? `Completa · 7/7 días · ${r.hours_observed} registros`
+      : parcial ? `Parcial · ${r.days_observed}/7 días · ${r.hours_observed} registros. Fuera de la línea.` : 'Sin registros publicados para esta semana.';
+    const anios = r.historical_years;
+    $('g-seleccion-banda').textContent = anios.length >= 2
+      ? `${dos.format(r.historical_min_gwh)}–${dos.format(r.historical_max_gwh)} GWh` : 'Sin banda';
+    $('g-seleccion-anios').textContent = anios.length >= 2 ? `${anios.length} años · ${G.aniosTexto(anios)}`
+      : anios.length === 1 ? `1 año (${anios[0]}); se requieren al menos 2.` : 'Sin años completos; se requieren al menos 2.';
     dibujarGeneracion();
   }
 
   function dibujarGeneracion() {
     if (!generacion || $('g-contenido').hidden) return;
     anchoGeneracion = $('g-curva').clientWidth || 960;
-    $('g-curva').innerHTML = G.svg(generacion, anchoGeneracion);
+    $('g-curva').innerHTML = G.svg(generacion, anchoGeneracion, semanaGeneracion);
     const escala = G.dominio(generacion.weeks);
     $('g-nota').textContent = escala
       ? `Semanas ISO · lunes–domingo. Los huecos y las semanas parciales no se unen.${escala.lo > 0 ? ' Escala vertical ajustada; no inicia en cero.' : ''}`
@@ -410,6 +438,11 @@
   $('b-actualizar').addEventListener('click', actualizar);
   $('d-reintentar').addEventListener('click', () => { if (estado.meta && estado.dia && !estado.dias.has(estado.dia)) cambiarDia(estado.dia); else iniciarDemanda(); });
   $('g-reintentar').addEventListener('click', cargarGeneracion);
+  $('g-semana').addEventListener('change', (e) => seleccionarSemanaGeneracion(Number(e.target.value)));
+  $('g-curva').addEventListener('click', (e) => {
+    const semana = e.target.closest('.gen-hit[data-week]');
+    if (semana) seleccionarSemanaGeneracion(Number(semana.dataset.week));
+  });
   document.querySelector('.ops-levels').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-nivel]');
     if (!b || !estado.dias.has(estado.dia)) return;

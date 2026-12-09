@@ -308,6 +308,22 @@ solo HTML/CSS/JS, imágenes y datos públicos. No publica código Python ni prue
 Ante fallos de fuentes, conserva datos válidos, muestra sus fechas y marca el workflow
 como fallido después del despliegue. Las notificaciones dependen de los ajustes de GitHub.
 
+### Responsable de la descarga de PML
+
+En la publicación diaria, `fetch_official.py --skip-pml` actualiza demanda y generación mensual.
+PML queda a cargo de `build_price_map.py`, que valida los reportes MDA SIN/BCA/BCS y escribe
+`price-map.json` y las referencias de `monitor.json.pml` desde la misma publicación.
+Así se evita una consulta adicional a SW-PML que después sería sustituida por el reporte del mapa.
+
+`--skip-pml` conserva el bloque PML anterior completo, incluidos estado, periodo, errores y sellos.
+Si no existe, deja `unavailable`, sin periodo, descarga ni intento fechados, hasta que el mapa lo actualice.
+El `generated_at` global del JSON no indica una descarga nueva de PML. La opción solo excluye PML
+del resultado de ese primer comando; el workflow sigue fallando si falla el paso del mapa, demanda,
+generación mensual o generación semanal, aunque Pages publique el último conjunto válido.
+
+La CLI sin `--skip-pml` conserva la descarga SW-PML y su código de error, incluidos `--date` y `--nodes`.
+Pruebas de responsabilidades y fallos con fixtures: `python -m unittest discover -s tests -p 'test_pipeline_ownership.py' -v`.
+
 GitHub Pages debe usar la fuente **GitHub Actions**; el dominio sigue siendo edarji.net.
 
 ### Identidad visual

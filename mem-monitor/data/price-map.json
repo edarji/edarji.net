@@ -3,7 +3,7 @@
   "market": "MDA",
   "unit": "MXN/MWh",
   "date": "2026-12-09",
-  "fetched_at": "2026-12-09T13:49:36.689544+00:00",
+  "fetched_at": "2026-12-10T04:16:41.871945+00:00",
   "default_hour": 24,
   "catalog_url": "https://www.cenace.gob.mx/Docs/01_MECP/CatalogoNodosP/2026/Cat%C3%A1logo%20NodosP%20Sistema%20El%C3%A9ctrico%20Nacional%20%28v2026-11-18%29.xlsx",
   "catalog_version": "2026-11-18",
@@ -13,19 +13,19 @@
     {
       "system": "SIN",
       "published": "Archivo descargado desde el Sistema de Informacion del Mercado (Area Publica) creado el 08/dic/2026 16:06:19 hrs",
-      "latest_available_date": "2026-12-09",
+      "latest_available_date": "2026-12-10",
       "nodes": 2471
     },
     {
       "system": "BCA",
       "published": "Archivo descargado desde el Sistema de Informacion del Mercado (Area Publica) creado el 08/dic/2026 13:13:30 hrs",
-      "latest_available_date": "2026-12-09",
+      "latest_available_date": "2026-12-10",
       "nodes": 122
     },
     {
       "system": "BCS",
       "published": "Archivo descargado desde el Sistema de Informacion del Mercado (Area Publica) creado el 08/dic/2026 13:50:08 hrs",
-      "latest_available_date": "2026-12-09",
+      "latest_available_date": "2026-12-10",
       "nodes": 31
     }
   ],

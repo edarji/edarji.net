@@ -2,7 +2,7 @@
 
 ## Petición y resultado
 
-Lalo pidió sustituir la gráfica mensual por un gráfico estacional del año, siguiendo el lenguaje visual de Charlie's Bebop: una banda histórica y la línea del año actual.
+Lalo pidió sustituir la gráfica mensual por un gráfico estacional del año, siguiendo el lenguaje visual de Charlie Parker's Bebop: una banda histórica y la línea del año actual.
 
 La vista usa fondo oscuro, banda gris azulada y línea cian. Cada punto representa **la suma de energía de esa semana en GWh**, de lunes a domingo según el calendario ISO. La tabla desplegable conserva fechas, valores y cobertura.
 

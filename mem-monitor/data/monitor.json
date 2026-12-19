@@ -2,7 +2,7 @@
   "schema_version": 2,
   "mode": "official",
   "timezone": "America/Mexico_City",
-  "generated_at": "2026-12-19T14:17:25.696222+00:00",
+  "generated_at": "2026-12-19T17:40:49.199016+00:00",
   "demand": {
     "system": "SIN",
     "unit": "MW",
@@ -10,6 +10,10 @@
       {
         "timestamp": "2026-12-19T08:16:04-06:00",
         "value": 33737.0
+      },
+      {
+        "timestamp": "2026-12-19T11:35:44-06:00",
+        "value": 34168.0
       }
     ],
     "period": "2026-12-19",
@@ -19,8 +23,8 @@
     },
     "stale_after_hours": 2,
     "status": "official",
-    "fetched_at": "2026-12-19T14:17:25.696222+00:00",
-    "last_attempt_at": "2026-12-19T14:17:25.696222+00:00",
+    "fetched_at": "2026-12-19T17:40:49.199016+00:00",
+    "last_attempt_at": "2026-12-19T17:40:49.199016+00:00",
     "error": null
   },
   "pml": {
@@ -363,8 +367,8 @@
     },
     "stale_after_hours": 30,
     "status": "official",
-    "fetched_at": "2026-12-19T14:17:26.683254+00:00",
-    "last_attempt_at": "2026-12-19T14:17:26.683254+00:00",
+    "fetched_at": "2026-12-19T17:40:50.355727+00:00",
+    "last_attempt_at": "2026-12-19T17:40:50.355727+00:00",
     "error": null
   },
   "generation": {
@@ -426,8 +430,8 @@
     "liquidation": "Original (L0)",
     "published_label": "14/dic/2026 05:00:01 hrs.",
     "status": "official",
-    "fetched_at": "2026-12-19T14:17:25.696222+00:00",
-    "last_attempt_at": "2026-12-19T14:17:25.696222+00:00",
+    "fetched_at": "2026-12-19T17:40:49.199016+00:00",
+    "last_attempt_at": "2026-12-19T17:40:49.199016+00:00",
     "error": null
   }
 }

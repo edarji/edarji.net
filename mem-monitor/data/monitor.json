@@ -2,25 +2,25 @@
   "schema_version": 2,
   "mode": "official",
   "timezone": "America/Mexico_City",
-  "generated_at": "2026-12-23T19:37:51.121159+00:00",
+  "generated_at": "2026-12-24T19:33:52.332581+00:00",
   "demand": {
     "system": "SIN",
     "unit": "MW",
     "series": [
       {
-        "timestamp": "2026-12-23T13:37:45-06:00",
-        "value": 35390.0
+        "timestamp": "2026-12-24T13:28:51-06:00",
+        "value": 30856.0
       }
     ],
-    "period": "2026-12-23",
+    "period": "2026-12-24",
     "source": {
       "name": "CENACE · Demanda neta indicativa",
       "url": "https://www.cenace.gob.mx/graficademanda.aspx"
     },
     "stale_after_hours": 2,
     "status": "official",
-    "fetched_at": "2026-12-23T19:37:51.121159+00:00",
-    "last_attempt_at": "2026-12-23T19:37:51.121159+00:00",
+    "fetched_at": "2026-12-24T19:33:52.332581+00:00",
+    "last_attempt_at": "2026-12-24T19:33:52.332581+00:00",
     "error": null
   },
   "pml": {
@@ -41,99 +41,99 @@
         "series": [
           {
             "hour": 1,
-            "value": 531.75
+            "value": 450.36
           },
           {
             "hour": 2,
-            "value": 490.36
+            "value": 446.71
           },
           {
             "hour": 3,
-            "value": 428.59
+            "value": 447.24
           },
           {
             "hour": 4,
-            "value": 416.84
+            "value": 422.17
           },
           {
             "hour": 5,
-            "value": 414.39
+            "value": 413.53
           },
           {
             "hour": 6,
-            "value": 418.47
+            "value": 414.79
           },
           {
             "hour": 7,
-            "value": 431.41
+            "value": 418.31
           },
           {
             "hour": 8,
-            "value": 489.8
+            "value": 412.67
           },
           {
             "hour": 9,
-            "value": 397.19
+            "value": 391.32
           },
           {
             "hour": 10,
-            "value": 330.35
+            "value": 369.77
           },
           {
             "hour": 11,
-            "value": 230.37
+            "value": 340.93
           },
           {
             "hour": 12,
-            "value": 234.63
+            "value": 333.3
           },
           {
             "hour": 13,
-            "value": 311.44
+            "value": 353.89
           },
           {
             "hour": 14,
-            "value": 317.38
+            "value": 344.22
           },
           {
             "hour": 15,
-            "value": 375.91
+            "value": 329.4
           },
           {
             "hour": 16,
-            "value": 378.43
+            "value": 326.74
           },
           {
             "hour": 17,
-            "value": 405.52
+            "value": 359.78
           },
           {
             "hour": 18,
-            "value": 508.09
+            "value": 430.25
           },
           {
             "hour": 19,
-            "value": 553.46
+            "value": 456.19
           },
           {
             "hour": 20,
-            "value": 463.47
+            "value": 460.69
           },
           {
             "hour": 21,
-            "value": 462.81
+            "value": 447.1
           },
           {
             "hour": 22,
-            "value": 451.74
+            "value": 412.83
           },
           {
             "hour": 23,
-            "value": 428.52
+            "value": 390.59
           },
           {
             "hour": 24,
-            "value": 412.73
+            "value": 371.93
           }
         ]
       },
@@ -150,99 +150,99 @@
         "series": [
           {
             "hour": 1,
-            "value": 509.8
+            "value": 503.47
           },
           {
             "hour": 2,
-            "value": 470.96
+            "value": 506.21
           },
           {
             "hour": 3,
-            "value": 462.63
+            "value": 504.16
           },
           {
             "hour": 4,
-            "value": 454.24
+            "value": 454.38
           },
           {
             "hour": 5,
-            "value": 452.97
+            "value": 459.23
           },
           {
             "hour": 6,
-            "value": 484.35
+            "value": 462.46
           },
           {
             "hour": 7,
-            "value": 499.17
+            "value": 465.26
           },
           {
             "hour": 8,
-            "value": 600.9
+            "value": 456.7
           },
           {
             "hour": 9,
-            "value": 489.66
+            "value": 425.79
           },
           {
             "hour": 10,
-            "value": 417.49
+            "value": 405.38
           },
           {
             "hour": 11,
-            "value": 379.58
+            "value": 373.57
           },
           {
             "hour": 12,
-            "value": 384.45
+            "value": 355.82
           },
           {
             "hour": 13,
-            "value": 302.69
+            "value": 378.88
           },
           {
             "hour": 14,
-            "value": 271.94
+            "value": 370.87
           },
           {
             "hour": 15,
-            "value": 337.36
+            "value": 355.22
           },
           {
             "hour": 16,
-            "value": 223.55
+            "value": 351.86
           },
           {
             "hour": 17,
-            "value": 232.79
+            "value": 395.27
           },
           {
             "hour": 18,
-            "value": 185.35
+            "value": 480.17
           },
           {
             "hour": 19,
-            "value": 1564.13
+            "value": 496.38
           },
           {
             "hour": 20,
-            "value": 375.01
+            "value": 502.26
           },
           {
             "hour": 21,
-            "value": 31.06
+            "value": 491.02
           },
           {
             "hour": 22,
-            "value": 581.67
+            "value": 454.18
           },
           {
             "hour": 23,
-            "value": 413.32
+            "value": 424.04
           },
           {
             "hour": 24,
-            "value": 186.45
+            "value": 398.51
           }
         ]
       },
@@ -259,112 +259,112 @@
         "series": [
           {
             "hour": 1,
-            "value": 2617.53
+            "value": 617.48
           },
           {
             "hour": 2,
-            "value": 1953.64
+            "value": 617.61
           },
           {
             "hour": 3,
-            "value": 843.73
+            "value": 618.11
           },
           {
             "hour": 4,
-            "value": 824.66
+            "value": 672.75
           },
           {
             "hour": 5,
-            "value": 824.65
+            "value": 582.26
           },
           {
             "hour": 6,
-            "value": 3528.54
+            "value": 561.18
           },
           {
             "hour": 7,
-            "value": 4092.34
+            "value": 560.98
           },
           {
             "hour": 8,
-            "value": 832.43
+            "value": 545.05
           },
           {
             "hour": 9,
-            "value": 798.88
+            "value": 511.85
           },
           {
             "hour": 10,
-            "value": 825.06
+            "value": 490.48
           },
           {
             "hour": 11,
-            "value": 866.57
+            "value": 468.32
           },
           {
             "hour": 12,
-            "value": 875.79
+            "value": 446.33
           },
           {
             "hour": 13,
-            "value": 1320.54
+            "value": 468.52
           },
           {
             "hour": 14,
-            "value": 2168.31
+            "value": 461.71
           },
           {
             "hour": 15,
-            "value": 2919.62
+            "value": 445.78
           },
           {
             "hour": 16,
-            "value": 3015.08
+            "value": 425.12
           },
           {
             "hour": 17,
-            "value": 3174.78
+            "value": 472.57
           },
           {
             "hour": 18,
-            "value": 3185.82
+            "value": 549.52
           },
           {
             "hour": 19,
-            "value": 4187.49
+            "value": 563.5
           },
           {
             "hour": 20,
-            "value": 4210.62
+            "value": 570.18
           },
           {
             "hour": 21,
-            "value": 4151.07
+            "value": 550.56
           },
           {
             "hour": 22,
-            "value": 4190.32
+            "value": 501.56
           },
           {
             "hour": 23,
-            "value": 4047.76
+            "value": 465.13
           },
           {
             "hour": 24,
-            "value": 3196.08
+            "value": 433.74
           }
         ]
       }
     ],
-    "period": "2026-12-23",
+    "period": "2026-12-24",
     "source": {
       "name": "CENACE · Reporte horario MDA",
       "url": "https://www.cenace.gob.mx/Paginas/SIM/Reportes/PreEnerServConMDA.aspx"
     },
     "stale_after_hours": 30,
     "status": "official",
-    "fetched_at": "2026-12-23T19:37:52.079773+00:00",
-    "last_attempt_at": "2026-12-23T19:37:52.079773+00:00",
+    "fetched_at": "2026-12-24T19:33:53.905302+00:00",
+    "last_attempt_at": "2026-12-24T19:33:53.905302+00:00",
     "error": null
   },
   "generation": {
@@ -426,8 +426,8 @@
     "liquidation": "Original (L0)",
     "published_label": "14/dic/2026 05:00:01 hrs.",
     "status": "official",
-    "fetched_at": "2026-12-23T19:37:51.121159+00:00",
-    "last_attempt_at": "2026-12-23T19:37:51.121159+00:00",
+    "fetched_at": "2026-12-24T19:33:52.332581+00:00",
+    "last_attempt_at": "2026-12-24T19:33:52.332581+00:00",
     "error": null
   }
 }

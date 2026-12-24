@@ -163,6 +163,7 @@
     const partes = [];
     if (c.estado === 'pendiente') partes.push('Pendiente en la última lectura');
     else if (c.estado === 'sin_dato') partes.push('Sin dato en la última lectura');
+    else if (c.estado === 'no_acreditada') partes.push('H24 no acreditada: se observó un valor que repetía la H23');
     partes.push(`consulta ${horaCDMX(c.consultado, true)} CDMX`);
     const retraso = retrasoFila(c, diaEsHoy);
     if (retraso) partes.push(`lectura retrasada, ${hace(retraso.minutos)}`);
@@ -226,7 +227,7 @@
     tabla('c-tabla', ['Hora', 'Tramo CDMX', 'Demanda MW', 'Pronóstico MW', 'Desvío MW', 'Estado', 'Consulta CDMX'],
       puntos.map((p) => {
         const x = D.cifras(filas, estado.ambito, p.hora);
-        const est = { ok: 'ok', pendiente: 'Pendiente en la última lectura', sin_dato: 'Sin dato', sin_fila: 'Sin fila' }[x.estado];
+        const est = { ok: 'ok', pendiente: 'Pendiente en la última lectura', sin_dato: 'Sin dato', no_acreditada: 'No acreditada', sin_fila: 'Sin fila' }[x.estado];
         return [`H${p.hora}`, D.tramoHora(p.hora), mw(p.demanda), mw(p.pronostico), x.desvio.mw === null ? '—' : conSigno(x.desvio.mw, entero), est, x.consultado ? horaCDMX(x.consultado) : '—'];
       }), `${nombre(estado.ambito)} · ${estado.dia} · MW por hora CENACE`);
     const csvUrl = `${D.URL_BASE}/${estado.dia}.csv`;
@@ -323,7 +324,7 @@
 
     const fila = (x) => {
       const consulta = x.consultado ? `${horaCDMX(x.consultado, true)}${retrasoFila(x, esHoy) ? ' · retrasada' : ''}` : '—';
-      const est = x.estado === 'pendiente' ? 'Pendiente en la última lectura' : x.estado === 'sin_dato' ? 'Sin dato' : x.estado === 'sin_fila' ? 'Sin fila' : 'ok';
+      const est = x.estado === 'pendiente' ? 'Pendiente en la última lectura' : x.estado === 'sin_dato' ? 'Sin dato' : x.estado === 'no_acreditada' ? 'No acreditada' : x.estado === 'sin_fila' ? 'Sin fila' : 'ok';
       return [nombre(x.gerencia), mw(x.demanda), mw(x.pronostico), x.desvio.mw === null ? '—' : conSigno(x.desvio.mw, entero), x.desvio.pct === null ? '—' : conSigno(x.desvio.pct, dos), est, consulta];
     };
     tabla('r-tabla', ['Ámbito', 'Demanda MW', 'Pronóstico MW', 'Desvío MW', 'Desvío %', 'Estado', 'Consulta CDMX'],

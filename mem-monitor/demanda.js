@@ -16,7 +16,9 @@
   const CONTRATO = 'demanda v1';
   const COLUMNAS = ['fecha', 'gerencia', 'hora', 'demanda_mw', 'pronostico_mw', 'generacion_mw', 'enlace_mw',
     'estado_demanda', 'consultado_utc'];
-  const ESTADOS = new Set(['ok', 'pendiente', 'sin_dato']);
+  // no_acreditada (pml-explorer-web#32, 2026-12-24): H24 de un día cerrado observada pero no acreditada como medición
+  // (repetía la H23); demanda vacía, se trata como sin dato.
+  const ESTADOS = new Set(['ok', 'pendiente', 'sin_dato', 'no_acreditada']);
   const SISTEMAS = ['SIN', 'BCA', 'BCS'];
   const REGIONES = ['CENTRAL', 'NORESTE', 'NOROESTE', 'NORTE', 'OCCIDENTAL', 'ORIENTAL', 'PENINSULAR'];
   const GERENCIAS = [...SISTEMAS, ...REGIONES];

@@ -132,3 +132,18 @@ test('A6/A7 · generación se valida sola y conserva mes, SEN, liquidación y MW
   malo.generation.items[0].value = -1;
   assert.throws(() => D.leerGeneracion(malo), D.DemandaInvalida);
 });
+
+test('#32 · H24 «no_acreditada»: se lee como sin demanda y no cuenta en la cobertura', () => {
+  const lineas = csv.split('\n');
+  const i = lineas.findIndex((l) => l.startsWith('2026-12-05,SIN,24,'));
+  const c = lineas[i].split(',');
+  c[3] = ''; c[7] = 'no_acreditada';
+  lineas[i] = c.join(',');
+  const f = D.leerCSV(lineas.join('\n'), '2026-12-05');
+  const h24 = D.serie(f, 'SIN').find((x) => x.hora === 24);
+  assert.equal(h24.estado, 'no_acreditada');
+  assert.equal(h24.demanda, null);
+  c[3] = '35000';
+  lineas[i] = c.join(',');
+  assert.throws(() => D.leerCSV(lineas.join('\n'), '2026-12-05'), /no coinciden/);
+});

@@ -14,7 +14,13 @@ de vuelta a Mercados.
 | --- | --- | --- | --- |
 | A · Demanda frente a pronóstico | Feed público «demanda v1» (lectura horaria de la [Gráfica de Demanda](https://www.cenace.gob.mx/graficademanda.aspx)) | SIN, BCA, BCS y 7 regiones del SIN / MW | Día de operación y hora CENACE 1–24 elegidos |
 | B · Comparación a la misma hora | El mismo CSV del día | «Regiones del SIN» (7) o «Sistemas» (SIN, BCA, BCS) | Misma fecha y hora para todas las filas |
-| C · Generación por tecnología | `data/monitor.json` → `generation` ([reporte CENACE](https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx)) | SEN / MWh (total en TWh) | Último mes completo publicado, con su liquidación |
+| C · Generación semanal · estacionalidad | `data/generacion-semanal.json` ([reporte CENACE](https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx), Original L0) | SEN / GWh por semana ISO | Año ISO actual y banda histórica; solo semanas completas entran en la línea |
+
+El bloque C usa `generacion-semanal.js`: muestra energía de cada semana, no acumulada desde enero,
+y permite seleccionar una semana para consultar fechas, energía y cobertura. Los parciales quedan fuera
+de la línea y los faltantes no se convierten en cero. El mínimo–máximo histórico requiere al menos dos
+años válidos por semana y excluye el año actual. El [runbook de generación semanal](../pipeline/README-generacion-semanal.md)
+documenta la fuente mensual horaria, el calendario ISO, la Hora 25 oficial, las liquidaciones, la caché y las pruebas.
 
 ### Feed «demanda v1»
 
@@ -48,7 +54,7 @@ si no hay observaciones, H1 de referencia con «Sin observaciones publicadas».
 ### Pruebas
 
 ```sh
-node --test tests/demanda.test.cjs          # reglas del contrato con la muestra fija (CI)
+node --test tests/demanda.test.cjs tests/generacion-semanal.test.cjs  # contratos con muestras fijas (CI)
 python3 -m http.server 8000                 # en la raíz, y en otra terminal:
 node tests/monitor.cjs                      # vista completa en Chromium (Playwright), reloj fijo
 node tests/map.cjs                          # regresión del mapa
@@ -60,13 +66,15 @@ La muestra fija `tests/fixtures/demanda/` es `datos-demanda@c0878cd` (2026-12-04
 
 ## Conector diario (`data/monitor.json`)
 
-`pipeline/fetch_official.py` sigue escribiendo los bloques `demand`, `pml` y `generation` del contrato v2, y
-`pipeline/build_price_map.py` el mapa. La vista de operación usa solo `generation`; los bloques `demand` y `pml` se
-conservan sin cambios en el JSON.
+`pipeline/fetch_official.py` conserva los bloques `demand`, `pml` y `generation` del contrato v2; en la
+publicación diaria se usa `--skip-pml` y `pipeline/build_price_map.py` actualiza PML y el mapa.
+La vista de operación actual no consume `monitor.json`: demanda y comparación leen el feed «demanda v1»;
+el bloque C lee `data/generacion-semanal.json`. El bloque mensual `generation` de `monitor.json` se conserva
+para el conector y sus consumidores; no es la fuente del bloque C actual.
 
 ### Conexión oficial v2 (conector)
 
-Los tres paneles consumen publicaciones reales de CENACE, no datos demo:
+Los tres bloques de este contrato v2 conservan publicaciones reales de CENACE, no datos demo:
 
 | Módulo | Fuente | Cobertura / unidad | Corte |
 | --- | --- | --- | --- |
@@ -97,8 +105,10 @@ Para un día específico y un nodo:
 python3 pipeline/fetch_official.py --date 2026-09-27 --nodes 01PLO-115
 ```
 
-Abrir `http://localhost:8000/mem-monitor/`. El navegador **lee el JSON guardado**;
-recargar la página no vuelve a consultar CENACE. El estado de antigüedad sí se
+Abrir `http://localhost:8000/mem-monitor/`. El navegador **lee los archivos públicos guardados** de cada
+módulo; recargar la página no ejecuta los conectores ni vuelve a consultar CENACE. El comando anterior
+actualiza `monitor.json`; la generación semanal se actualiza con `python3 pipeline/fetch_generation_weekly.py`
+y el feed de demanda tiene su publicador horario independiente. El estado de antigüedad sí se
 recalcula cada minuto. La publicación usa GitHub Actions con ejecución diaria a las 07:17 h de CDMX
 (13:17 UTC); GitHub puede retrasar el inicio. Para actualizar GitHub Pages se debe ejecutar el conector e incluir
 el JSON actualizado en el despliegue existente.
@@ -117,10 +127,13 @@ con URL, fecha de descarga y SHA-256. No se usan claves ni credenciales.
 El manifiesto permite auditar cada descarga. La página de demanda y el formulario
 CSV no son APIs versionadas: si cambian, el importador falla de forma explícita.
 
-## Semántica y límites
+## Semántica y límites del conector v2
+
+Estas reglas describen `fetch_official.py` y `monitor.json`. La vista actual usa los contratos indicados
+en «Bloques de la vista»; las reglas completas de generación semanal están en su runbook.
 
 - **Demanda:** se extrae exclusivamente demanda neta del SIN y la hora publicada,
-  interpretada en America/Mexico_City, visible en el monitor. Se conservan las
+  interpretada en America/Mexico_City, guardada en `monitor.json.demand`. Se conservan las
   capturas del mismo día, sin duplicar timestamps ni interpolar. No es una curva
   horaria retrospectiva. La respuesta gráfica de CENACE investigada contenía
   horas sin fecha verificable y por eso no se utiliza. La demanda es indicativa,
@@ -132,13 +145,16 @@ CSV no son APIs versionadas: si cambian, el importador falla de forma explícita
   Días con distinto número de horas se rechazan hasta implementar su semántica.
 - **Generación:** descarga el primer CSV disponible del formulario oficial,
   conserva liquidación y fecha de publicación, suma los MWh por tecnología del
-  mes completo y comprueba cobertura de 24 horas por día. El resumen se muestra
-  en TWh; barras y tabla en MWh. **SEN no es SIN.** No se compara esa energía
+  mes completo y comprueba los registros horarios publicados, incluida la Hora 25 oficial adicional.
+  El bloque normalizado conserva MWh por tecnología. **SEN no es SIN.** No se compara esa energía
   mensual con la potencia instantánea de demanda. No se mezclan liquidaciones.
 - Se rechazan NaN, infinito, valores negativos de demanda/generación, duplicados,
   unidades/coberturas inesperadas y meses incompletos. No se rellenan faltantes.
 
 ## Estados y contrato v2
+
+Este esquema y sus umbrales pertenecen a `monitor.json`; el contrato semanal y sus estados están
+documentados en el runbook enlazado. No se aplica automáticamente al bloque C el umbral mensual de 40 días.
 
 Raíz: `schema_version: 2`, `mode: official`, `timezone`, `generated_at`.
 Cada módulo: `status` (`official`, `stale`, `unavailable`), `period`, `source`,
@@ -162,10 +178,14 @@ exista una nueva publicación oficial.
 
 - `../index.html`, `../README.md`: integración y descripción actualizadas.
 - `index.html`, `monitor.css`: vista «Operación y fundamentos» (reglas nuevas acotadas a `.ops`; el mapa comparte la hoja).
-- `demanda.js`: lector y reglas del contrato «demanda v1» y validación independiente de la generación (sin DOM).
+- `demanda.js`: lector del contrato «demanda v1» y lector mensual legado (sin DOM).
+- `generacion-semanal.js`: lector, calendario ISO y gráfica del contrato semanal (sin acceso a red).
 - `monitor.js`: estado de la vista, filtros, curva, comparación, generación, errores por módulo.
 - `../tests/demanda.test.cjs`, `../tests/fixtures/`: muestra fija y pruebas del lector.
-- `data/monitor.json`: último conjunto oficial normalizado.
+- `data/monitor.json`: último conjunto oficial del conector v2; conserva generación mensual.
+- `data/generacion-semanal.json`: serie y banda histórica del bloque C actual.
+- `../pipeline/fetch_generation_weekly.py`, `../pipeline/README-generacion-semanal.md`: actualización incremental y runbook semanal.
+- `../tests/generacion-semanal.test.cjs`, `../tests/test_generation_weekly.py`: pruebas del contrato y agregación semanales.
 - `../pipeline/fetch_official.py`: tres importadores, evidencia y recuperación.
 - `../pipeline/build_data.py`: generador demo aislado.
 - `../tests/test_official.py`, `../tests/monitor.cjs`, `../tests/map.cjs`: pruebas de importación, de la vista y del mapa.
@@ -179,8 +199,9 @@ node tests/monitor.cjs
 
 La prueba de navegador necesita Playwright y servidor local; se puede usar Chrome
 instalado con `CHROME_CHANNEL=chrome`. `MONITOR_URL` cambia la URL de prueba.
-Las pruebas usan evidencia capturada; incluyen unidades, agregación mensual,
-series incompletas, precios negativos, estados de error/antigüedad y móvil 320/390 px.
+Las pruebas de importación usan evidencia capturada e incluyen unidades, agregación mensual,
+series incompletas, precios negativos y estados de error/antigüedad. Las pruebas semanales se detallan
+en su runbook; la prueba de navegador cubre la vista actual y móvil 320/390 px.
 
 ## Aprendizaje y prompt engineering
 
@@ -319,7 +340,9 @@ selector de 400 kV y ausencia de desbordamiento móvil a 320 y 390 px.
 `.github/workflows/publish.yml` ejecuta los conectores a las 07:17 CDMX (13:17 UTC),
 también con cada cambio en main o ejecución manual. Usa el día de operación actual
 o el último anterior disponible; nunca adelanta el mapa al día siguiente.
-La generación continúa siendo el último mes publicado, identificado como tal.
+El conector mensual conserva el último mes publicado en `monitor.json.generation`. Por separado,
+`fetch_generation_weekly.py` actualiza `generacion-semanal.json` desde la caché mensual L0; este es el
+archivo que consume el bloque C, con semanas completas, parciales y faltantes identificados.
 Guarda JSON en el repositorio, evidencia de descarga durante 14 días y despliega
 solo HTML/CSS/JS, imágenes y datos públicos. No publica código Python ni pruebas.
 Ante fallos de fuentes, conserva datos válidos, muestra sus fechas y marca el workflow

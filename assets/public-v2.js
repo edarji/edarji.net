@@ -110,6 +110,9 @@
     candidate.src = src;
   });
 
-  // Habilitar al terminar la mejora; sin JS se conserva el mural y todos los enlaces.
+  // Mostrar y habilitar al terminar la mejora; sin JS (o si este script falla) no queda
+  // un control inerte: se conserva el mural y todos los enlaces.
+  const controls = document.querySelector("[data-art-controls]");
+  if (controls) controls.hidden = false;
   select.disabled = false;
 })();

@@ -1,0 +1,77 @@
+name: Validar PR
+
+# Valida una candidata sin publicar: no descarga datos de CENACE, no hace commit
+# ni despliega en Pages. Solo pruebas fijas y armado del paquete público.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas de importación
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Pruebas de contratos de datos (muestras fijas)
+        run: node --test tests/*.test.cjs
+      - name: Sintaxis JS publicado
+        run: |
+          for f in script.js assets/*.js mem-monitor/*.js; do node --check "$f"; done
+      - name: Armar paquete público (igual que publish.yml)
+        run: |
+          mkdir -p _site
+          cp index.html styles.css script.js CNAME _site/
+          cp -R assets mem-monitor mercados _site/
+          touch _site/.nojekyll
+      - name: Recursos locales del paquete sin 404
+        run: |
+          python - <<'EOF'
+          import pathlib, re, sys
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+
+          site = pathlib.Path('_site')
+          faltan = []
+
+          class Refs(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  for k, v in attrs:
+                      if not v: continue
+                      if k in ('href', 'src'): self.refs.append(v)
+                      elif k == 'srcset': self.refs += [c.strip().split()[0] for c in v.split(',') if c.strip()]
+
+          def revisar(origen, ref):
+              u = urlsplit(ref)
+              if u.scheme or u.netloc or ref.startswith(('#', 'mailto:', 'data:')): return
+              ruta = unquote(u.path)
+              if not ruta: return
+              destino = (site / ruta.lstrip('/')) if ruta.startswith('/') else (origen.parent / ruta)
+              if destino.is_dir(): destino = destino / 'index.html'
+              if not destino.exists(): faltan.append(f'{origen}: {ref}')
+
+          for html in site.rglob('*.html'):
+              p = Refs(); p.feed(html.read_text(encoding='utf-8'))
+              for r in p.refs: revisar(html, r)
+          # Imágenes que la portada pide por JS al cambiar de escena.
+          js = site / 'assets' / 'public-v2.js'
+          if js.exists():
+              for f in re.findall(r'"([\w.-]+\.webp)"', js.read_text(encoding='utf-8')):
+                  revisar(site / 'assets' / 'x', f)
+          if faltan:
+              print('Recursos inexistentes en _site:'); print('\n'.join(faltan)); sys.exit(1)
+          print('Todos los recursos locales existen en _site.')
+          EOF

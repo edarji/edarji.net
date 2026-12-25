@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#F6F3EE" />
     <meta
       name="description"
       content="Trabajo en mercados eléctricos, trading de energía y gestión de riesgos, con foco en México y Centroamérica. Comparto proyectos de análisis con datos públicos."
@@ -31,9 +31,11 @@
     />
     <link rel="preload" href="assets/mural-electrico.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="assets/public-v2.css" />
     <script src="script.js" defer></script>
+    <script src="assets/public-v2.js" defer></script>
   </head>
-  <body class="landing-page">
+  <body class="landing-page public-v2">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="site-header" data-header>
@@ -55,18 +57,7 @@
     </header>
 
     <main id="contenido">
-      <section id="inicio" class="hero-mural" aria-labelledby="hero-title">
-        <div class="mural">
-          <img
-            src="assets/mural-electrico.webp"
-            alt="Mural Electric Jazz: sobre un muro de ladrillo y yeso desgastado aparecen una torre de transmisión y una central nuclear con dos torres de enfriamiento; debajo, una Big Band toca tras una franja de vidrio y, a la derecha, un saxofón alto de latón en primer plano."
-            width="1774"
-            height="887"
-            fetchpriority="high"
-            decoding="async"
-          />
-        </div>
-
+      <section id="inicio" class="hero-mural section-shell" aria-labelledby="hero-title">
         <div class="hero-plaque">
           <p class="kicker">México · Centroamérica</p>
           <h1 id="hero-title">Mercados eléctricos, trading de energía y <em>gestión de riesgos</em></h1>
@@ -76,56 +67,95 @@
             En este espacio comparto mis áreas de interés y proyectos de análisis de mercados con datos públicos.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="mercados/">Explorar mercados <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#sobre-mi">Sobre mí <span aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="https://pml-explorer.streamlit.app/">Abrir PML Explorer <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="mem-monitor/">Abrir MEM Monitor <span aria-hidden="true">→</span></a>
           </div>
+          <nav class="home-quick-links" aria-label="Más herramientas de mercado">
+            <a class="text-link" href="mem-monitor/mapa.html">Mapa de precios <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://gt-explorer.streamlit.app/">Guatemala Price Explorer <span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
+
+        <figure class="mural home-art" aria-labelledby="home-art-title">
+          <div class="home-art-frame">
+            <img
+              data-home-art
+              src="assets/mural-electrico.webp"
+              alt="Mural Electric Jazz: sobre un muro de ladrillo y yeso desgastado aparecen una torre de transmisión y una central nuclear con dos torres de enfriamiento; debajo, una Big Band toca tras una franja de vidrio y, a la derecha, un saxofón alto de latón en primer plano."
+              width="1774"
+              height="887"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="mural-label">
+            <strong id="home-art-title" data-art-title>Electric Jazz</strong>
+            <span>Composición generada para edarji.net.</span>
+            <span>La energía también tiene ritmo.</span>
+          </figcaption>
+          <div class="home-art-controls" data-art-controls hidden>
+            <label for="home-art-select">Cambiar escena</label>
+            <select id="home-art-select" data-art-select disabled>
+              <option value="electric">Electric Jazz</option>
+              <option value="orquesta">Central y orquesta</option>
+              <option value="maquinas">Sala de máquinas</option>
+            </select>
+          </div>
+          <p id="home-art-status" class="home-art-status" role="status" hidden></p>
+        </figure>
       </section>
 
-      <div class="gallery-rail section-shell">
-        <p class="mural-label">
-          <strong>Electric Jazz</strong>
-          <span>Composición generada para edarji.net.</span>
-          <span>La energía también tiene ritmo.</span>
-        </p>
-        <nav class="hero-topics" aria-label="Explora el sitio">
-          <a href="mercados/"><small>Mercados · Datos públicos</small><strong>Electricity Markets Monitor</strong><b aria-hidden="true">↗</b></a>
-          <a href="#sobre-mi"><small>Perfil · Experiencia</small><strong>Sobre mí</strong><b aria-hidden="true">↓</b></a>
-          <a href="https://edarji.mx" target="_blank" rel="noreferrer"><small>Proyecto personal · Música</small><strong>Ed ArJi Jazz</strong><b aria-hidden="true">↗</b></a>
-        </nav>
-      </div>
-
       <section id="monitor" class="featured section-shell" aria-labelledby="featured-title">
-        <p class="section-number reveal">Proyecto destacado</p>
-        <div class="featured-card reveal" data-delay="1">
-          <div class="featured-main">
-            <p class="card-kicker">Mercados eléctricos · Datos públicos</p>
+        <div class="home-tools-heading">
+          <div>
+            <p class="section-number">Herramientas · Datos públicos</p>
             <h2 id="featured-title">Electricity Markets Monitor</h2>
-            <p>
-              En este proyecto exploro los mercados eléctricos y el análisis de datos mediante
-              herramientas basadas en información pública. Las herramientas disponibles cubren
-              México y Guatemala; el Mercado Eléctrico Regional es una etapa futura.
-            </p>
-            <a class="button button-primary" href="mercados/">Conocer el proyecto <span>↗</span></a>
           </div>
-          <div class="featured-tool">
-            <p class="card-kicker">México · Precios eléctricos</p>
-            <h3>PML Explorer</h3>
+          <a class="text-link" href="mercados/">Herramientas, cobertura y fuentes <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-tools-grid">
+          <article class="home-tool" aria-labelledby="home-pml-title">
+            <p class="card-kicker">México · Precios y spreads</p>
+            <h3 id="home-pml-title">PML Explorer</h3>
             <p>Exploro los precios marginales locales por nodo y los precios por zona de carga del mercado eléctrico mexicano con información pública de fuentes oficiales.</p>
             <span class="status-badge">Disponible · beta</span>
             <a class="text-link" href="https://pml-explorer.streamlit.app/">Abrir PML Explorer <span aria-hidden="true">↗</span></a>
-            <p class="card-kicker featured-tool-next">México · Operación y fundamentos</p>
-            <h3>MEM Monitor</h3>
+            <p class="home-tool-source">CENACE · Consulta el periodo dentro de la aplicación.</p>
+          </article>
+          <article class="home-tool" aria-labelledby="home-mem-title">
+            <p class="card-kicker">México · Operación y fundamentos</p>
+            <h3 id="home-mem-title">MEM Monitor</h3>
             <p>Demanda observada y pronóstico, comparación regional y generación semanal. Cada bloque indica el periodo y la hora de los datos.</p>
             <span class="status-badge">Disponible</span>
             <a class="text-link" href="mem-monitor/">Abrir MEM Monitor <span aria-hidden="true">→</span></a>
-            <p class="card-kicker featured-tool-next">Guatemala · AMM</p>
-            <h3>Guatemala Price Explorer</h3>
+            <p class="home-tool-source">CENACE · Periodo y cobertura por bloque.</p>
+          </article>
+          <article class="home-tool" aria-labelledby="home-map-title">
+            <p class="card-kicker">México · Geografía de precios</p>
+            <h3 id="home-map-title">Mapa de precios</h3>
+            <p>Consulta precios del MDA en SIN, BCA y BCS: promedios por entidad y nodos ubicados por municipio.</p>
+            <span class="status-badge">Disponible</span>
+            <a class="text-link" href="mem-monitor/mapa.html">Abrir mapa de precios <span aria-hidden="true">→</span></a>
+            <p class="home-tool-source">CENACE · Fecha de reporte propia de cada sistema.</p>
+          </article>
+          <article class="home-tool" aria-labelledby="home-gt-title">
+            <p class="card-kicker">Guatemala · AMM</p>
+            <h3 id="home-gt-title">Guatemala Price Explorer</h3>
             <p>Exploro el Precio de Oportunidad de la Energía (POE) del Mercado Mayorista de Guatemala, con trazabilidad al posdespacho oficial del AMM.</p>
             <span class="status-badge">Disponible · beta</span>
             <a class="text-link" href="https://gt-explorer.streamlit.app/">Abrir Guatemala Price Explorer <span aria-hidden="true">↗</span></a>
-          </div>
+            <p class="home-tool-source">Posdespacho preliminar; liquidación en el ITE.</p>
+          </article>
         </div>
+        <details class="home-project-context">
+          <summary>Sobre Electricity Markets Monitor</summary>
+          <p>
+            En este proyecto exploro los mercados eléctricos y el análisis de datos mediante
+            herramientas basadas en información pública. Las herramientas disponibles cubren
+            México y Guatemala; el Mercado Eléctrico Regional es una etapa futura.
+          </p>
+          <a class="text-link" href="mercados/">Conocer el proyecto <span aria-hidden="true">→</span></a>
+        </details>
       </section>
 
       <section id="sobre-mi" class="about section-shell" aria-labelledby="about-title">

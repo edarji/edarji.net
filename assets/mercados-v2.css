@@ -1,0 +1,111 @@
+/* /mercados/ · cuatro pestañas (Issue #45) con la paleta «Muro abierto» de styles.css.
+   Se carga después de styles.css y todo queda acotado a body.markets-v2: MEM Monitor y el mapa
+   comparten la clase .markets-page y no deben cambiar. */
+.markets-v2 [hidden] { display: none; }
+.markets-v2 .mk { padding-top: var(--header-h); min-height: 80vh; }
+
+/* Presentación compacta: las pestañas y los accesos quedan cerca del inicio. */
+.markets-v2 .mk-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 36px 32px; }
+.markets-v2 .mk-intro .kicker { margin-bottom: 12px; }
+.markets-v2 h1 { font-size: clamp(38px, 4.4vw, 64px); }
+.markets-v2 .mk-lead { max-width: 62ch; margin: 16px 0 0; color: var(--muted); }
+.markets-v2 .mk-art { margin: 0; background: var(--surface); border: 1px solid var(--line); border-bottom: 3px solid var(--brass); }
+.markets-v2 .mk-art img { width: 100%; height: auto; }
+.markets-v2 .mk-art figcaption { padding: 8px 12px; color: var(--muted); font-size: 13px; }
+
+/* Pestañas */
+.markets-v2 .mk-tablist { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.markets-v2 .mk-tablist a { display: flex; align-items: center; min-height: 48px; padding: 10px 20px; border: 1px solid transparent; border-bottom: 0; font-size: 15px; font-weight: 600; }
+.markets-v2 .mk-tablist a:hover { color: var(--gold); background: var(--surface-2); }
+.markets-v2 .mk-tablist a[aria-selected="true"] { margin-bottom: -1px; color: var(--gold); background: var(--surface); border-color: var(--line); box-shadow: inset 0 3px var(--gold); }
+
+/* Paneles: al llegar por ancla, las pestañas siguen a la vista. */
+.markets-v2 .mk-panel { padding-block: 32px 64px; scroll-margin-top: 72px; }
+/* El navegador enfoca el panel al llegar por ancla: el foco se marca en su título, no en un recuadro de toda la página. */
+.markets-v2 .mk-panel:focus-visible { outline: 0; }
+.markets-v2 .mk-panel:focus-visible h2 { text-decoration: underline 3px var(--gold); text-underline-offset: .2em; }
+.markets-v2 .mk-panel h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+.markets-v2 .mk-panel-lead { max-width: 80ch; margin: 12px 0 24px; color: var(--muted); }
+.markets-v2 .mk-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.markets-v2 .mk-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.markets-v2 .mk-prices { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.markets-v2 .mk-stack { display: grid; gap: 16px; }
+
+/* Fichas */
+.markets-v2 .mk-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--brass); }
+.markets-v2 .mk-card h3 { font-size: 28px; line-height: 1.1; }
+.markets-v2 .mk-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.markets-v2 .mk-card .card-kicker { color: var(--copper-light); font-size: 11px; letter-spacing: .08em; }
+.markets-v2 .status-badge { margin: 0; padding: 4px 9px; color: var(--muted); letter-spacing: .06em; }
+.markets-v2 .mk-card .text-link { align-self: stretch; justify-content: space-between; min-height: 44px; margin-top: auto; }
+.markets-v2 .mk-card .button { min-width: 0; margin-top: auto; padding: 13px 18px; }
+.markets-v2 .button-secondary { color: var(--gold); }
+.markets-v2 .button-secondary:hover { background: var(--surface-2); }
+.markets-v2 .mk-card .mk-source { font-size: 13px; }
+.markets-v2 .mk-card-main { padding: 28px; }
+.markets-v2 .mk-card-main h3 { font-size: clamp(32px, 3.4vw, 46px); }
+.markets-v2 .mk-features { display: grid; gap: 10px; margin: 4px 0 12px; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+.markets-v2 .mk-features strong { color: var(--paper); font-weight: 600; }
+.markets-v2 .mk-features li { position: relative; padding-left: 22px; }
+.markets-v2 .mk-features li::before { content: ""; position: absolute; left: 0; top: .68em; width: 10px; height: 2px; background: var(--muted); }
+.markets-v2 .mk-features .serie-pml::before { height: 3px; background: #b36b00; }
+.markets-v2 .mk-features .serie-pnd::before { height: 3px; background: var(--blue); }
+.markets-v2 .mk-future { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.markets-v2 .mk-future h3 { font-size: 22px; }
+.markets-v2 .mk-future p { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 15px; }
+.markets-v2 .mk-more { margin: 20px 0 0; }
+
+/* Fuentes y método */
+.markets-v2 .mk-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+.markets-v2 .mk-table th, .markets-v2 .mk-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.markets-v2 .mk-table thead th { background: var(--surface-2); font-size: 13px; font-weight: 600; }
+.markets-v2 .mk-table tbody th { font-weight: 600; }
+.markets-v2 .mk-table td { color: var(--muted); }
+.markets-v2 .mk-table a { color: var(--gold); text-decoration: underline; text-underline-offset: .2em; }
+.markets-v2 .mk-subhead { margin: 36px 0 16px; font-size: 28px; }
+.markets-v2 .mk-method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin: 0; }
+.markets-v2 .mk-method div { padding-top: 14px; border-top: 1px solid var(--line); }
+.markets-v2 .mk-method dt { font-weight: 600; }
+.markets-v2 .mk-method dd { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 1100px) {
+  .markets-v2 .mk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  .markets-v2 .mk-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .markets-v2 .mk-prices, .markets-v2 .mk-three { grid-template-columns: minmax(0, 1fr); }
+  .markets-v2 .mk-method { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* La tabla se lee como una ficha por dato. */
+  .markets-v2 .mk-table, .markets-v2 .mk-table tbody, .markets-v2 .mk-table tr, .markets-v2 .mk-table th, .markets-v2 .mk-table td { display: block; }
+  .markets-v2 .mk-table thead { display: none; }
+  .markets-v2 .mk-table tr { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .markets-v2 .mk-table tr:last-child { border-bottom: 0; }
+  .markets-v2 .mk-table tbody th, .markets-v2 .mk-table td { padding: 3px 0; border: 0; }
+  .markets-v2 .mk-table tbody th { font-size: 17px; }
+  .markets-v2 .mk-table td { position: relative; padding-left: 116px; }
+  .markets-v2 .mk-table td::before { position: absolute; left: 0; content: attr(data-label); color: var(--paper); font-size: 13px; font-weight: 600; line-height: 1.65; }
+}
+
+@media (max-width: 820px) {
+  /* Sin JavaScript, o si script.js no carga, el menú queda en flujo y sin un botón inerte. */
+  html:not(.js) .markets-v2 .site-header { position: static; height: auto; flex-wrap: wrap; padding-block: 14px 8px; }
+  html:not(.js) .markets-v2 .menu-toggle { display: none; }
+  html:not(.js) .markets-v2 .site-nav { position: static; flex-flow: row wrap; justify-content: flex-start; gap: 0 20px; width: 100%; padding: 0; background: none; transform: none; visibility: visible; transition: none; }
+  html:not(.js) .markets-v2 .site-nav a { font: 500 15px var(--font-body); padding-block: 10px; }
+  html:not(.js) .markets-v2 .mk { padding-top: 0; }
+}
+
+@media (max-width: 600px) {
+  .markets-v2 .mk-intro { gap: 18px; padding-block: 20px; }
+  .markets-v2 .mk-intro .kicker { gap: 8px; font-size: 11px; letter-spacing: .04em; }
+  .markets-v2 .mk-art figcaption { display: none; }
+  .markets-v2 .mk-cards, .markets-v2 .mk-method { grid-template-columns: minmax(0, 1fr); }
+  /* Las cuatro pestañas caben sin desplazamiento horizontal. */
+  .markets-v2 .mk-tablist { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); }
+  .markets-v2 .mk-tablist a { justify-content: center; padding: 8px 4px; border: 0; font-size: 14px; text-align: center; }
+  .markets-v2 .mk-tablist a[aria-selected="true"] { margin: 0; }
+  .markets-v2 .mk-panel { padding-block: 24px 48px; scroll-margin-top: 120px; }
+  .markets-v2 .mk-card, .markets-v2 .mk-card-main { padding: 18px; }
+}

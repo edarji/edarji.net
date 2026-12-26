@@ -11,7 +11,8 @@ Sitio profesional estático de Eduardo Arriola, preparado para GitHub Pages. Ide
 - `assets/mural-electrico.webp`: mural fotográfico de la portada (1774×887; composición generada para
   edarji.net, Issue #14).
 - `assets/central-orquesta-{800,1600}.webp`: toma «central y orquesta» (arte aprobado por Lalo; original en la rama
-  `diseno/central-y-orquesta`), atenuada en la cabecera de `/mercados/` y en la franja superior de PML Explorer.
+  `diseno/central-y-orquesta`), en la cabecera de `/mercados/` y en la franja superior de PML Explorer.
+- `assets/mercados-v2.{css,js}`: diseño y pestañas de `/mercados/` (Issue #45), acotados a `body.markets-v2`; no afectan a MEM ni al mapa.
 - Portada y mercados usan la paleta grafito del monitor (bloque «Grafito» en `styles.css`, acotado a `.landing-page` y `.markets-page`).
 - `assets/electric-jazz-mural.svg` y `herramientas/mural_electric_jazz.py`: mural vectorial anterior (#11).
   Ya no se usa en ninguna página; se conserva como referencia. `herramientas/` no se publica.
@@ -32,7 +33,8 @@ fundamentos**. Demanda observada frente a pronóstico por sistema y región (fee
 comparación regional a una misma hora y estacionalidad de la generación semanal del SEN. Grafito y tipografías de
 /mercados/, con el mural «sala de máquinas» en la cabecera. El mapa de precios sigue en `mem-monitor/mapa.html`.
 
-`/mercados/` reúne las herramientas disponibles de México y Guatemala; el Mercado Eléctrico Regional (MER)
+`/mercados/` reúne las herramientas disponibles de México y Guatemala en cuatro pestañas con ancla propia
+(`#general`, `#precios`, `#operacion`, `#fuentes`); sin JavaScript se muestran las cuatro secciones seguidas. El Mercado Eléctrico Regional (MER)
 permanece como una etapa futura. Cada fuente muestra su propio corte y actualización dentro de la herramienta.
 
 Consulta [la documentación del monitor](mem-monitor/README.md) para actualizar

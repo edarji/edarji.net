@@ -3,42 +3,36 @@
    .markets-page); ámbar #FFB000 = acción principal y PML, azul #0A84FF = PND, latón solo en detalles.
    Esta hoja también la usa /mem-monitor/ (con monitor.css encima): se conservan los nombres de
    variables y clases compartidas (--ink, --paper, --muted, --gold, --line, .site-header, .eyebrow…). */
+/* «Muro abierto» (Lalo, 26-dic-2026): una sola paleta para todas las páginas públicas, la misma del monitor privado y de
+   PML Explorer. Muro #e9e7e1, paneles #f4f3ef, texto petróleo, acción #1d4f60, óxido #a3421c y filetes de latón.
+   Los nombres --ink (fondo) y --paper (texto) se conservan porque los usan todas las hojas. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url("assets/f/barlow-condensed-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("assets/f/barlow-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("assets/f/barlow-condensed-700.woff2") format("woff2"); }
 :root {
-  --ink: #0e0c0b;
-  --ink-soft: #171310;
-  --steel: #221d19;
-  --paper: #efe7d8;
-  --ivory: #f5eee1;
-  --muted: #b9ae9e;
-  --copper: #c47a45;
-  --copper-light: #e3a06a;
-  --rust: #8e3f22;
-  --amber: #ffb000;
-  --blue: #0a84ff;
-  --gold: #e3a64f;
-  --gold-light: #f6c77a;
-  --line: rgba(239, 231, 216, 0.16);
-  --font-display: "Archivo", "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --ink: #e9e7e1;
+  --ink-soft: #f4f3ef;
+  --steel: #dedbd2;
+  --paper: #16262d;
+  --ivory: #16262d;
+  --muted: #4d5b5e;
+  --copper: #a3421c;
+  --copper-light: #7a5210;
+  --rust: #a3421c;
+  --amber: #1d4f60;
+  --blue: #0b5fb8;
+  --gold: #1d4f60;
+  --gold-light: #1d4f60;
+  --line: #c9c5bb;
+  --surface: #f4f3ef;
+  --surface-2: #dedbd2;
+  --separator: #c9c5bb;
+  --brass: #c58a2c;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Manrope", "Helvetica Neue", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "DM Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --shell: min(1320px, calc(100% - 80px));
   --header-h: 76px;
-}
-
-/* ---------- Grafito (Issue #14): solo portada y /mercados/; /mem-monitor/ conserva la paleta anterior ---------- */
-.landing-page, .markets-page {
-  --ink: #000000;
-  --ink-soft: #111113;
-  --surface: #111113;
-  --surface-2: #1c1c1e;
-  --separator: #2c2c2e;
-  --paper: #f2f2f7;
-  --ivory: #f2f2f7;
-  --muted: #a1a1a6;
-  --brass: #c9a35a;
-  --copper-light: #c9a35a;
-  --gold-light: #ffc94d;
-  --line: #2c2c2e;
 }
 
 * { box-sizing: border-box; }
@@ -62,7 +56,7 @@ a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible
 
 /* ---------- Tipografía editorial: geométrica, cuadrada, sin cursivas de fantasía ---------- */
 h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; font-stretch: 87%; letter-spacing: -.02em; line-height: 1.02; }
-h1 em, h2 em { font-style: normal; color: var(--amber); }
+h1 em, h2 em { font-style: normal; color: var(--rust); }
 h2 { font-size: clamp(40px, 5vw, 72px); }
 .kicker, .eyebrow, .section-number, .card-kicker, .status-badge {
   font-family: var(--font-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .12em;
@@ -77,19 +71,17 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
   position: fixed; z-index: 10; inset: 0 0 auto; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between;
   padding-inline: max(40px, calc((100vw - 1320px) / 2));
-  background: rgba(14, 12, 11, .86); border-bottom: 1px solid rgba(196, 122, 69, .35);
+  background: rgba(233, 231, 225, .92); border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   transition: background .3s;
 }
-.site-header.scrolled { background: rgba(14, 12, 11, .95); }
+.site-header.scrolled { background: rgba(233, 231, 225, .97); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px/1 var(--font-display); font-stretch: 87%; letter-spacing: -.01em; text-transform: uppercase; }
 .brand i { width: 9px; height: 9px; background: var(--amber); transform: rotate(45deg); }
 .site-nav { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
 .site-nav a { color: var(--paper); padding-block: 6px; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
 .site-nav a:hover { color: var(--gold-light); }
 .site-nav a.active, .site-nav a[aria-current="page"] { color: var(--gold-light); border-color: var(--amber); }
-.landing-page .site-header, .markets-page .site-header { background: rgba(0,0,0,.82); border-bottom-color: var(--separator); }
-.landing-page .site-header.scrolled, .markets-page .site-header.scrolled { background: rgba(0,0,0,.94); }
 .menu-toggle { display: none; background: none; border: 0; padding: 10px 0 10px 10px; cursor: pointer; }
 
 /* ---------- Botones y enlaces ---------- */
@@ -101,7 +93,7 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .button span { font-size: 18px; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { background: var(--amber); color: var(--ink); }
-.button-primary:hover { background: var(--gold-light); }
+.button-primary:hover { background: #16262d; }
 .button-dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .button-dark:hover { background: #2b241f; }
 .text-link { display: inline-flex; gap: 14px; align-items: center; padding-block: 8px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .2s; }
@@ -225,10 +217,11 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .markets-strip { position: absolute; inset: 0; z-index: -1; }
 /* Toma «central y orquesta» (arte aprobado por Lalo, pml-explorer-web#19): la central y la orquesta en los ventanales,
    a escala pequeña; el sax grande queda reservado a la portada. El texto va sobre la sombra de la izquierda. */
-.markets-strip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; opacity: .9; filter: saturate(.9); }
-.markets-strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000 18%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.12) 72%), linear-gradient(0deg, #000, transparent 28%); }
-.markets h1 { font-size: clamp(44px, 6vw, 88px); font-weight: 800; font-stretch: 80%; }
-.markets-lead { max-width: 660px; margin: 26px 0 0; color: #d1d1d6; font-size: 18px; }
+.markets-strip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+.markets-strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #e9e7e1 34%, rgba(233,231,225,.86) 48%, rgba(233,231,225,0) 68%), linear-gradient(0deg, #e9e7e1, rgba(233,231,225,0) 22%); }
+.markets h1 { font-size: clamp(44px, 6vw, 88px); font-weight: 700; }
+@media (min-width: 821px) { .markets-intro .markets-intro-copy > * { max-width: min(620px, 44vw); } }
+.markets-lead { max-width: min(620px, 100%); margin: 26px 0 0; color: var(--muted); font-size: 18px; }
 .markets-tools { padding-block: 60px 110px; }
 .markets-tools .section-number { margin: 0 0 26px; font-size: 12px; font-weight: 500; line-height: 1.6; letter-spacing: .12em; }
 /* Panel de PML Explorer en grafito (antes cobre): ámbar = PML, azul = PND */
@@ -243,11 +236,11 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
 .tool-features strong { color: var(--paper); font-weight: 600; }
 .tool-features li { position: relative; padding-left: 22px; }
 .tool-features li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--muted); }
-.tool-features li.serie-pml::before { background: var(--amber); height: 3px; }
+.tool-features li.serie-pml::before { background: #b36b00; height: 3px; }
 .tool-features li.serie-pnd::before { background: var(--blue); height: 3px; }
-.tool-plate-side { padding: 44px 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center; background: var(--surface-2); border-left: 1px solid var(--line); }
+.tool-plate-side { padding: 44px 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center; background: var(--ink); border-left: 1px solid var(--line); }
 .tool-plate-side .status-badge { margin-top: 0; }
-.status-live { background: #000; color: var(--amber); border-color: var(--amber); }
+.status-live { background: var(--surface); color: #2a6a5d; border-color: #2a6a5d; }
 .version-note, .activation-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .tool-plate-side .button { align-self: flex-start; }
 .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
@@ -279,7 +272,7 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
   .menu-toggle span:not(.sr-only) { width: 26px; height: 2px; background: var(--paper); transition: transform .25s; }
   .menu-toggle[aria-expanded="true"] span:nth-last-child(2) { transform: translateY(4px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .site-nav { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px; background: rgba(14,12,11,.98); transform: translateX(100%); visibility: hidden; transition: transform .35s ease, visibility 0s linear .35s; }
+  .site-nav { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px; background: rgba(233,231,225,.99); transform: translateX(100%); visibility: hidden; transition: transform .35s ease, visibility 0s linear .35s; }
   .site-nav.open { transform: none; visibility: visible; transition: transform .35s ease, visibility 0s; }
   /* Con backdrop-filter el panel fijo mediría solo el alto del encabezado. */
   .site-header.menu-open { backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -314,7 +307,7 @@ h2 { font-size: clamp(40px, 5vw, 72px); }
   .markets-intro { padding-block: 0 40px; }
   .markets-strip { position: relative; inset: auto; z-index: 0; height: max(150px, 36vw); margin-bottom: 30px; overflow: hidden; }
   .markets-strip img { object-position: 50% 62%; opacity: 1; }
-  .markets-strip::after { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 30%); }
+  .markets-strip::after { background: linear-gradient(0deg, #e9e7e1 0%, rgba(233,231,225,0) 30%); }
   .tool-grid { grid-template-columns: 1fr; }
 }
 

@@ -135,13 +135,13 @@
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="g-svg-titulo g-svg-desc">`,
       `<title id="g-svg-titulo">Generación semanal SEN · ${data.current_year} · GWh</title>`,
       `<desc id="g-svg-desc">Semanas ISO de lunes a domingo. ${escape(historial)} ${escape(corte)} Las líneas y la banda se interrumpen cuando falta una semana completa. Los valores exactos están en la tabla.</desc>`,
-      `<rect width="${w}" height="${h}" fill="#0b0b0c"/>`,
-      '<g fill="#a1a1a6" font-family="IBM Plex Mono,monospace" font-size="11">',
+      `<rect width="${w}" height="${h}" fill="#f4f3ef"/>`,
+      '<g fill="#4d5b5e" font-family="IBM Plex Mono,monospace" font-size="11">',
       `<text x="${m.l}" y="16">GWh</text>`,
     ];
     for (let valor = escala.lo; valor <= escala.hi + escala.paso / 2; valor += escala.paso) {
       const cy = p(y(valor));
-      partes.push(`<line x1="${m.l}" x2="${w - m.r}" y1="${cy}" y2="${cy}" stroke="#2c2c2e" stroke-width="1"/>`,
+      partes.push(`<line x1="${m.l}" x2="${w - m.r}" y1="${cy}" y2="${cy}" stroke="#d9d6cd" stroke-width="1"/>`,
         `<text x="${m.l - 8}" y="${cy + 4}" text-anchor="end">${eje.format(valor)}</text>`);
     }
     const saltos = w < 560 ? [1, 10, 20, 30, 40] : [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50];
@@ -151,23 +151,23 @@
     for (const tramo of segmentos(data.weeks, ['historical_min_gwh', 'historical_max_gwh'])) {
       if (tramo.length === 1) {
         const r = tramo[0], cx = p(x(r.week));
-        partes.push(`<line class="gen-band gen-band-single" data-week="${r.week}" x1="${cx}" x2="${cx}" y1="${p(y(r.historical_min_gwh))}" y2="${p(y(r.historical_max_gwh))}" stroke="#596575" stroke-width="5" stroke-linecap="round"/>`);
+        partes.push(`<line class="gen-band gen-band-single" data-week="${r.week}" x1="${cx}" x2="${cx}" y1="${p(y(r.historical_min_gwh))}" y2="${p(y(r.historical_max_gwh))}" stroke="#b5b0a5" stroke-width="5" stroke-linecap="round"/>`);
       } else {
         const superior = tramo.map((r) => coord(r, 'historical_max_gwh')).join(' ');
         const inferior = [...tramo].reverse().map((r) => coord(r, 'historical_min_gwh')).join(' ');
-        partes.push(`<polygon class="gen-band" data-weeks="${tramo.map((r) => r.week).join(',')}" points="${superior} ${inferior}" fill="#2a3340" stroke="#596575" stroke-width="1" stroke-linejoin="round"/>`);
+        partes.push(`<polygon class="gen-band" data-weeks="${tramo.map((r) => r.week).join(',')}" points="${superior} ${inferior}" fill="#dedbd2" stroke="#b5b0a5" stroke-width="1" stroke-linejoin="round"/>`);
       }
     }
     for (const tramo of segmentos(data.weeks, ['current_gwh'])) {
-      if (tramo.length > 1) partes.push(`<polyline class="gen-line" data-weeks="${tramo.map((r) => r.week).join(',')}" points="${tramo.map((r) => coord(r, 'current_gwh')).join(' ')}" fill="none" stroke="#64d2ff" stroke-width="${w < 560 ? 2 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>`);
-      for (const r of tramo) partes.push(`<circle class="gen-point" data-week="${r.week}" cx="${p(x(r.week))}" cy="${p(y(r.current_gwh))}" r="${w < 560 ? 1.8 : 2.5}" fill="#64d2ff"/>`);
+      if (tramo.length > 1) partes.push(`<polyline class="gen-line" data-weeks="${tramo.map((r) => r.week).join(',')}" points="${tramo.map((r) => coord(r, 'current_gwh')).join(' ')}" fill="none" stroke="#1d4f60" stroke-width="${w < 560 ? 2 : 2.5}" stroke-linejoin="round" stroke-linecap="round"/>`);
+      for (const r of tramo) partes.push(`<circle class="gen-point" data-week="${r.week}" cx="${p(x(r.week))}" cy="${p(y(r.current_gwh))}" r="${w < 560 ? 1.8 : 2.5}" fill="#1d4f60"/>`);
     }
     const seleccionada = data.weeks.find((r) => r.week === semanaSeleccionada);
     if (seleccionada) {
       const cx = p(x(seleccionada.week));
-      partes.push(`<line class="gen-selected-line" data-week="${seleccionada.week}" x1="${cx}" x2="${cx}" y1="${m.t}" y2="${m.t + ph}" stroke="#e6c577" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+      partes.push(`<line class="gen-selected-line" data-week="${seleccionada.week}" x1="${cx}" x2="${cx}" y1="${m.t}" y2="${m.t + ph}" stroke="#a3421c" stroke-width="1.5" stroke-dasharray="4 4"/>`);
       // Una selección sin total completo sólo marca la semana, nunca inventa un punto.
-      if (energia(seleccionada.current_gwh)) partes.push(`<circle class="gen-selected-point" data-week="${seleccionada.week}" cx="${cx}" cy="${p(y(seleccionada.current_gwh))}" r="5" fill="#0b0b0c" stroke="#e6c577" stroke-width="2"/>`);
+      if (energia(seleccionada.current_gwh)) partes.push(`<circle class="gen-selected-point" data-week="${seleccionada.week}" cx="${cx}" cy="${p(y(seleccionada.current_gwh))}" r="5" fill="#f4f3ef" stroke="#a3421c" stroke-width="2"/>`);
     }
     const pasoSemana = pw / (data.weeks.length - 1);
     for (const r of data.weeks) {

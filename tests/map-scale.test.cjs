@@ -19,7 +19,7 @@ test('the same state price keeps its color across hours with different cross-sec
   const other = node('variable', '02', [1000, ...Array(23).fill(20)]);
   const daily = domain24h([steady, other]);
   // The fixed 0–1000 domain puts 100 at 10% of the positive palette in every hour.
-  for (const price of steady.pml) assert.equal(color(price, daily), 'rgb(237,227,231)');
+  for (const price of steady.pml) assert.equal(color(price, daily), 'rgb(236,225,218)');
   assert.deepEqual(daily, { min: 0, max: 1000, hasData: true });
 });
 
@@ -39,15 +39,15 @@ test('unlocated nodes do not distort the state color domain', () => {
 
 test('negative, zero, positive and missing values remain distinct', () => {
   const daily = domain24h([node('low', '01', -100), node('high', '02', 300)]);
-  assert.equal(color(-50, daily), 'rgb(159,195,214)');
+  assert.equal(color(-50, daily), 'rgb(137,177,191)');
   assert.equal(color(0, daily), palette.zero);
-  assert.equal(color(150, daily), 'rgb(219,167,166)');
+  assert.equal(color(150, daily), 'rgb(204,155,134)');
   assert.equal(color(null, daily), palette.missing);
   assert.equal(color(undefined, daily), palette.missing);
   assert.equal(color(NaN, daily), palette.missing);
   assert.equal(color(Infinity, daily), palette.missing);
   assert.equal(zeroPosition(daily), 25);
-  assert.equal(gradient(daily), 'linear-gradient(90deg,#4c94b5 0%,#f2f2f7 25.000%,#c45b55 100%)');
+  assert.equal(gradient(daily), 'linear-gradient(90deg,#1d6f8f 0%,#f4f3ef 25.000%,#a3421c 100%)');
 });
 
 test('zero is kept in positive-only and negative-only domains', () => {
@@ -57,8 +57,8 @@ test('zero is kept in positive-only and negative-only domains', () => {
   assert.deepEqual(negative, { min: -50, max: 0, hasData: true });
   assert.equal(zeroPosition(positive), 0);
   assert.equal(zeroPosition(negative), 100);
-  assert.equal(gradient(positive), 'linear-gradient(90deg,#f2f2f7 0.000%,#c45b55 100%)');
-  assert.equal(gradient(negative), 'linear-gradient(90deg,#4c94b5 0%,#f2f2f7 100.000%)');
+  assert.equal(gradient(positive), 'linear-gradient(90deg,#f4f3ef 0.000%,#a3421c 100%)');
+  assert.equal(gradient(negative), 'linear-gradient(90deg,#1d6f8f 0%,#f4f3ef 100.000%)');
 });
 
 test('a constant zero domain stays valid; an empty domain is not a zero price', () => {

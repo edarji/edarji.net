@@ -5,7 +5,7 @@
   else root.MEMMapaEscala = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const palette = Object.freeze({ negative: '#4c94b5', zero: '#f2f2f7', positive: '#c45b55', missing: '#4b4b4e' });
+  const palette = Object.freeze({ negative: '#1d6f8f', zero: '#f4f3ef', positive: '#a3421c', missing: '#b5b0a5' });
   const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 
   // The caller passes the system/voltage subset, before territory or search selection.

@@ -1,19 +1,19 @@
-/* Inicio V2P0 · A / Mineral claro.
+/* Inicio V2P0 · A / Mineral claro, con los tonos de «Muro abierto» (26-dic-2026).
    Cargar después de styles.css. Cada regla pertenece exclusivamente a esta portada.
    El menú conserva las clases y los eventos de script.js; la mejora móvil se habilita
    con public-v2-nav-ready. Sin esa clase, los enlaces permanecen visibles y en flujo. */
 
 body.landing-page.public-v2 {
-  --home-paper: #f6f3ee;
-  --home-surface: #fffcf8;
-  --home-cement: #ece8e1;
-  --home-text: #1e1c1a;
-  --home-muted: #5e5952;
+  --home-paper: #e9e7e1;
+  --home-surface: #f4f3ef;
+  --home-cement: #dedbd2;
+  --home-text: #16262d;
+  --home-muted: #4d5b5e;
   --home-rust: #a3421c;
   --home-rust-hover: #823414;
-  --home-patina: #2f7466;
+  --home-patina: #2a6a5d;
   --home-blue: #0b5fb8;
-  --home-border: #c5bdb2;
+  --home-border: #c9c5bb;
   --home-control-border: #82786b;
   --home-gutter: clamp(1rem, 3vw, 2.5rem);
   --home-max: 82.5rem;

@@ -205,67 +205,70 @@
       <section class="mk-panel section-shell" id="fuentes" aria-labelledby="fuentes-title">
         <h2 id="fuentes-title">Fuentes y método de lectura.</h2>
         <p class="mk-panel-lead">La fecha de una publicación, el periodo que describe y el momento en que se consulta son cosas distintas. Ninguna de estas herramientas muestra datos en tiempo real.</p>
-        <table class="mk-table">
+        <!-- Roles explícitos: en móvil el CSS cambia el display y sin ellos el navegador puede perder la tabla. -->
+        <table role="table" class="mk-table">
           <caption class="sr-only">Fuente, cobertura, unidad y periodo de cada dato</caption>
-          <thead>
-            <tr><th scope="col">Dato</th><th scope="col">Fuente</th><th scope="col">Cobertura</th><th scope="col">Unidad</th><th scope="col">Periodo</th><th scope="col">Dónde verlo</th></tr>
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col">Dato</th><th role="columnheader" scope="col">Fuente</th><th role="columnheader" scope="col">Cobertura</th><th role="columnheader" scope="col">Unidad</th><th role="columnheader" scope="col">Periodo</th><th role="columnheader" scope="col">Dónde verlo</th></tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row">PML por nodo</th>
-              <td data-label="Fuente">CENACE, servicio SW-PML</td>
-              <td data-label="Cobertura">SIN, Mercado del Día en Adelanto (MDA)</td>
-              <td data-label="Unidad">MXN/MWh</td>
-              <td data-label="Periodo">Horario, por día de operación</td>
-              <td data-label="Dónde verlo"><a href="https://pml-explorer.streamlit.app/">PML Explorer</a></td>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">PML por nodo</th>
+              <td role="cell" data-label="Fuente">CENACE, servicio SW-PML</td>
+              <td role="cell" data-label="Cobertura">SIN, Mercado del Día en Adelanto (MDA)</td>
+              <td role="cell" data-label="Unidad">MXN/MWh</td>
+              <td role="cell" data-label="Periodo">Horario, por día de operación</td>
+              <td role="cell" data-label="Dónde verlo"><a href="https://pml-explorer.streamlit.app/">PML Explorer</a></td>
             </tr>
-            <tr>
-              <th scope="row">PND por zona de carga</th>
-              <td data-label="Fuente">CENACE</td>
-              <td data-label="Cobertura">Zonas de carga del SIN, MDA</td>
-              <td data-label="Unidad">MXN/MWh</td>
-              <td data-label="Periodo">Horario, por día de operación</td>
-              <td data-label="Dónde verlo"><a href="https://pml-explorer.streamlit.app/">PML Explorer</a></td>
+            <tr role="row">
+              <th role="rowheader" scope="row">PND por zona de carga</th>
+              <td role="cell" data-label="Fuente">CENACE, servicio SW-PEND</td>
+              <td role="cell" data-label="Cobertura">Zonas de carga del SIN, MDA</td>
+              <td role="cell" data-label="Unidad">MXN/MWh</td>
+              <td role="cell" data-label="Periodo">Horario, por día de operación</td>
+              <td role="cell" data-label="Dónde verlo"><a href="https://pml-explorer.streamlit.app/">PML Explorer</a></td>
             </tr>
-            <tr>
-              <th scope="row">Precios del mapa</th>
-              <td data-label="Fuente">CENACE, <a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/PreEnerServConMDA.aspx">reportes del MDA</a></td>
-              <td data-label="Cobertura">SIN, BCA y BCS</td>
-              <td data-label="Unidad">MXN/MWh</td>
-              <td data-label="Periodo">Las 24 horas de un día; se actualiza una vez al día</td>
-              <td data-label="Dónde verlo"><a href="../mem-monitor/mapa.html">Mapa de precios</a></td>
+            <tr role="row">
+              <th role="rowheader" scope="row">Precios del mapa</th>
+              <td role="cell" data-label="Fuente">CENACE, <a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/PreEnerServConMDA.aspx">reportes del MDA</a></td>
+              <td role="cell" data-label="Cobertura">SIN, BCA y BCS</td>
+              <td role="cell" data-label="Unidad">MXN/MWh</td>
+              <td role="cell" data-label="Periodo">Las 24 horas de un día; se actualiza una vez al día</td>
+              <td role="cell" data-label="Dónde verlo"><a href="../mem-monitor/mapa.html">Mapa de precios</a></td>
             </tr>
-            <tr>
-              <th scope="row">Demanda y pronóstico</th>
-              <td data-label="Fuente">CENACE, <a href="https://www.cenace.gob.mx/graficademanda.aspx">gráfica de demanda</a></td>
-              <td data-label="Cobertura">SIN, BCA, BCS y regiones del SIN</td>
-              <td data-label="Unidad">MW</td>
-              <td data-label="Periodo">Horario; se consulta cada hora</td>
-              <td data-label="Dónde verlo"><a href="../mem-monitor/#demanda">MEM Monitor</a></td>
+            <tr role="row">
+              <th role="rowheader" scope="row">Demanda y pronóstico</th>
+              <td role="cell" data-label="Fuente">CENACE, <a href="https://www.cenace.gob.mx/graficademanda.aspx">gráfica de demanda</a></td>
+              <td role="cell" data-label="Cobertura">SIN, BCA, BCS y regiones del SIN</td>
+              <td role="cell" data-label="Unidad">MW</td>
+              <td role="cell" data-label="Periodo">Horario; se consulta cada hora</td>
+              <td role="cell" data-label="Dónde verlo"><a href="../mem-monitor/#demanda">MEM Monitor</a></td>
             </tr>
-            <tr>
-              <th scope="row">Generación por tecnología</th>
-              <td data-label="Fuente">CENACE, <a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx">energía generada, liquidación original</a></td>
-              <td data-label="Cobertura">SEN</td>
-              <td data-label="Unidad">GWh por semana</td>
-              <td data-label="Periodo">Semanas completas; la fuente publica por mes</td>
-              <td data-label="Dónde verlo"><a href="../mem-monitor/#generacion">MEM Monitor</a></td>
+            <tr role="row">
+              <th role="rowheader" scope="row">Generación por tecnología</th>
+              <td role="cell" data-label="Fuente">CENACE, <a href="https://www.cenace.gob.mx/Paginas/SIM/Reportes/EnergiaGeneradaTipoTec.aspx">energía generada, liquidación original</a></td>
+              <td role="cell" data-label="Cobertura">SEN</td>
+              <td role="cell" data-label="Unidad">GWh por semana</td>
+              <td role="cell" data-label="Periodo">Semanas completas; la fuente publica por mes</td>
+              <td role="cell" data-label="Dónde verlo"><a href="../mem-monitor/#generacion">MEM Monitor</a></td>
             </tr>
-            <tr>
-              <th scope="row">POE de Guatemala</th>
-              <td data-label="Fuente">AMM, posdespacho diario</td>
-              <td data-label="Cobertura">Mercado Mayorista de Guatemala</td>
-              <td data-label="Unidad">USD/MWh</td>
-              <td data-label="Periodo">Horario; preliminar</td>
-              <td data-label="Dónde verlo"><a href="https://gt-explorer.streamlit.app/">Guatemala Price Explorer</a></td>
+            <tr role="row">
+              <th role="rowheader" scope="row">POE de Guatemala</th>
+              <td role="cell" data-label="Fuente">AMM, posdespacho diario</td>
+              <td role="cell" data-label="Cobertura">Mercado Mayorista de Guatemala</td>
+              <td role="cell" data-label="Unidad">USD/MWh</td>
+              <td role="cell" data-label="Periodo">Horario; preliminar</td>
+              <td role="cell" data-label="Dónde verlo"><a href="https://gt-explorer.streamlit.app/">Guatemala Price Explorer</a></td>
             </tr>
           </tbody>
         </table>
         <h3 class="mk-subhead">Antes de comparar</h3>
         <dl class="mk-method">
           <div><dt>Precios de México</dt><dd>Compara el mismo mercado, sistema, nodo o zona y fecha. PML y PND no son intercambiables: uno es el precio de un nodo y el otro el de una zona de carga.</dd></div>
-          <div><dt>México y Guatemala</dt><dd>PML y POE son precios de mercados distintos y están en monedas distintas. Estas herramientas no los convierten ni los combinan.</dd></div>
-          <div><dt>Horas</dt><dd>CENACE numera las horas de 1 a 24 por su hora final: la hora 1 va de 00:00 a 01:00. En Guatemala Price Explorer la hora indica el inicio del intervalo.</dd></div>
+          <div><dt>México y Guatemala</dt><dd>El POE no es directamente comparable con el PML ni con el PND: son mercados con reglas y monedas distintas. Estas herramientas no los convierten ni los combinan.</dd></div>
+          <div><dt>Horas</dt><dd>CENACE numera las horas de 1 a 24 por su hora final; en el SIN, con hora de Ciudad de México, la hora 1 va de 00:00 a 01:00. En Guatemala Price Explorer la hora indica el inicio del intervalo, en hora de Guatemala (UTC−6).</dd></div>
+          <div><dt>Promedios de precios</dt><dd>Los promedios diarios y mensuales de PML, PND y POE son simples, sobre las horas con dato válido. No están ponderados por la demanda de cada hora.</dd></div>
+          <div><dt>Color del mapa</dt><dd>Es el promedio simple de los nodos ubicados en cada entidad. No es un precio de zona de carga ni un precio publicado por estado.</dd></div>
           <div><dt>Demanda y generación</dt><dd>La demanda es potencia (MW) y la generación semanal es energía (GWh). La demanda publicada es indicativa y no se usa para liquidar.</dd></div>
           <div><dt>Datos ausentes</dt><dd>Un valor que la fuente no publicó aparece como faltante. No se rellena ni se convierte en cero.</dd></div>
           <div><dt>Preliminar y liquidación</dt><dd>El posdespacho de Guatemala es preliminar; los valores de liquidación corresponden al Informe de Transacciones Económicas (ITE).</dd></div>

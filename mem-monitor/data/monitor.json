@@ -2,25 +2,25 @@
   "schema_version": 2,
   "mode": "official",
   "timezone": "America/Mexico_City",
-  "generated_at": "2026-12-31T20:35:14.683758+00:00",
+  "generated_at": "2027-01-01T20:54:22.899498+00:00",
   "demand": {
     "system": "SIN",
     "unit": "MW",
     "series": [
       {
-        "timestamp": "2026-12-31T14:35:04-06:00",
-        "value": 28740.0
+        "timestamp": "2027-01-01T14:50:50-06:00",
+        "value": 23113.0
       }
     ],
-    "period": "2026-12-31",
+    "period": "2027-01-01",
     "source": {
       "name": "CENACE · Demanda neta indicativa",
       "url": "https://www.cenace.gob.mx/graficademanda.aspx"
     },
     "stale_after_hours": 2,
     "status": "official",
-    "fetched_at": "2026-12-31T20:35:14.683758+00:00",
-    "last_attempt_at": "2026-12-31T20:35:14.683758+00:00",
+    "fetched_at": "2027-01-01T20:54:22.899498+00:00",
+    "last_attempt_at": "2027-01-01T20:54:22.899498+00:00",
     "error": null
   },
   "pml": {
@@ -426,8 +426,8 @@
     "liquidation": "Original (L0)",
     "published_label": "14/dic/2026 05:00:01 hrs.",
     "status": "official",
-    "fetched_at": "2026-12-31T20:35:14.683758+00:00",
-    "last_attempt_at": "2026-12-31T20:35:14.683758+00:00",
+    "fetched_at": "2027-01-01T20:54:22.899498+00:00",
+    "last_attempt_at": "2027-01-01T20:54:22.899498+00:00",
     "error": null
   }
 }
